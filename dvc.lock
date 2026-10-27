@@ -106,7 +106,7 @@ stages:
       size: 440
     - path: artifacts/lab08/model.joblib
       hash: md5
-      md5: 892cd4f2582673b58bcdfa9661dee8ea
+      md5: c18d11026c408c8078a107a014948862
       size: 286576
     - path: artifacts/lab08/predictions.parquet
       hash: md5
