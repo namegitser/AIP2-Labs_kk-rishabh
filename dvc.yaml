@@ -1,0 +1,14 @@
+stages:
+  train:
+    cmd: python labs/lab08/train.py --params labs/lab08/params.yaml --out artifacts/lab08 --no-mlflow
+    deps:
+      - data/claims/claims.parquet
+      - labs/lab08/train.py
+    params:
+      - labs/lab08/params.yaml:         # every key in this file; not ./params.yaml
+    outs:
+      - artifacts/lab08/model.joblib
+      - artifacts/lab08/predictions.parquet
+    metrics:
+      - artifacts/lab08/metrics.json:
+          cache: false                  # small, committed to git, diffable

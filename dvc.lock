@@ -1,0 +1,115 @@
+schema: '2.0'
+stages:
+  train:
+    cmd: python labs/lab08/train.py --params labs/lab08/params.yaml --out 
+      artifacts/lab08 --no-mlflow
+    deps:
+    - path: data/claims/claims.parquet
+      hash: md5
+      md5: 4e43c760148c2d26547be33a4fc584c4
+      size: 1221536
+      isexec: true
+    - path: labs/lab08/train.py
+      hash: md5
+      md5: a7a31d768cef35a492c1dc9f581f01e5
+      size: 8410
+      isexec: true
+    params:
+      labs/lab08/params.yaml:
+        data:
+          path: data/claims/claims.parquet
+          label: rejected
+          train_months:
+          - 0
+          - 11
+          holdout_months:
+          - 12
+          - 13
+          sort_key: claim_id
+        features:
+          numeric:
+          - sum_insured
+          - eldest_age
+          - policy_tenure_months
+          - city_tier
+          - claim_amount
+          - claim_to_si_ratio
+          - length_of_stay_days
+          - room_rent_ratio
+          - claims_in_last_90d
+          categorical:
+          - plan
+          - language
+          - channel
+          - diagnosis_group
+          - admission_type
+          - hospital_network
+          - claim_route
+          boolean:
+          - declared_ped
+          - documents_complete
+          - notified_on_time
+          categories:
+            plan:
+            - bronze
+            - gold
+            - platinum
+            - silver
+            language:
+            - en
+            - hi-en
+            channel:
+            - agent
+            - app
+            - branch
+            - email
+            diagnosis_group:
+            - accident_injury
+            - cardiac
+            - cataract
+            - cosmetic
+            - dengue
+            - dental_nonaccident
+            - gastro
+            - hernia
+            - infection_fever
+            - ivf
+            - kidney_stone
+            - knee_replacement
+            - maternity
+            - mental_health
+            - oncology
+            - orthopedic_fracture
+            - other
+            - respiratory
+            admission_type:
+            - emergency
+            - planned
+            hospital_network:
+            - excluded_provider
+            - network
+            - non_network
+            claim_route:
+            - cashless
+            - reimbursement
+        model:
+          random_state: 0
+          hyperparameters:
+            max_iter: 250
+            learning_rate: 0.08
+            early_stopping: auto
+            validation_fraction: 0.1
+        run_name: honest-seeded
+    outs:
+    - path: artifacts/lab08/metrics.json
+      hash: md5
+      md5: 69b9f7cf393194bf9ea898bbc3af2210
+      size: 440
+    - path: artifacts/lab08/model.joblib
+      hash: md5
+      md5: 892cd4f2582673b58bcdfa9661dee8ea
+      size: 286576
+    - path: artifacts/lab08/predictions.parquet
+      hash: md5
+      md5: 94fe4f8d25281640863b58742dc31cac
+      size: 751906

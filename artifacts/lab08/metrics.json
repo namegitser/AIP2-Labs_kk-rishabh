@@ -1,0 +1,17 @@
+{
+  "holdout_auc": 0.922367,
+  "holdout_accuracy_at_0.5": 0.918599,
+  "holdout_reject_rate": 0.166228,
+  "n_iter": 63,
+  "prediction_fingerprint": "5e8ad77559b8ce2cf1b30f0e18e02c300b609535c4a288cac849860ffb2354b9",
+  "environment": {
+    "python": "3.12.15",
+    "machine": "x86_64",
+    "system": "Linux",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "omp_num_threads": "default",
+    "in_container": true
+  }
+}
