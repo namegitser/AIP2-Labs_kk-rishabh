@@ -1,0 +1,12 @@
+holdout n = 3,796   reject rate 0.166
+
+policy                  thr  Rs/claim   auto %  bad paid  reviews     F1
+review_everything                 500     0.0%                          
+approve_everything              17329   100.0%                          
+default_0.5             0.5      6367    88.0%       242      456  0.716
+f1_optimal            0.194      3722    83.4%       149      630  0.764
+cost_optimal          0.014       494     2.4%         1     3705  0.291
+
+At 2,000 claims/day the cost-optimal threshold saves Rs 0.44 crore/yr vs reviewing everything.
+The F1-optimal threshold costs an extra Rs 236 crore/yr.
+The default 0.5 threshold costs 12.7x as much as having no model at all.

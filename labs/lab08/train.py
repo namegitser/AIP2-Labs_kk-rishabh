@@ -157,7 +157,9 @@ def load_data(p: dict) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     df = pd.read_parquet(ROOT / d["path"])
     # A stable order, independent of the file: the seed fixes which *positions*
     # early stopping holds out, so the rows in those positions must not move.
-    df = df.sort_values(d["sort_key"], kind="mergesort").reset_index(drop=True)
+    # Not a param: it is a fix, not a setting, and claim_id is already the key
+    # main() writes and check_reproducible.py compares on.
+    df = df.sort_values("claim_id", kind="mergesort").reset_index(drop=True)
     months = df["month_index"]
     train = df[months.between(*d["train_months"])]
     hold = df[months.between(*d["holdout_months"])]
@@ -177,8 +179,11 @@ def prep(rows: pd.DataFrame, p: dict) -> pd.DataFrame:
     """
     f = p["features"]
     X = rows[f["numeric"] + f["categorical"] + f["boolean"]].copy()
+    levels = f.get("categories", {})
     for c in f["categorical"]:
-        X[c] = X[c].astype(pd.CategoricalDtype(f["categories"][c]))
+        # No levels listed (params.supplied.yaml) -> pandas infers them; B5
+        # measured that as bit-identical to the explicit levels.
+        X[c] = X[c].astype(pd.CategoricalDtype(levels.get(c)))
     for c in f["boolean"]:
         X[c] = X[c].astype(int)
     return X

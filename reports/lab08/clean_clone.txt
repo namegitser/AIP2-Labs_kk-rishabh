@@ -1,0 +1,14 @@
+environment     A                     B                     
+in_container    True                  True                  
+machine         x86_64                x86_64                
+numpy           2.5.3                 2.5.3                 
+omp_num_threads default               default               
+pandas          3.0.6                 3.0.6                 
+python          3.12.15               3.12.15               
+sklearn         1.9.1                 1.9.1                 
+system          Linux                 Linux                 
+
+A  5e8ad77559b8ce2cf1b30f0e18e02c300b609535c4a288cac849860ffb2354b9
+B  5e8ad77559b8ce2cf1b30f0e18e02c300b609535c4a288cac849860ffb2354b9
+
+BIT-IDENTICAL -- all 45,365 probabilities match exactly.

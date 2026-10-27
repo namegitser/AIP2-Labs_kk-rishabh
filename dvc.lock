@@ -11,8 +11,8 @@ stages:
       isexec: true
     - path: labs/lab08/train.py
       hash: md5
-      md5: a7a31d768cef35a492c1dc9f581f01e5
-      size: 8410
+      md5: e62e98c521e5697eb570a1e839fdce57
+      size: 8718
       isexec: true
     params:
       labs/lab08/params.yaml:
@@ -25,7 +25,6 @@ stages:
           holdout_months:
           - 12
           - 13
-          sort_key: claim_id
         features:
           numeric:
           - sum_insured

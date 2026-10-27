@@ -115,7 +115,10 @@ def cost_at(t: float, p: np.ndarray, y: np.ndarray, amount: np.ndarray) -> float
     Two terms, from the docstring at the top of this file. y == 1 means the
     claim should have been rejected. Return a plain float.
     """
-    raise NotImplementedError("Part D -- see CONCEPTS.md, 'The operating point'")
+    auto = p < t
+    paid_out = amount[auto & (y == 1)].sum()      # bad claims auto-approved
+    reviews = (~auto).sum() * REVIEW_COST          # everything else goes to an assessor
+    return float(paid_out + reviews)
 
 
 def choose_thresholds(p: np.ndarray, y: np.ndarray, amount: np.ndarray) -> tuple[float, float]:
@@ -123,7 +126,10 @@ def choose_thresholds(p: np.ndarray, y: np.ndarray, amount: np.ndarray) -> tuple
 
     F1 here treats "sent to review" (p >= t) as the positive prediction.
     """
-    raise NotImplementedError("Part D -- see CONCEPTS.md, 'The operating point'")
+    costs = [cost_at(t, p, y, amount) for t in GRID]
+    f1s = [f1_score(y, p >= t, zero_division=0) for t in GRID]
+    # argmin/argmax take the first on ties, i.e. the lowest threshold
+    return float(GRID[np.argmin(costs)]), float(GRID[np.argmax(f1s)])
 
 
 if __name__ == "__main__":

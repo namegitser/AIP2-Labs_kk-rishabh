@@ -11,8 +11,8 @@ data:
   label: rejected
   train_months: [0, 11]
   holdout_months: [12, 13]
-  sort_key: claim_id          # rows sorted by this before anything else, so
-                              # the early-stopping split cannot depend on file order
+  # (train.py sorts rows by claim_id before anything else, so the
+  # early-stopping split cannot depend on file order. Not a setting.)
 
 model:
   # Fixes which rows early stopping holds out for validation. Without it the
