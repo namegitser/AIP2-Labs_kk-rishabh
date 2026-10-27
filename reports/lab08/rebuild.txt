@@ -1,0 +1,17 @@
+build      accuracy     auc  n_iter   (as train_model.py reports them)
+shipped       0.981   0.997      91   (from MODEL_CARD.md)
+run 1        0.9810  0.9975      81
+run 2        0.9810  0.9975      81
+run 3        0.9816  0.9976      76
+
+All 45,365 claims, pairwise.  Decision = reject-risk >= 0.5
+
+pair                    probs differ  max |dp|  decisions    per day at 2,000/day
+shipped vs run 1              45,365     0.807        247                    10.9
+shipped vs run 2              45,365     0.767        254                    11.2
+shipped vs run 3              45,365     0.836        253                    11.2
+run 1 vs run 2                45,365     0.813        235                    10.4
+run 1 vs run 3                45,365     0.636        240                    10.6
+run 2 vs run 3                45,365     0.756        241                    10.6
+
+Worst pair: 254 of 45,365 claims (0.56%) get a different decision depending on which build of 'the same model' is deployed.

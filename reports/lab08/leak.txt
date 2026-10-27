@@ -1,0 +1,35 @@
+holdout: 3,796 claims, reject rate 0.166
+supplied model   AUC 0.9973   accuracy@0.5 0.9810
+approve everything                accuracy     0.8338
+
+
+#How much each feature contribute to AUC drop
+feature                     AUC drop when shuffled
+assessor_note_length                        0.4328
+policy_tenure_months                        0.0066
+diagnosis_group                             0.0059
+hospital_network                            0.0006
+claim_amount                                0.0003
+documents_complete                          0.0002
+claims_in_last_90d                          0.0001
+declared_ped                                0.0001
+
+For the top feature, answer before you go on: at the moment the model has to decide on a claim, does this value exist yet?
+The assessor writes the note while reviewing the claim, 
+but the model is meant to decide before any assessor sees it. 
+The value doesn't exist yet at prediction time.
+The card proudly named this column as a top predictor, and also named claims_in_last_90d, which measures 0.0001.
+
+---------------------------------------------
+supplied model       accuracy 0.9810   ← their model, on the holdout
+approve everything   accuracy 0.8338   ← no model at all, on the same holdout
+
+What the comparison actually means:
+Approving everything is right whenever a claim was genuinely approved, which is 83.4% of claims, because only 16.6% get rejected.
+So 83.4% accuracy is free, and the model's real contribution is only 98.1 − 83.4 ≈ 15 points.
+Accuracy is misleading when one class dominates. A model could reach 83% by never rejecting anything, which is useless for catching bad claims.
+
+On the same holdout, approving every claim scores 0.834 accuracy, 
+because only 16.6% of claims are rejected. 
+The card's 0.981 is only ~15 points above doing nothing, 
+so accuracy is a weak headline metric for this problem.

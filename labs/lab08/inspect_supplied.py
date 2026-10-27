@@ -17,6 +17,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn.inspection import permutation_importance
 from sklearn.metrics import accuracy_score, roc_auc_score
 
 
@@ -73,7 +74,10 @@ def importance(model, X: pd.DataFrame, y: np.ndarray) -> list[tuple[str, float]]
     Fix its random_state -- this is a lab about reproducibility -- and use a
     few repeats so one lucky shuffle does not decide the answer.
     """
-    raise NotImplementedError("Part A -- see CONCEPTS.md, 'Permutation importance'")
+    r = permutation_importance(model, X, y, scoring="roc_auc",
+                               n_repeats=5, random_state=0)
+    ranking = zip(X.columns, r.importances_mean)
+    return sorted(((str(c), float(d)) for c, d in ranking), key=lambda t: t[1], reverse=True)
 
 
 if __name__ == "__main__":

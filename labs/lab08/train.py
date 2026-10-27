@@ -33,6 +33,7 @@ import numpy as np
 import pandas as pd
 import sklearn
 import yaml
+from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import accuracy_score, roc_auc_score
 
 HERE = Path(__file__).resolve().parent
@@ -152,7 +153,15 @@ def load_data(p: dict) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     how the file happened to be written. Ask: if someone re-exported the parquet
     with the rows shuffled, would your fingerprint change?
     """
-    raise NotImplementedError("Part B -- see CODE_GUIDE.md")
+    d = p["data"]
+    df = pd.read_parquet(ROOT / d["path"])
+    # A stable order, independent of the file: the seed fixes which *positions*
+    # early stopping holds out, so the rows in those positions must not move.
+    df = df.sort_values(d["sort_key"], kind="mergesort").reset_index(drop=True)
+    months = df["month_index"]
+    train = df[months.between(*d["train_months"])]
+    hold = df[months.between(*d["holdout_months"])]
+    return df, train, hold
 
 
 def prep(rows: pd.DataFrame, p: dict) -> pd.DataFrame:
@@ -166,7 +175,13 @@ def prep(rows: pd.DataFrame, p: dict) -> pd.DataFrame:
     was handed. A classic source of silent disagreement -- or is it, here?
     Test it before you "fix" it: CONCEPTS.md, "Category order".
     """
-    raise NotImplementedError("Part B -- see CODE_GUIDE.md")
+    f = p["features"]
+    X = rows[f["numeric"] + f["categorical"] + f["boolean"]].copy()
+    for c in f["categorical"]:
+        X[c] = X[c].astype(pd.CategoricalDtype(f["categories"][c]))
+    for c in f["boolean"]:
+        X[c] = X[c].astype(int)
+    return X
 
 
 def build_model(p: dict):
@@ -177,7 +192,10 @@ def build_model(p: dict):
     `early_stopping`, `validation_fraction`, `random_state`), and make the fix
     a value in params.yaml, not a literal in code.
     """
-    raise NotImplementedError("Part B -- see CODE_GUIDE.md")
+    m = p["model"]
+    return HistGradientBoostingClassifier(categorical_features="from_dtype",
+                                          random_state=m["random_state"],
+                                          **m["hyperparameters"])
 
 
 if __name__ == "__main__":

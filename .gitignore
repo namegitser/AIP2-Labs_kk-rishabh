@@ -23,3 +23,4 @@ __pycache__/
 
 # Secrets -- API keys go in .env, and .env never goes anywhere.
 .env
+/my_notes_kk

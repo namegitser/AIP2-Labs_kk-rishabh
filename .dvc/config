@@ -1,0 +1,4 @@
+[core]
+    remote = teamstore
+['remote "teamstore"']
+    url = /workspace/.dvcstore
