@@ -1,0 +1,10 @@
+# A colleague's first attempt at containerising the service. It works.
+# Build it, run it, measure it -- then write labs/lab09/Dockerfile to beat it.
+#
+#   docker build -f labs/lab09/Dockerfile.naive -t claims:naive .
+FROM python:3.12
+WORKDIR /app
+COPY . .
+RUN pip install fastapi uvicorn scikit-learn pandas joblib pyarrow
+ENV MODEL_DIR=/app/artifacts/bundle
+CMD ["uvicorn", "app:app", "--app-dir", "labs/lab09", "--host", "0.0.0.0", "--port", "8000"]
