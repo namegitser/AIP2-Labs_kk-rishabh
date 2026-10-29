@@ -1,0 +1,5 @@
+concurrency=1  batch=1  requests=227  claims_per_s=15.1  p50_ms=67.9  p95_ms=113.7  p99_ms=127.1  mean_ms=66.2  errors=0
+concurrency=8  batch=1  requests=194  claims_per_s=12.7  p50_ms=638.2  p95_ms=881.8  p99_ms=1017.1  mean_ms=628.1  errors=0
+concurrency=32  batch=1  requests=211  claims_per_s=13.4  p50_ms=2286.9  p95_ms=3321.6  p99_ms=3719.2  mean_ms=2354.0  errors=0
+concurrency=4  batch=10  requests=667  claims_per_s=443.2  p50_ms=85.8  p95_ms=126.6  p99_ms=155.8  mean_ms=90.2  errors=0
+concurrency=4  batch=50  requests=579  claims_per_s=1923.8  p50_ms=99.9  p95_ms=153.8  p99_ms=192.6  mean_ms=103.9  errors=0

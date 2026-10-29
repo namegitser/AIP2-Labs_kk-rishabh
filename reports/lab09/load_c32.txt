@@ -1,0 +1,1 @@
+concurrency=32  batch=1  requests=211  claims_per_s=13.4  p50_ms=2286.9  p95_ms=3321.6  p99_ms=3719.2  mean_ms=2354.0  errors=0
