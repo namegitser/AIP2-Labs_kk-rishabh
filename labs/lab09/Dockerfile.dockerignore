@@ -1,0 +1,6 @@
+*
+!labs/lab09/app.py
+!artifacts/bundle/**
+!pyproject.toml
+!uv.lock
+

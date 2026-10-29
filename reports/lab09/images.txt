@@ -1,0 +1,52 @@
+# Lab 9 — Image Measurements
+
+## 1. Naive Image (`claims:naive`)
+- Image size: 2.66 GB (disk usage), 734 MB (content size)
+- Build time: 120.8s (cold build, no cache)
+- Build context transferred: 23.56 MB (6.2s)
+- User: UID 0 (root)
+- scikit-learn version: 1.9.1 (unpinned installation)
+- Contents in /app (25 MB total):
+  - /app/data (1.5 MB) [confidential customer insurance claims data]
+  - /app/.git (9.0 MB) [full git version history and commit metadata]
+  - /app/.dvc & /app/.dvcstore (6.5 MB) [DVC internal caches]
+  - /app/mlflow.db (856 KB) [MLflow experiment database]
+  - /app/decks, /app/reports, /app/quizzes, /app/theory, /app/docs [unnecessary project files]
+- Security and operational findings:
+  1. Excessive image size (2.66 GB) caused by full `python:3.12` base containing unused C toolchains.
+  2. Severe data and privacy leak: copies confidential claims data and internal git history into the image.
+  3. High security risk: runs as `root` (UID 0).
+  4. Fragile reproducibility: pip packages are unpinned (`pip install scikit-learn ...`).
+  5. Slow context transfer: transferred 23.56 MB over 6.2s due to lack of an allowlist `.dockerignore`.
+
+## 2. Production Slim Image (`claims:lab09`)
+- Image size: 656 MB (disk usage), 150 MB (content size) [Reduced by ~2.0 GB!]
+- Build time: 120.3s (2m 0.286s, cold build, no cache)
+- Build context transferred: 320 B (0.5s) [73,000x reduction!]
+- User: UID 10001 (`app`, unprivileged non-root user)
+- scikit-learn version: 1.9.1 (strictly locked via uv.lock)
+- Contents in /app:
+  - /app/.venv [isolated serving runtime only]
+  - /app/labs/lab09/app.py [FastAPI service contract]
+  - /app/artifacts/bundle [model.joblib + metadata.json]
+  - [Zero data leaks: no claims.parquet, no .git, no mlflow.db, no reports/slides]
+- Decisions that drove the improvement:
+  1. Multi-stage build with `python:3.12-slim`: drops compilers, build tools, and package caches from final image.
+  2. Serving-only dependencies (`uv sync --no-dev --no-default-groups`): excludes heavy training tools (DVC, MLflow, pytest).
+  3. Pre-compiled bytecode (`UV_COMPILE_BYTECODE=1`): eliminates runtime .pyc writing overhead on startup.
+  4. Allowlist `Dockerfile.dockerignore`: prevents data/git leakage and shrinks context from 23.56 MB to 320 B.
+  5. Unprivileged UID 10001 user and python urllib `/ready` `HEALTHCHECK`: ensures enterprise security and orchestrator awareness.
+
+## 3. Side-by-Side Comparison Table
+
+| Decision | Naive (`claims:naive`) | Yours (`claims:lab09`) | Delta / Impact |
+|---|---|---|---|
+| **Base image** | `python:3.12` (Debian full) | `python:3.12-slim` | **-1,036 MB** (drops unused C compilers & packages) |
+| **Build style** | Single-stage | Multi-stage (builder -> runtime) | Leaves build tools (`uv`) and package caches behind |
+| **Dependencies** | Unpinned, all runtime | Lockfile (`uv.lock`), serving only | **-336 MB** in `.venv` (excludes DVC, MLflow, pytest) |
+| **Context transferred** | 23.56 MB | 320 B | **-23.56 MB** (73,000x reduction via allowlist `.dockerignore`) |
+| **Total image size** | 2.66 GB | 656 MB | **-2.00 GB** (-75.3% reduction!) |
+| **scikit-learn version** | 1.9.1 (unpinned, by luck) | 1.9.1 (pinned by `uv.lock`) | Guaranteed bit-identical reproducibility across builds |
+| **User** | 0 (`root`) | 10001 (`app`) | Least-privilege enterprise security |
+| **Cold start (ready)** | — | ~10.5 s (model load 3.8s) | Healthy at ~13.5s |
+

@@ -105,6 +105,20 @@ def metadata() -> dict:
 #  YOURS -- the contract, and the three endpoints that use it.
 # ════════════════════════════════════════════════════════════════════════════
 
+Plan = Literal["bronze", "gold", "platinum", "silver"]
+Language = Literal["en", "hi-en"]
+Channel = Literal["agent", "app", "branch", "email"]
+DiagnosisGroup = Literal[
+    "accident_injury", "cardiac", "cataract", "cosmetic", "dengue",
+    "dental_nonaccident", "gastro", "hernia", "infection_fever", "ivf",
+    "kidney_stone", "knee_replacement", "maternity", "mental_health",
+    "oncology", "orthopedic_fracture", "other", "respiratory"
+]
+AdmissionType = Literal["emergency", "planned"]
+HospitalNetwork = Literal["excluded_provider", "network", "non_network"]
+ClaimRoute = Literal["cashless", "reimbursement"]
+
+
 class Claim(BaseModel):
     """One claim, as a caller sends it. This class IS the contract.
 
@@ -115,22 +129,43 @@ class Claim(BaseModel):
     flags, and numeric bounds (Field(ge=..., le=...)) that no real claim
     violates but a typo would. See CODE_GUIDE.md §2.
     """
-    claim_id: str
+    model_config = ConfigDict(extra="forbid")
+
+    claim_id: str = Field(min_length=1)
+    plan: Plan
+    sum_insured: float = Field(gt=0)
+    eldest_age: int = Field(ge=0, le=120)
+    declared_ped: bool
+    policy_tenure_months: float = Field(ge=0)
+    language: Language
+    city_tier: int = Field(ge=1, le=3)
+    channel: Channel
+    diagnosis_group: DiagnosisGroup
+    admission_type: AdmissionType
+    hospital_network: HospitalNetwork
+    claim_route: ClaimRoute
+    claim_amount: float = Field(gt=0)
+    claim_to_si_ratio: float = Field(ge=0.0, le=1.0)
+    length_of_stay_days: int = Field(ge=0)
+    room_rent_ratio: float = Field(ge=0.0)
+    documents_complete: bool
+    notified_on_time: bool
+    claims_in_last_90d: int = Field(ge=0)
 
 
 class Batch(BaseModel):
     """{"claims": [Claim, ...]} -- at least 1, at most 500."""
-    claims: list[Claim]
+    claims: list[Claim] = Field(min_length=1, max_length=500)
 
 
 @app.post("/predict", response_model=Decision)
 def predict(claim: Claim) -> Decision:
-    raise NotImplementedError("Part A -- see CODE_GUIDE.md §2")
+    return decide([claim])[0]
 
 
 @app.post("/predict/batch", response_model=list[Decision])
 def predict_batch(batch: Batch) -> list[Decision]:
-    raise NotImplementedError("Part A -- see CODE_GUIDE.md §2")
+    return decide(batch.claims)
 
 
 @app.get("/ready")
@@ -138,4 +173,10 @@ def ready() -> dict:
     """200 {"status": "ready", "model_version": ..., "load_ms": ...} once the model
     is loaded; 503 before that. Liveness (/health) and readiness are different
     questions -- CONCEPTS.md says why an orchestrator needs both."""
-    raise NotImplementedError("Part A -- see CODE_GUIDE.md §2")
+    if "model" not in STATE:
+        raise HTTPException(status_code=503, detail="model not loaded")
+    return {
+        "status": "ready",
+        "model_version": STATE["version"],
+        "load_ms": STATE["load_ms"],
+    }
