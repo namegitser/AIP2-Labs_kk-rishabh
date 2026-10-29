@@ -5,10 +5,28 @@ stages:
       - data/claims/claims.parquet
       - labs/lab08/train.py
     params:
-      - labs/lab08/params.yaml:         # every key in this file; not ./params.yaml
+      - labs/lab08/params.yaml: # every key in this file; not ./params.yaml
     outs:
       - artifacts/lab08/model.joblib
       - artifacts/lab08/predictions.parquet
     metrics:
       - artifacts/lab08/metrics.json:
-          cache: false                  # small, committed to git, diffable
+          cache: false # small, committed to git, diffable
+  operating_point:
+    cmd: python labs/lab08/operating_point.py
+    deps:
+      - data/claims/claims.parquet
+      - artifacts/lab08/predictions.parquet
+      - labs/lab08/operating_point.py
+    outs:
+      - artifacts/lab08/operating_point.json
+  bundle:
+    cmd: python labs/lab09/bundle.py
+    deps:
+      - artifacts/lab08/model.joblib
+      - artifacts/lab08/metrics.json
+      - artifacts/lab08/operating_point.json
+      - labs/lab08/params.yaml
+      - labs/lab09/bundle.py
+    outs:
+      - artifacts/bundle
