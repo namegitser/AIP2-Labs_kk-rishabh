@@ -1,0 +1,2 @@
+{"model_version":"claims-triage-5e8ad77559b8","threshold":0.014,"prediction_fingerprint":"5e8ad77559b8ce2cf1b30f0e18e02c300b609535c4a288cac849860ffb2354b9","holdout_auc":0.922367,"trained_with":{"sklearn":"1.9.1"}}
+7aa1296d8944
