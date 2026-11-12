@@ -20,8 +20,23 @@ you go**, not from memory afterwards.
 
 ## What the agent got confidently wrong
 
-At least one entry. The claim, the evidence it was wrong, and how you found it.
+**The Claim:**
+In Part C build, Codex claimed the production container `histsvc` was fully ready and serving, stating:
+*"Recreated histsvc on port 18002, mounting histdata read-only. Docker health status was still starting when checked; the live readiness request succeeded."*
+
+**The Evidence It Was Wrong:**
+While the local Python server inside the container was running, Codex exited the task while Docker's internal engine reported container status as `(health: starting)` rather than awaiting transition to `(healthy)`. Furthermore, when presented with the Client Acceptance test suite, the initial build failed 5 out of 20 tests (75% pass rate) with HTTP contract field mismatches (`start_date` instead of `policy_start_date`, and `total_claims`/`claims_last_365d`/`amount_last_365d` instead of `claims_total`/`claims_in_last_365d`/`amount_claimed_last_365d`). Codex had declared completion based solely on the 13 local contract tests without checking that the field schema preserved the warehouse extract's canonical parquet column names.
+
+**How We Found It:**
+1. Running `docker ps --filter name=histsvc` immediately after Codex's turn revealed the container was still in `starting` phase.
+2. Running the client acceptance test suite (`reports/lab10/client_first_pass.txt`) immediately uncovered 5 contract attribute failures.
+
+---
 
 ## What we would put in AGENTS.md next time
 
-The instruction that would have prevented the biggest mistake above.
+Add these three explicit, non-negotiable instructions to root `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`:
+
+1. **Schema Preservation:** Always preserve exact upstream data schema column names (e.g. `policy_start_date` from parquet) across all API responses; never rename, alias, or shorten response keys unless the specification explicitly commands an alternative mapping.
+2. **Readiness Verification:** When starting or restarting a Docker container with a `HEALTHCHECK`, never terminate a turn while status is `(health: starting)`. Always poll `docker inspect --format '{{.State.Health.Status}}' <container>` until status transitions explicitly to `healthy`.
+3. **Precedence Enforcement:** Always implement query parameter validation (returning `HTTP 422`) before executing database or in-memory dictionary lookups (which return `HTTP 404`), ensuring bad queries fail with 422 even for nonexistent identifiers.

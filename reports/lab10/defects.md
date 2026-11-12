@@ -31,3 +31,11 @@ Record every finding here: what, where, severity, and **found by** (`review`, `o
    - **Severity:** Medium (Contract breakage on summary endpoint).
    - **Found by:** Client acceptance (`test_policy_with_no_claims`, `test_summary_fields`, `test_365_day_window_edges`, `test_summary_matches_the_extract_for_many_policies`).
    - **Classification:** **Spec Gap** (`BRIEF.md` described the metrics in prose; our spec resolved the ambiguity with different field names than the client's test suite).
+
+## Part D — Code Review (`labs/lab10/Dockerfile` & `labs/lab10/app.py`)
+
+5. **HEALTHCHECK spawns Python interpreter (`urllib.request`) in slim container**
+   - **Where:** `labs/lab10/Dockerfile` line 15
+   - **What:** Codex wrote `CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=2)"`. Because `curl` is omitted from `python:3.12-slim` to keep the image small, invoking Python for healthchecks works without extra packages, but incurs small process startup overhead every 10 seconds.
+   - **Severity:** Info / Architectural note.
+   - **Found by:** Review (`REVIEW_CHECKLIST.md` §4).
