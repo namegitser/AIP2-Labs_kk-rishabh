@@ -15,3 +15,19 @@ Record every finding here: what, where, severity, and **found by** (`review`, `o
    - **What:** `test_contract.py` only calls `/ready` after `TestClient` runs `lifespan` startup, so the `503` branch (`if not all(key in STATE for key in ("model", "version", "load_ms"))`) and live container behavior were not exercised by the test suite.
    - **Severity:** Info / Unverified branch.
    - **Found by:** Review (`REVIEW_CHECKLIST.md` §6).
+
+## Part C — Acceptance & Iteration (`labs/lab10/app.py`)
+
+3. **Field naming mismatch on `GET /policies/{policy_id}`: `start_date` vs `policy_start_date`**
+   - **Where:** `labs/lab10/app.py` & `labs/lab10/SPEC.md`
+   - **What:** Client acceptance test `test_policy_record` expected the key `policy_start_date` (matching the column name in `policies.parquet`). Our `SPEC.md` had mapped it to `start_date`, which Codex implemented correctly per our spec.
+   - **Severity:** Medium (Contract breakage with client test).
+   - **Found by:** Client acceptance (`client_first_pass.txt`, 15 passed, 5 failed).
+   - **Classification:** **Spec Gap** (our spec deviated from the parquet column naming instead of preserving `policy_start_date`).
+
+4. **Field naming mismatch on `GET /policies/{policy_id}/summary`**
+   - **Where:** `labs/lab10/app.py` & `labs/lab10/SPEC.md`
+   - **What:** Client acceptance tests expected `claims_total`, `claims_in_last_365d`, and `amount_claimed_last_365d`. Our `SPEC.md` used `total_claims`, `claims_last_365d`, and `amount_last_365d`. Codex implemented our spec precisely.
+   - **Severity:** Medium (Contract breakage on summary endpoint).
+   - **Found by:** Client acceptance (`test_policy_with_no_claims`, `test_summary_fields`, `test_365_day_window_edges`, `test_summary_matches_the_extract_for_many_policies`).
+   - **Classification:** **Spec Gap** (`BRIEF.md` described the metrics in prose; our spec resolved the ambiguity with different field names than the client's test suite).

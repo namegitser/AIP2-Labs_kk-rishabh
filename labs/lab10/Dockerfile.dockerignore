@@ -1,0 +1,4 @@
+*
+!pyproject.toml
+!uv.lock
+!labs/lab10/app.py

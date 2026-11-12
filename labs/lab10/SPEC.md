@@ -49,14 +49,14 @@
     "policy_id": "AUR-7000803",
     "plan": "gold",
     "sum_insured": 500000,
-    "start_date": "2021-04-15",
+    "policy_start_date": "2021-04-15",
     "eldest_age": 48,
     "declared_ped": false,
     "language": "en",
     "city_tier": 1
   }
   ```
-  *(Note: `policy_start_date` from parquet is returned as ISO `YYYY-MM-DD` string under `start_date`).*
+  *(Note: `policy_start_date` from parquet is returned as ISO `YYYY-MM-DD` string).*
 - **Errors:** `422` (malformed `policy_id`), `404` (unknown well-formed `policy_id`).
 
 ### `GET /policies/{policy_id}/claims`
@@ -87,15 +87,15 @@
   $$\text{as\_of} - 365\text{ days} < \text{claim\_date} \le \text{as\_of}$$
   Equivalently: `as_of - timedelta(days=364) <= claim_date <= as_of` (365 calendar days ending on `as_of` inclusive; a claim dated exactly `as_of - 365 days` is **excluded**).
 - **Totals:** Computed over all claims of `policy_id` with `claim_date <= as_of`.
-  - If 0 claims on or before `as_of`: `total_claims = 0`, `claims_last_365d = 0`, `amount_last_365d = 0.0`, `first_claim_date = null`, `last_claim_date = null`.
+  - If 0 claims on or before `as_of`: `claims_total = 0`, `claims_in_last_365d = 0`, `amount_claimed_last_365d = 0.0`, `first_claim_date = null`, `last_claim_date = null`.
 - **Response (`200`):**
   ```json
   {
     "policy_id": "AUR-7000803",
     "as_of": "2025-12-31",
-    "total_claims": 2,
-    "claims_last_365d": 1,
-    "amount_last_365d": 45000.0,
+    "claims_total": 2,
+    "claims_in_last_365d": 1,
+    "amount_claimed_last_365d": 45000.0,
     "first_claim_date": "2024-03-10",
     "last_claim_date": "2025-08-22"
   }

@@ -99,7 +99,7 @@ def test_get_policy_details(client: TestClient) -> None:
         "policy_id": MULTI_PID,
         "plan": str(row["plan"]),
         "sum_insured": int(row["sum_insured"]),
-        "start_date": row["start_date_d"].isoformat(),
+        "policy_start_date": row["start_date_d"].isoformat(),
         "eldest_age": int(row["eldest_age"]),
         "declared_ped": bool(row["declared_ped"]),
         "language": str(row["language"]),
@@ -142,9 +142,9 @@ def test_zero_claim_policy_claims_and_summary(client: TestClient) -> None:
     assert r_sum.json() == {
         "policy_id": ZERO_PID,
         "as_of": "2025-12-31",
-        "total_claims": 0,
-        "claims_last_365d": 0,
-        "amount_last_365d": 0.0,
+        "claims_total": 0,
+        "claims_in_last_365d": 0,
+        "amount_claimed_last_365d": 0.0,
         "first_claim_date": None,
         "last_claim_date": None,
     }
@@ -165,9 +165,9 @@ def test_summary_exact_values_and_365_day_boundary(client: TestClient) -> None:
         window_start = ask - timedelta(days=365)
         recent = upto[upto["claim_date_d"] > window_start]
 
-        assert body["total_claims"] == len(upto)
-        assert body["claims_last_365d"] == len(recent)
-        assert body["amount_last_365d"] == pytest.approx(float(recent["claim_amount"].sum()), rel=1e-6)
+        assert body["claims_total"] == len(upto)
+        assert body["claims_in_last_365d"] == len(recent)
+        assert body["amount_claimed_last_365d"] == pytest.approx(float(recent["claim_amount"].sum()), rel=1e-6)
         assert body["first_claim_date"] == upto["claim_date_d"].min().isoformat()
         assert body["last_claim_date"] == upto["claim_date_d"].max().isoformat()
 
