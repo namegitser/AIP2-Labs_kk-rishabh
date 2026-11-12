@@ -109,3 +109,4 @@ The sheer scale of the batching dividend: going from single requests to batch 50
 
 ### 5.2 The Negative Result
 When developing `app.py`, an initial type assumption assigned `policy_tenure_months: int = Field(ge=0)`. During contract batch testing, real claims failed with HTTP 422: `Input should be a valid integer, got a number with a fractional part (input: 14.2)`. Real-world policy durations in insurance data are computed as fractional years/months (`14.2` months). Pydantic's strictness caught our premature schema assumption, requiring an immediate correction to `float`.
+
