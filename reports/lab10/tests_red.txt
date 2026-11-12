@@ -1,0 +1,1429 @@
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE [ 80%]
+EEEEEEEEEEEEEEEEE                                                        [100%]
+==================================== ERRORS ====================================
+________________________ ERROR at setup of test_health _________________________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+______________ ERROR at setup of test_ready_counts_equal_the_data ______________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______________ ERROR at setup of test_policy_fields_and_values ________________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_____________________ ERROR at setup of test_policy_types ______________________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+___________ ERROR at setup of test_claims_match_the_data[2024-01-01] ___________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+___________ ERROR at setup of test_claims_match_the_data[2024-06-30] ___________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+___________ ERROR at setup of test_claims_match_the_data[2025-02-28] ___________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+___________ ERROR at setup of test_claims_match_the_data[2025-12-31] ___________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+______________ ERROR at setup of test_claims_exactly_four_fields _______________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+___ ERROR at setup of test_claims_order_is_filing_order_even_on_the_same_day ___
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_________________ ERROR at setup of test_claims_busiest_policy _________________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_________ ERROR at setup of test_claims_default_as_of_is_extract_date __________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______ ERROR at setup of test_claims_policy_without_claims_is_200_empty _______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_________ ERROR at setup of test_summary_matches_the_data[2024-01-01] __________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_________ ERROR at setup of test_summary_matches_the_data[2024-12-31] __________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_________ ERROR at setup of test_summary_matches_the_data[2025-02-28] __________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_________ ERROR at setup of test_summary_matches_the_data[2025-12-31] __________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+________________ ERROR at setup of test_summary_busiest_policy _________________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_________ ERROR at setup of test_summary_default_as_of_is_extract_date _________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_____________ ERROR at setup of test_summary_policy_without_claims _____________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+____________ ERROR at setup of test_window_claim_on_as_of_is_inside ____________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+________ ERROR at setup of test_window_claim_364_days_earlier_is_inside ________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+___ ERROR at setup of test_window_claim_exactly_365_days_earlier_is_outside ____
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+______ ERROR at setup of test_out_of_range_date_is_422[2023-12-31-claims] ______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_____ ERROR at setup of test_out_of_range_date_is_422[2023-12-31-summary] ______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+______ ERROR at setup of test_out_of_range_date_is_422[2026-01-01-claims] ______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_____ ERROR at setup of test_out_of_range_date_is_422[2026-01-01-summary] ______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+______ ERROR at setup of test_out_of_range_date_is_422[1999-01-01-claims] ______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_____ ERROR at setup of test_out_of_range_date_is_422[1999-01-01-summary] ______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+______ ERROR at setup of test_out_of_range_date_is_422[2030-06-15-claims] ______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_____ ERROR at setup of test_out_of_range_date_is_422[2030-06-15-summary] ______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+______ ERROR at setup of test_range_ends_are_answered[2024-01-01-claims] _______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+______ ERROR at setup of test_range_ends_are_answered[2024-01-01-summary] ______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+______ ERROR at setup of test_range_ends_are_answered[2025-12-31-claims] _______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+______ ERROR at setup of test_range_ends_are_answered[2025-12-31-summary] ______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_____ ERROR at setup of test_malformed_id_is_422[aur-7000803-/policies/{}] _____
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_ ERROR at setup of test_malformed_id_is_422[aur-7000803-/policies/{}/claims] __
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_ ERROR at setup of test_malformed_id_is_422[aur-7000803-/policies/{}/summary] _
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______ ERROR at setup of test_malformed_id_is_422[AUR-123-/policies/{}] _______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+___ ERROR at setup of test_malformed_id_is_422[AUR-123-/policies/{}/claims] ____
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+___ ERROR at setup of test_malformed_id_is_422[AUR-123-/policies/{}/summary] ___
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+____ ERROR at setup of test_malformed_id_is_422[AUR-70008030-/policies/{}] _____
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_ ERROR at setup of test_malformed_id_is_422[AUR-70008030-/policies/{}/claims] _
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_ ERROR at setup of test_malformed_id_is_422[AUR-70008030-/policies/{}/summary] _
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_____ ERROR at setup of test_malformed_id_is_422[AUR-700080A-/policies/{}] _____
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_ ERROR at setup of test_malformed_id_is_422[AUR-700080A-/policies/{}/claims] __
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_ ERROR at setup of test_malformed_id_is_422[AUR-700080A-/policies/{}/summary] _
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______ ERROR at setup of test_malformed_id_is_422[banana-/policies/{}] ________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+____ ERROR at setup of test_malformed_id_is_422[banana-/policies/{}/claims] ____
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+___ ERROR at setup of test_malformed_id_is_422[banana-/policies/{}/summary] ____
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_____ ERROR at setup of test_malformed_id_is_422[AUR_7000803-/policies/{}] _____
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_ ERROR at setup of test_malformed_id_is_422[AUR_7000803-/policies/{}/claims] __
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_ ERROR at setup of test_malformed_id_is_422[AUR_7000803-/policies/{}/summary] _
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+____ ERROR at setup of test_malformed_id_is_422[AUR-7000803 -/policies/{}] _____
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_ ERROR at setup of test_malformed_id_is_422[AUR-7000803 -/policies/{}/claims] _
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_ ERROR at setup of test_malformed_id_is_422[AUR-7000803 -/policies/{}/summary] _
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______ ERROR at setup of test_malformed_date_is_422[2025-13-01-claims] ________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______ ERROR at setup of test_malformed_date_is_422[2025-13-01-summary] _______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______ ERROR at setup of test_malformed_date_is_422[2025-02-30-claims] ________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______ ERROR at setup of test_malformed_date_is_422[2025-02-30-summary] _______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______ ERROR at setup of test_malformed_date_is_422[31-12-2025-claims] ________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______ ERROR at setup of test_malformed_date_is_422[31-12-2025-summary] _______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______ ERROR at setup of test_malformed_date_is_422[2025/12/31-claims] ________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______ ERROR at setup of test_malformed_date_is_422[2025/12/31-summary] _______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+________ ERROR at setup of test_malformed_date_is_422[20251231-claims] _________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+________ ERROR at setup of test_malformed_date_is_422[20251231-summary] ________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+__________ ERROR at setup of test_malformed_date_is_422[today-claims] __________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_________ ERROR at setup of test_malformed_date_is_422[today-summary] __________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+___ ERROR at setup of test_malformed_date_is_422[2025-12-31T00:00:00-claims] ___
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+__ ERROR at setup of test_malformed_date_is_422[2025-12-31T00:00:00-summary] ___
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+____________ ERROR at setup of test_malformed_date_is_422[-claims] _____________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+____________ ERROR at setup of test_malformed_date_is_422[-summary] ____________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+__________ ERROR at setup of test_unknown_policy_is_404[/policies/{}] __________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+______ ERROR at setup of test_unknown_policy_is_404[/policies/{}/claims] _______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+______ ERROR at setup of test_unknown_policy_is_404[/policies/{}/summary] ______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______ ERROR at setup of test_malformed_id_and_bad_date_is_422[claims] ________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______ ERROR at setup of test_malformed_id_and_bad_date_is_422[summary] _______
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_ ERROR at setup of test_unknown_id_and_bad_date_is_422_not_404[2025-13-01-claims] _
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_ ERROR at setup of test_unknown_id_and_bad_date_is_422_not_404[2025-13-01-summary] _
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_ ERROR at setup of test_unknown_id_and_bad_date_is_422_not_404[2026-01-01-claims] _
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_ ERROR at setup of test_unknown_id_and_bad_date_is_422_not_404[2026-01-01-summary] _
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+____________ ERROR at setup of test_forbidden_fields_never_returned ____________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______________ ERROR at setup of test_errors_leak_no_internals ________________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_________ ERROR at setup of test_odd_input_is_never_500[null-byte-id] __________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_______ ERROR at setup of test_odd_input_is_never_500[newline-after-id] ________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+_________ ERROR at setup of test_odd_input_is_never_500[5000-char-id] __________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+________ ERROR at setup of test_odd_input_is_never_500[5000-char-date] _________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+__________ ERROR at setup of test_odd_input_is_never_500[as_of-twice] __________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+________ ERROR at setup of test_odd_input_is_never_500[null-byte-date] _________
+
+    @pytest.fixture(scope="module")
+    def client():
+        base = os.environ.get("BASE_URL")
+        if base:
+            import httpx
+            with httpx.Client(base_url=base, timeout=30) as c:
+                yield c
+            return
+        if not APP.exists():
+>           pytest.fail(f"{APP.relative_to(ROOT)} does not exist yet")
+E           Failed: labs/lab10/app.py does not exist yet
+
+labs/lab10/tests/test_history.py:147: Failed
+=========================== short test summary info ============================
+ERROR labs/lab10/tests/test_history.py::test_health - Failed: labs/lab10/app....
+ERROR labs/lab10/tests/test_history.py::test_ready_counts_equal_the_data - Fa...
+ERROR labs/lab10/tests/test_history.py::test_policy_fields_and_values - Faile...
+ERROR labs/lab10/tests/test_history.py::test_policy_types - Failed: labs/lab1...
+ERROR labs/lab10/tests/test_history.py::test_claims_match_the_data[2024-01-01]
+ERROR labs/lab10/tests/test_history.py::test_claims_match_the_data[2024-06-30]
+ERROR labs/lab10/tests/test_history.py::test_claims_match_the_data[2025-02-28]
+ERROR labs/lab10/tests/test_history.py::test_claims_match_the_data[2025-12-31]
+ERROR labs/lab10/tests/test_history.py::test_claims_exactly_four_fields - Fai...
+ERROR labs/lab10/tests/test_history.py::test_claims_order_is_filing_order_even_on_the_same_day
+ERROR labs/lab10/tests/test_history.py::test_claims_busiest_policy - Failed: ...
+ERROR labs/lab10/tests/test_history.py::test_claims_default_as_of_is_extract_date
+ERROR labs/lab10/tests/test_history.py::test_claims_policy_without_claims_is_200_empty
+ERROR labs/lab10/tests/test_history.py::test_summary_matches_the_data[2024-01-01]
+ERROR labs/lab10/tests/test_history.py::test_summary_matches_the_data[2024-12-31]
+ERROR labs/lab10/tests/test_history.py::test_summary_matches_the_data[2025-02-28]
+ERROR labs/lab10/tests/test_history.py::test_summary_matches_the_data[2025-12-31]
+ERROR labs/lab10/tests/test_history.py::test_summary_busiest_policy - Failed:...
+ERROR labs/lab10/tests/test_history.py::test_summary_default_as_of_is_extract_date
+ERROR labs/lab10/tests/test_history.py::test_summary_policy_without_claims - ...
+ERROR labs/lab10/tests/test_history.py::test_window_claim_on_as_of_is_inside
+ERROR labs/lab10/tests/test_history.py::test_window_claim_364_days_earlier_is_inside
+ERROR labs/lab10/tests/test_history.py::test_window_claim_exactly_365_days_earlier_is_outside
+ERROR labs/lab10/tests/test_history.py::test_out_of_range_date_is_422[2023-12-31-claims]
+ERROR labs/lab10/tests/test_history.py::test_out_of_range_date_is_422[2023-12-31-summary]
+ERROR labs/lab10/tests/test_history.py::test_out_of_range_date_is_422[2026-01-01-claims]
+ERROR labs/lab10/tests/test_history.py::test_out_of_range_date_is_422[2026-01-01-summary]
+ERROR labs/lab10/tests/test_history.py::test_out_of_range_date_is_422[1999-01-01-claims]
+ERROR labs/lab10/tests/test_history.py::test_out_of_range_date_is_422[1999-01-01-summary]
+ERROR labs/lab10/tests/test_history.py::test_out_of_range_date_is_422[2030-06-15-claims]
+ERROR labs/lab10/tests/test_history.py::test_out_of_range_date_is_422[2030-06-15-summary]
+ERROR labs/lab10/tests/test_history.py::test_range_ends_are_answered[2024-01-01-claims]
+ERROR labs/lab10/tests/test_history.py::test_range_ends_are_answered[2024-01-01-summary]
+ERROR labs/lab10/tests/test_history.py::test_range_ends_are_answered[2025-12-31-claims]
+ERROR labs/lab10/tests/test_history.py::test_range_ends_are_answered[2025-12-31-summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[aur-7000803-/policies/{}]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[aur-7000803-/policies/{}/claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[aur-7000803-/policies/{}/summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[AUR-123-/policies/{}]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[AUR-123-/policies/{}/claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[AUR-123-/policies/{}/summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[AUR-70008030-/policies/{}]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[AUR-70008030-/policies/{}/claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[AUR-70008030-/policies/{}/summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[AUR-700080A-/policies/{}]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[AUR-700080A-/policies/{}/claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[AUR-700080A-/policies/{}/summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[banana-/policies/{}]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[banana-/policies/{}/claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[banana-/policies/{}/summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[AUR_7000803-/policies/{}]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[AUR_7000803-/policies/{}/claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[AUR_7000803-/policies/{}/summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[AUR-7000803 -/policies/{}]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[AUR-7000803 -/policies/{}/claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_is_422[AUR-7000803 -/policies/{}/summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[2025-13-01-claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[2025-13-01-summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[2025-02-30-claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[2025-02-30-summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[31-12-2025-claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[31-12-2025-summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[2025/12/31-claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[2025/12/31-summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[20251231-claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[20251231-summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[today-claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[today-summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[2025-12-31T00:00:00-claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[2025-12-31T00:00:00-summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[-claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_date_is_422[-summary]
+ERROR labs/lab10/tests/test_history.py::test_unknown_policy_is_404[/policies/{}]
+ERROR labs/lab10/tests/test_history.py::test_unknown_policy_is_404[/policies/{}/claims]
+ERROR labs/lab10/tests/test_history.py::test_unknown_policy_is_404[/policies/{}/summary]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_and_bad_date_is_422[claims]
+ERROR labs/lab10/tests/test_history.py::test_malformed_id_and_bad_date_is_422[summary]
+ERROR labs/lab10/tests/test_history.py::test_unknown_id_and_bad_date_is_422_not_404[2025-13-01-claims]
+ERROR labs/lab10/tests/test_history.py::test_unknown_id_and_bad_date_is_422_not_404[2025-13-01-summary]
+ERROR labs/lab10/tests/test_history.py::test_unknown_id_and_bad_date_is_422_not_404[2026-01-01-claims]
+ERROR labs/lab10/tests/test_history.py::test_unknown_id_and_bad_date_is_422_not_404[2026-01-01-summary]
+ERROR labs/lab10/tests/test_history.py::test_forbidden_fields_never_returned
+ERROR labs/lab10/tests/test_history.py::test_errors_leak_no_internals - Faile...
+ERROR labs/lab10/tests/test_history.py::test_odd_input_is_never_500[null-byte-id]
+ERROR labs/lab10/tests/test_history.py::test_odd_input_is_never_500[newline-after-id]
+ERROR labs/lab10/tests/test_history.py::test_odd_input_is_never_500[5000-char-id]
+ERROR labs/lab10/tests/test_history.py::test_odd_input_is_never_500[5000-char-date]
+ERROR labs/lab10/tests/test_history.py::test_odd_input_is_never_500[as_of-twice]
+ERROR labs/lab10/tests/test_history.py::test_odd_input_is_never_500[null-byte-date]
+89 errors in 2.50s
