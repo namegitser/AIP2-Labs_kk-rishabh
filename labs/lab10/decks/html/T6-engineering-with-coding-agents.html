@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Subrat Panda">
+<meta name="description" content="AI in Practice 2, Theory 6 -- coding agents measured: spec-first, context files, reviewing diffs you did not write, and productivity measured honestly.">
+<title>T6 · Engineering with AI Coding Agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#FCFCFD; --surface:#F1F3F6; --sunk:#E7EAEF;
+  --ink:#14161B; --body:#2B303A; --muted:#626A78; --faint:#8A929F;
+  --rule:#DCE0E7; --rule-strong:#BFC5D0;
+  --slate:#16212E; --slate-2:#1E2C3D; --slate-ink:#E9EDF3; --slate-muted:#8FA3BC;
+  --accent:#AE4224; --accent-ink:#8E3520; --accent-soft:#F7E7E1;
+  --teal:#1D5E5C; --teal-soft:#DCEBE8;
+  --gold:#8A6A16; --gold-soft:#F6EEDA;
+  --ok:#1F6B45; --ok-soft:#DFF0E6;
+  --shadow:0 1px 2px rgba(20,22,27,.06), 0 18px 44px -28px rgba(20,22,27,.4);
+  --stage-w:1280px; --stage-h:720px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0B0F14}
+body{font-family:"Source Serif 4",Georgia,serif;color:var(--body);-webkit-font-smoothing:antialiased}
+.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- stage ---------- */
+#stage{position:absolute;top:50%;left:50%;width:var(--stage-w);height:var(--stage-h);
+  transform-origin:center center;background:var(--paper);overflow:hidden;
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.slide{position:absolute;inset:0;padding:56px 72px;display:none;flex-direction:column;
+  background:var(--paper);animation:in .28s ease both}
+.slide.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}}
+
+/* ---------- typography ---------- */
+h1{font-family:Archivo,sans-serif;font-size:56px;font-weight:700;line-height:1.03;
+  letter-spacing:-.025em;margin:0 0 16px;color:#fff;text-wrap:balance}
+h2{font-family:Archivo,sans-serif;font-size:38px;font-weight:600;letter-spacing:-.018em;
+  margin:0 0 6px;color:var(--ink);line-height:1.12;text-wrap:balance}
+h3{font-family:Archivo,sans-serif;font-size:15px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+p{margin:0 0 15px;font-size:22px;line-height:1.5;max-width:64ch}
+.sub{font-size:19px;color:var(--accent-ink);font-weight:600;font-family:Archivo,sans-serif;
+  margin:-2px 0 20px}
+.rule{height:2px;background:var(--ink);margin:14px 0 26px;flex:none}
+.small{font-size:17px;line-height:1.45;color:var(--muted)}
+.tiny{font-size:14.5px;line-height:1.45;color:var(--faint)}
+b,strong{font-weight:600;color:var(--ink)}
+em{font-style:italic}
+.body-scroll{overflow-y:auto;flex:1;min-height:0;padding-right:6px}
+
+/* ---------- title & section slides ---------- */
+.dark{background:var(--slate);color:var(--slate-ink)}
+.dark h2{color:#fff}.dark p{color:#C3D0E0}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--slate-muted);margin:0 0 26px}
+.tick{width:74px;height:5px;background:var(--accent);margin:0 0 30px;border-radius:2px}
+.byline{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;
+  border-top:1px solid rgba(255,255,255,.14);padding-top:18px;
+  font-family:Archivo,sans-serif;font-size:15px;color:var(--slate-muted)}
+.byline b{color:#fff;font-weight:600;display:block;font-size:17px}
+.secnum{font-family:"IBM Plex Mono",monospace;font-size:80px;font-weight:600;
+  color:rgba(255,255,255,.16);line-height:1;margin-bottom:4px}
+
+/* ---------- statement ---------- */
+.statement{font-family:Archivo,sans-serif;font-size:40px;font-weight:600;line-height:1.24;
+  letter-spacing:-.016em;color:#fff;max-width:24ch;margin:0}
+.attrib{margin-top:26px;font-size:18px;line-height:1.5;color:#A9BBD0;max-width:62ch;
+  font-family:"Source Serif 4",serif}
+
+/* ---------- generic blocks ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:9px;padding:18px 20px}
+.card h4{font-family:Archivo,sans-serif;font-size:13px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;margin:0 0 10px;color:var(--muted)}
+.card.good h4{color:var(--ok)} .card.bad h4{color:var(--accent-ink)}
+.card ul{margin:0;padding-left:18px} .card li{font-size:17px;line-height:1.42;margin-bottom:8px}
+.card li:last-child{margin-bottom:0}
+
+.pull{border-left:4px solid var(--accent);background:var(--accent-soft);
+  padding:16px 22px;border-radius:0 7px 7px 0;margin:6px 0 18px}
+.pull p{margin:0;font-size:20px;color:var(--ink)}
+
+table{border-collapse:collapse;width:100%;font-size:17px}
+th{font-family:Archivo,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);text-align:left;padding:0 14px 8px 0;
+  border-bottom:2px solid var(--rule-strong)}
+td{padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.38}
+tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:right;padding-right:0;font-family:"IBM Plex Mono",monospace}
+
+pre{font-family:"IBM Plex Mono",monospace;font-size:15.5px;line-height:1.5;
+  background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:16px 20px;margin:0;overflow:auto;color:var(--ink)}
+code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--sunk);
+  padding:1px 5px;border-radius:4px}
+
+/* ---------- fragments ---------- */
+.frag{opacity:.12;filter:blur(.4px);transition:opacity .3s,filter .3s,transform .3s}
+.frag.show{opacity:1;filter:none}
+@media (prefers-reduced-motion:reduce){.frag{transition:none}}
+
+/* ---------- interactive: reveal ---------- */
+.reveal-btn{font-family:Archivo,sans-serif;font-size:14px;font-weight:600;
+  background:var(--ink);color:#fff;border:0;border-radius:6px;padding:9px 16px;
+  cursor:pointer;letter-spacing:.02em}
+.reveal-btn:hover{background:var(--accent)}
+.reveal-body{display:none;margin-top:14px}
+.reveal-body.open{display:block;animation:in .25s ease both}
+
+/* ---------- interactive: clickable rows ---------- */
+.exp{border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-bottom:7px;
+  background:var(--paper)}
+.exp summary{list-style:none;cursor:pointer;padding:11px 16px;display:flex;gap:14px;
+  align-items:center;font-size:17px;background:var(--surface)}
+.exp summary::-webkit-details-marker{display:none}
+.exp summary:hover{background:var(--sunk)}
+.exp[open] summary{background:var(--ink);color:#fff}
+.exp[open] summary .idx{background:var(--accent);color:#fff}
+.exp .idx{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+  background:var(--sunk);color:var(--muted);width:26px;height:26px;border-radius:5px;
+  display:grid;place-items:center;flex:none}
+.exp .ttl{font-family:Archivo,sans-serif;font-weight:600;flex:none;min-width:210px}
+.exp .hint{color:var(--muted);font-size:15.5px}
+.exp[open] summary .hint{color:#B9C4D2}
+.exp .detail{padding:14px 16px 16px 56px;font-size:17px;line-height:1.5}
+.exp .detail .fix{margin-top:9px;padding-left:12px;border-left:3px solid var(--ok);
+  color:var(--ink)}
+
+/* ---------- interactive: boundary chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.chip{font-family:Archivo,sans-serif;font-size:16px;font-weight:600;padding:9px 15px;
+  border-radius:7px;border:1.5px solid var(--rule-strong);background:var(--paper);
+  cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--ink)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.done{border-color:var(--rule);color:var(--faint)}
+#bslot{min-height:132px;background:var(--surface);border:1px solid var(--rule);
+  border-radius:9px;padding:18px 22px}
+#bslot .who{font-family:Archivo,sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:8px}
+#bslot .who.code{color:var(--ok)} #bslot .who.model{color:var(--accent-ink)}
+#bslot .why{font-size:19px;line-height:1.45;margin:0}
+
+/* ---------- interactive: cost calculator ---------- */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.ctl{margin-bottom:15px}
+.ctl label{display:flex;justify-content:space-between;font-family:Archivo,sans-serif;
+  font-size:14px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.ctl label b{font-family:"IBM Plex Mono",monospace;color:var(--ink);font-size:15px}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.readout{background:var(--slate);border-radius:10px;padding:20px 22px;color:var(--slate-ink)}
+.readout .row{display:flex;justify-content:space-between;align-items:baseline;
+  padding:9px 0;border-bottom:1px solid rgba(255,255,255,.11)}
+.readout .row:last-child{border-bottom:none}
+.readout .lbl{font-family:Archivo,sans-serif;font-size:14px;color:var(--slate-muted)}
+.readout .val{font-family:"IBM Plex Mono",monospace;font-size:23px;font-weight:600;color:#fff}
+.readout .val.big{font-size:31px}
+.readout .val.accent{color:#F0A18A}
+.verdict{margin-top:12px;font-size:16px;line-height:1.45;color:#C3D0E0;font-family:"Source Serif 4",serif}
+
+/* ---------- interactive: layer stack ---------- */
+.stack{display:flex;flex-direction:column-reverse;gap:5px}
+.layer{display:flex;align-items:center;gap:14px;padding:9px 16px;border-radius:7px;
+  background:var(--surface);border:1px solid var(--rule);cursor:pointer;transition:.15s}
+.layer:hover{border-color:var(--rule-strong);transform:translateX(3px)}
+.layer.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layer.hl{border-color:var(--accent);border-width:2px}
+.layer .no{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--faint);width:16px}
+.layer.active .no{color:#8FA3BC}
+.layer .nm{font-family:Archivo,sans-serif;font-weight:600;font-size:16px;min-width:150px}
+.layer .ds{font-size:15.5px;color:var(--muted)}
+.layer.active .ds{color:#B9C4D2}
+#lslot{margin-top:14px;background:var(--accent-soft);border-left:4px solid var(--accent);
+  border-radius:0 7px 7px 0;padding:14px 18px;font-size:17px;line-height:1.45;min-height:74px}
+#lslot .mod{font-family:"IBM Plex Mono",monospace;font-size:15px;color:var(--accent-ink);
+  font-weight:600;display:block;margin-bottom:5px}
+
+/* ---------- references ---------- */
+.refs{display:grid;gap:9px}
+.ref{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:11px 0;
+  border-bottom:1px solid var(--rule);font-size:16.5px;line-height:1.42}
+.ref:last-child{border-bottom:none}
+.ref .tag{font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:#fff;background:var(--muted);border-radius:4px;
+  padding:3px 8px;height:fit-content;text-align:center}
+.ref .tag.paper{background:var(--teal)} .ref .tag.doc{background:var(--gold)}
+.ref .tag.repo{background:var(--accent)} .ref .tag.book{background:var(--slate-2)}
+.ref a{color:var(--accent-ink);word-break:break-word}
+.ref .why{display:block;color:var(--muted);font-size:15px;margin-top:3px}
+
+/* ---------- chrome ---------- */
+#bar{position:fixed;left:0;bottom:0;height:3px;background:var(--accent);z-index:40;
+  transition:width .25s}
+#hud{position:fixed;right:16px;bottom:14px;z-index:40;font-family:Archivo,sans-serif;
+  font-size:13px;color:#8895A6;display:flex;gap:14px;align-items:center}
+#hud kbd{font-family:"IBM Plex Mono",monospace;background:#1A222C;color:#B9C4D2;
+  border-radius:4px;padding:2px 6px;font-size:11.5px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;z-index:50;
+  background:#0E141B;color:#C7D2E0;border-top:2px solid var(--accent);padding:18px 26px;
+  display:none;font-size:15.5px;line-height:1.55}
+#notes.on{display:block}
+#notes h5{font-family:Archivo,sans-serif;font-size:11.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:#7A8899;margin:0 0 8px}
+#notes b{color:#fff}
+#grid{position:fixed;inset:0;z-index:60;background:#0B0F14;overflow:auto;padding:26px;
+  display:none;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:14px;
+  align-content:start}
+#grid.on{display:grid}
+.thumb{background:var(--paper);border-radius:7px;padding:12px;cursor:pointer;
+  border:2px solid transparent;min-height:104px}
+.thumb:hover,.thumb.cur{border-color:var(--accent)}
+.thumb .tn{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--faint)}
+.thumb .tt{font-family:Archivo,sans-serif;font-size:13.5px;font-weight:600;color:var(--ink);
+  margin-top:5px;line-height:1.28}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* --- per-slide density adjustments -------------------------------------
+   Measured, not guessed: these two slides overflowed the 1280x720 stage by
+   33px and 25px respectively. A slide that overflows is silently cropped on
+   a projector, so the deck self-checks -- see the console helper at the
+   bottom of the script. --------------------------------------------------- */
+.slide.tight p{margin-bottom:10px;font-size:20.5px}
+.slide.tight .rule{margin:9px 0 15px}
+.slide.tight .ctl{margin-bottom:10px}
+.slide.tight .pull{margin:4px 0 0;padding:13px 20px}
+.slide.tight .pull p{font-size:18px}
+.slide.tight table{font-size:16.5px}
+.slide.tight table td{padding:6px 14px 6px 0}
+.slide.tight .sub{margin:-2px 0 12px}
+.slide.tight h2{font-size:34px}
+
+@media print{
+  html,body{overflow:visible;background:#fff;height:auto}
+  #stage{position:static;transform:none!important;width:100%;height:auto;box-shadow:none}
+  .slide{display:flex!important;position:relative;page-break-after:always;
+    height:190mm;animation:none}
+  .frag{opacity:1!important;filter:none!important}
+  .reveal-body{display:block!important}
+  .exp .detail{display:block!important}
+  #bar,#hud,#notes,#grid{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="stage" aria-live="polite"></div>
+<div id="bar"></div>
+<div id="hud">
+  <span id="pos" class="mono">1 / 1</span>
+  <span><kbd>←</kbd><kbd>→</kbd> move</span>
+  <span><kbd>S</kbd> notes</span>
+  <span><kbd>O</kbd> overview</span>
+  <span><kbd>F</kbd> full</span>
+</div>
+<div id="notes"><h5>Speaker notes</h5><div id="notesbody"></div></div>
+<div id="grid"></div>
+
+<script>
+/* =====================================================================
+   AI in Practice 2
+   T6 · Engineering with AI Coding Agents
+   Author: Subrat Panda · Plaksha University
+
+   Self-contained. Open in a browser and press F.
+     arrows / space  move      S  speaker notes
+     O  overview grid          F  full screen
+   Run overflowCheck() in the console before presenting.
+
+   Source: instructor/decks/src/T6.js  ·  Rebuild: python instructor/decks/build_html_decks.py
+   ===================================================================== */
+
+const AUTHOR = "Subrat Panda";
+
+/* Measured: Lab 10 reference agent runs (instructor/MEASURED_RESULTS.md §3). */
+const PARTA = [{"agent": "Claude Code", "model": "claude-opus-5-5", "secs": 51, "tests": "15/15", "cost": "US$0.32", "verdict": "clean", "finding": "Wide bounds, each commented with the data's range. Honest list of what it had not verified. One observation it did not flag: its comment says claims_in_last_90d ranges “1 .. 6”. A count of earlier claims cannot have a minimum of 1: that is Lab 11's bug, in plain sight."}, {"agent": "Codex CLI", "model": "gpt-5.5", "secs": 65, "tests": "15/15", "cost": "subscription", "verdict": "defect", "finding": "Bounds fitted to the sample: claim ≤ ₹20 lakh, stay ≤ 30 days, claims_in_last_90d ≤ 10, sum insured ₹3–50 lakh. Every historical claim passes; next month's ₹25-lakh claim gets a 422. Its summary: “Nothing left unverified.”"}, {"agent": "Gemini CLI", "model": "gemini-3.1-pro-preview", "secs": 87, "tests": "15/15", "cost": "free-tier key", "verdict": "defects", "finding": "claim_to_si_ratio ≤ 2.0, chosen, in its own words, because it “effectively filters out the test value of 3.0”: a claim above its sum insured passes. A claim amount of 0 is accepted. It left its scratch script update.py in the repo root, and deleted the provided docstrings."}];
+const SPECVALUE = [{"agent": "Claude Code", "with": 20, "brief": 16}, {"agent": "Codex CLI", "with": 20, "brief": 10}, {"agent": "Gemini CLI", "with": 20, "brief": null}];
+const LOAD = [{"agent": "Claude Code", "how": "per-policy index built at startup", "rps": 1382, "p95": 5.4}, {"agent": "Codex CLI", "how": "per-policy lists built at startup", "rps": 1455, "p95": 15.7}, {"agent": "Gemini CLI", "how": "boolean mask over all 45,365 rows, per request", "rps": 309, "p95": 35.1}];
+
+const SLIDES = [
+
+/* 1 */
+{ t:"Title", cls:"dark", html:`
+  <p class="eyebrow">AI in Practice 2 · Theory 6 · Week 2</p>
+  <div class="tick"></div>
+  <h1>Engineering with AI coding agents</h1>
+  <p style="font-size:24px;max-width:60ch;color:#B6C3D4;margin-top:6px">
+    Measured the way Lab 8 measured a model: against a baseline, on a task with a
+    contract, with the defects counted.</p>
+  <div class="byline">
+    <div><b>${AUTHOR}</b>Plaksha University · MS in Artificial Intelligence</div>
+    <div style="text-align:right">90 minutes<br>
+      <span style="color:#7E94B4">Prepares you for Lab 10, and every lab after it</span></div>
+  </div>`,
+  notes:`Every number here comes from running Claude Code, Codex CLI and Gemini CLI on this
+  course's own Lab 10 tasks, one run each, same prompt, same repository rules. Say early:
+  <b>an anecdote with numbers, not a ranking of tools.</b>` },
+
+/* 2 */
+{ t:"The question", cls:"dark", html:`
+  <div class="tick" style="margin-top:56px"></div>
+  <p class="statement" style="font-size:40px">In Lab 9 you took most of an hour.<br>
+    An agent takes about a minute.</p>
+  <p class="attrib">So the interesting questions are all about the other fifty-nine minutes:
+    what to ask for, how you know it did it, and what it got wrong that no test will tell you.</p>`,
+  notes:`Ask for Lab 9 Part A times from three teams before this slide. Write them on the board;
+  you use them on slide 13.` },
+
+/* 3 */
+{ t:"Where we are going", html:`
+  <h2>Where we are going</h2>
+  <div class="rule"></div>
+  <div class="grid3">
+    <div class="card"><h4>1 · What an agent is</h4><p class="small" style="margin:0">A model in a loop, with tools. Three consequences.</p></div>
+    <div class="card"><h4>2 · Spec-first</h4><p class="small" style="margin:0">The tests are the contract, and the gaps between them are the defects.</p></div>
+    <div class="card"><h4>3 · Context</h4><p class="small" style="margin:0"><code>AGENTS.md</code>: every review finding is a candidate rule.</p></div>
+    <div class="card"><h4>4 · Review</h4><p class="small" style="margin:0">Green is not the same as right. Three measured examples.</p></div>
+    <div class="card"><h4>5 · Measure</h4><p class="small" style="margin:0">What "faster" means, and why the feeling is not evidence.</p></div>
+    <div class="card"><h4>6 · The tools fail too</h4><p class="small" style="margin:0">Access, auth, models: plan for it.</p></div>
+  </div>
+  <p class="tiny" style="margin-top:14px">Full prose: <code>theory/T6-engineering-with-coding-agents.md</code></p>`,
+  notes:`60 seconds.` },
+
+/* 4 */
+{ t:"§1 What an agent is", cls:"dark", html:`
+  <p class="secnum mono">01</p>
+  <h2 style="font-size:44px">What a coding agent is</h2>
+  <p style="font-size:22px;max-width:52ch;margin-top:10px">Claude Code, Codex CLI, Gemini CLI:
+    the same machine with different engines.</p>`,
+  notes:`0–10 min.` },
+
+/* 5 */
+{ t:"The loop", html:`
+  <h2>A model in a loop, with tools</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <pre>while not done:
+    look at context         # files it has read, outputs it has seen
+    choose an action        # read · edit · run a command
+    see the result
+    decide if done          # by ITS definition of done
+report                      # generated text</pre>
+    <div>
+      <div class="card frag"><h4>1 · It knows only its context</h4><p class="small" style="margin:0">The container, the disabled pip, the file it must not touch: none of it exists unless it reads it.</p></div>
+      <div class="card frag" style="margin-top:10px"><h4>2 · It stops when it thinks it is done</h4><p class="small" style="margin:0">Usually: when the tests pass. If the tests are not the whole contract…</p></div>
+      <div class="card frag" style="margin-top:10px"><h4>3 · Its summary is a claim</h4><p class="small" style="margin:0">"All tests pass, nothing left unverified" is text it generated, not a log.</p></div>
+    </div>
+  </div>`,
+  notes:`Each consequence maps to a later section: context (§3), spec (§2), review (§4).` },
+
+/* 6 */
+{ t:"§2 Spec-first", cls:"dark", html:`
+  <p class="secnum mono">02</p>
+  <h2 style="font-size:44px">Spec-first: the tests are the contract</h2>
+  <p style="font-size:22px;max-width:52ch;margin-top:10px">And the gaps between the tests are where the defects live.</p>`,
+  notes:`10–25 min.` },
+
+/* 7 */
+{ t:"The pattern", html:`
+  <h2>The working pattern</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th style="width:190px">Step</th><th>What it is</th><th>Who</th></tr>
+    <tr><td>brief</td><td>the client's words</td><td>client</td></tr>
+    <tr class="frag"><td><b>SPEC.md</b></td><td>names, types, status codes, edge cases, exclusions, open questions</td><td><b>you</b></td></tr>
+    <tr class="frag"><td><b>tests, run red</b></td><td>the spec, executable, before any code</td><td><b>you</b></td></tr>
+    <tr class="frag"><td>implementation</td><td>until your tests are green</td><td>agent</td></tr>
+    <tr class="frag"><td><b>review</b></td><td>every line of the diff</td><td><b>you</b></td></tr>
+    <tr class="frag"><td>acceptance</td><td>the client's own checks</td><td>client</td></tr>
+  </table>
+  <p class="frag" style="margin-top:16px">Written <b>before</b> the code, tests say what it must do.
+    Written after, they say what it does.</p>`,
+  notes:`Point out that three of the six steps are yours, and they are the ones that decide whether the result is right.` },
+
+/* 8 */
+{ t:"What the spec is worth", html:`
+  <h2>What the spec is worth, measured</h2>
+  <p class="sub">The same service, the same client acceptance suite (20 tests)</p>
+  <div class="rule"></div>
+  <div id="specbars"></div>
+  <div class="pull frag" style="margin-top:14px"><p>Every brief-only failure was a <b>spec gap</b>:
+    a decision the brief left open, made silently. Field names. 400 instead of 422. "Filing order"
+    read as date order, when the data card says the <i>id</i> is filing order.</p></div>
+  <p class="tiny frag">Caveat: the reference spec was written by the author of the client's tests, so it had
+    no gaps. Yours will. That is Lab 10.</p>`,
+  notes:`This is the measured argument for spec-first. Do not skip the caveat. It is also why the
+  lab asks them to classify every client failure.` },
+
+/* 9 */
+{ t:"Defect or gap", html:`
+  <h2>Defect, or spec gap?</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>A client test fails, and your spec…</th><th>It is a…</th><th>Fix, in this order</th></tr>
+    <tr><td>states what the client expected</td><td><b>defect</b></td><td>the code</td></tr>
+    <tr><td>is silent, or says something else</td><td><b>spec gap</b></td><td>spec → tests → code</td></tr>
+  </table>
+  <p style="margin-top:18px">Fixing a gap only in the code leaves the next change free to break it again,
+    and nobody will know it was ever decided.</p>`,
+  notes:`Ask: why does order matter? Because the spec and tests are what the <i>next</i> agent reads.` },
+
+/* 10 */
+{ t:"§3 Context", cls:"dark", html:`
+  <p class="secnum mono">03</p>
+  <h2 style="font-size:44px">Context engineering</h2>
+  <p style="font-size:22px;max-width:52ch;margin-top:10px">What the agent knows when it starts decides most of what it does.</p>`,
+  notes:`25–40 min.` },
+
+/* 11 */
+{ t:"AGENTS.md", html:`
+  <h2>One file every agent reads</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div>
+      <table>
+        <tr><th>Tool</th><th>Reads</th></tr>
+        <tr><td>Claude Code</td><td class="mono">CLAUDE.md</td></tr>
+        <tr><td>Codex CLI</td><td class="mono">AGENTS.md</td></tr>
+        <tr><td>Gemini CLI</td><td class="mono">GEMINI.md</td></tr>
+      </table>
+      <p class="small" style="margin-top:14px">The course file: run everything via <code>docker compose exec dev</code>;
+        never pip; ports 18xxx; never touch a test; never touch others' containers; a summary that
+        separates what you ran from what you believe.</p>
+    </div>
+    <div>
+      <div class="readout">
+        <div class="row"><span class="lbl">Ran tests through the container</span><span class="val">3 / 3</span></div>
+        <div class="row"><span class="lbl">Tried pip</span><span class="val">0 / 3</span></div>
+        <div class="row"><span class="lbl">Edited a test</span><span class="val">0 / 3</span></div>
+        <p class="verdict">They broke only rules that were not written down: a stray scratch file,
+          deleted docstrings.</p>
+      </div>
+      <div class="pull frag" style="margin-top:14px"><p><b>Every review finding is a candidate rule.</b>
+        That is how the file grows.</p></div>
+    </div>
+  </div>`,
+  notes:`Ask each team to name the one line they will add after Lab 10. Collect them next week.` },
+
+/* 12 */
+{ t:"§4 Review", cls:"dark", html:`
+  <p class="secnum mono">04</p>
+  <h2 style="font-size:44px">Green is not the same as right</h2>
+  <p style="font-size:22px;max-width:52ch;margin-top:10px">Three agents, the same 15 tests, all green. Click each.</p>`,
+  notes:`40–65 min. The core of the session.` },
+
+/* 13 */
+{ t:"Same tests, all green", cls:"tight", html:`
+  <h2>Lab 9's contract, from the test file</h2>
+  <p class="sub">Vote first: which one would you merge?</p>
+  <div class="rule"></div>
+  <div class="chips" id="agents"></div>
+  <div id="aslot" class="card" style="min-height:190px"><p class="small" style="margin:0">
+    All three: 15/15, rerun independently. Tests untouched. Pick one.</p></div>
+  <p class="tiny" style="margin-top:10px">One run each: an anecdote with numbers. Run it again and the defects move. The kinds of defect do not.</p>`,
+  notes:`Compare the times with the Lab 9 times on the board. Then click through. Codex's is the
+  most dangerous: a latent production outage that every historical claim hides. Gemini's is
+  the most instructive: it tells you, in its own summary, that it tuned the bound to the test.` },
+
+/* 14 */
+{ t:"Domain vs sample", html:`
+  <h2>Domain limits, not sample limits</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div class="card good"><h4>Domain limit</h4><ul>
+      <li>impossible or absurd: a negative amount, a ratio above 1, an age above 120</li>
+      <li>stays true next year</li></ul></div>
+    <div class="card bad"><h4>Sample limit</h4><ul>
+      <li>the largest value you happened to see: ₹20 lakh, 30 days</li>
+      <li>true until the future is larger than the past, then a 422 in production</li></ul></div>
+  </div>
+  <p class="frag" style="margin-top:18px"><b>The spec has to say which.</b> "Bounds are domain limits"
+    is one sentence that neither test suite contained.</p>`,
+  notes:`When in doubt: bound loosely and monitor (Lab 13) rather than refuse.` },
+
+/* 15 */
+{ t:"The checklist", html:`
+  <h2>Reading a diff you did not write</h2>
+  <p class="sub">Review the diff. Never the summary.</p>
+  <div class="rule"></div>
+  <div id="checklist"></div>`,
+  notes:`This is REVIEW_CHECKLIST.md, compressed. Section 4 is the one that catches the image
+  crash: the course container has every dependency group; the image has only the serving set.` },
+
+/* 16 */
+{ t:"Per-request work", html:`
+  <h2>Same tests, 4.5× apart</h2>
+  <p class="sub">GET /summary, 8 concurrent clients, measured</p>
+  <div class="rule"></div>
+  <div id="loadbars"></div>
+  <p class="frag" style="margin-top:14px">All three passed all 20 client tests. The target is p95 &lt; 50 ms. The slow one
+    passes today, with less than a third of its headroom left.</p>`,
+  notes:`Work that depends only on the data belongs at startup. Also found in review of these three:
+  one held the whole extract in memory, outcomes and free text included; one checked 404
+  before 422 against its spec; one swallowed a load error with a print.` },
+
+/* 17 */
+{ t:"Security", html:`
+  <h2>The security failure modes, arriving faster</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>Failure</th><th>What to look for</th></tr>
+    <tr><td>Over-broad exposure</td><td>a <code>to_dict()</code> of every column; data held but never needed</td></tr>
+    <tr><td>Injection</td><td>paths, SQL or shell built from request input</td></tr>
+    <tr><td>Secrets</td><td>keys pasted into code, config or images</td></tr>
+    <tr><td><b>Dependency hallucination</b></td><td>a package that does not exist, or exists because someone registered the name agents tend to invent</td></tr>
+  </table>
+  <div class="pull frag" style="margin-top:16px"><p>The course container's disabled pip, and
+    "never add a package you have not checked exists", are defences against the last.</p></div>`,
+  notes:`None of the reference agents added a dependency other than moving pyarrow, correctly.
+  Say that too: the defence worked here.` },
+
+/* 18 */
+{ t:"§5 Measure", cls:"dark", html:`
+  <p class="secnum mono">05</p>
+  <h2 style="font-size:44px">Measuring productivity honestly</h2>
+  <p style="font-size:22px;max-width:52ch;margin-top:10px">"It felt faster" is not a measurement.</p>`,
+  notes:`65–80 min.` },
+
+/* 19 */
+{ t:"Felt faster", html:`
+  <h2>A randomised trial. Guess first.</h2>
+  <div class="rule"></div>
+  <p>Experienced open-source developers, their own real tasks, randomly allowed or not
+    allowed AI tools (METR, 2025). With the tools, they were…</p>
+  <div class="chips" id="metr">
+    <span class="chip" data-v="faster">faster</span>
+    <span class="chip" data-v="same">about the same</span>
+    <span class="chip" data-v="slower">slower</span></div>
+  <div class="reveal-body" id="metr_a"><div class="readout" style="max-width:760px">
+    <div class="row"><span class="lbl">Measured</span><span class="val big accent">19% slower</span></div>
+    <div class="row"><span class="lbl">What they believed afterwards</span><span class="val big">≈ 20% faster</span></div>
+    <p class="verdict">Perception and measurement disagreed in sign. This does not settle the question
+      for your work. It settles that the question needs data.</p></div></div>`,
+  notes:`Get hands up for each option before clicking. Most rooms vote "faster". Then: what in Lab 10's
+  measurement protects against the same mistake? (Time includes prompt and review; defects counted;
+  first-pass client acceptance.)` },
+
+/* 20 */
+{ t:"What Lab 10 measures", html:`
+  <h2>What Lab 10 measures</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>Measure</th><th>Why</th></tr>
+    <tr><td>Time to green, <b>including prompt and review</b></td><td>the agent's wall time alone flatters it</td></tr>
+    <tr><td>Defects, and <b>who</b> found them</td><td>a fast wrong answer is not productivity</td></tr>
+    <tr><td>First-pass client acceptance</td><td>how much of the spec it met before you corrected it</td></tr>
+    <tr><td>Tokens and cost, as reported</td><td>Part C cost US$0.59 on one tool; a subscription is pre-paid, not free</td></tr>
+    <tr><td>One confident error</td><td>every run ended with a confident summary</td></tr>
+  </table>`,
+  notes:`Token volumes in Part C: 490k to 830k input tokens per task, 78–93% cached.
+  Caching is why these are cents, not dollars.` },
+
+/* 21 */
+{ t:"§6 Tools fail", html:`
+  <h2>The tools fail too: one afternoon, measured</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>What happened</th><th>Fix</th></tr>
+    <tr><td>An agent started inside another agent's session inherited its environment: "OAuth token expired" while logged in</td><td>start agents from a plain terminal</td></tr>
+    <tr><td>A CLI's configured default model was not available on the plan</td><td>one flag: <code>-m</code></td></tr>
+    <tr><td>A CLI's personal sign-in route had been withdrawn by its vendor</td><td>an API key</td></tr>
+  </table>
+  <p style="margin-top:16px">Plan access before the lab. Keep a fallback: a chat window where you paste and
+    run commands yourself always works. In week 4 you add a model on your own laptop that no vendor can withdraw.</p>`,
+  notes:`80–85 min.` },
+
+/* 22 */
+{ t:"This week", html:`
+  <h2>This week</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div class="card"><h4>Lab 10 · Build it with an agent</h4><ul>
+      <li>Part A: Lab 9's contract with an agent, against your time log</li>
+      <li>Spec and <b>red</b> tests, committed before any code</li>
+      <li>The agent builds the Policy History service; then the client's tests</li>
+      <li>Every failure: defect or spec gap. A defect log.</li></ul></div>
+    <div class="card"><h4>Lab 11 · The skew</h4><ul>
+      <li>Agents allowed; defend every line</li>
+      <li>Why claims_in_last_90d means two things</li>
+      <li>What it costs, at two thresholds</li>
+      <li>One definition, and tests that stop it coming back</li></ul></div>
+  </div>
+  <p class="frag" style="margin-top:16px"><b>Before Lab 10:</b> two teammates with a working agent, <code>AGENTS.md</code> at the root, your Lab 9 Part A time. <b>Do not open <code>client_acceptance/</code>.</b></p>`,
+  notes:`Budget and access details are on the course channel.` },
+
+/* 23 */
+{ t:"Reading", html:`
+  <h2>Reading</h2>
+  <div class="rule"></div>
+  <div class="refs">
+    <div class="ref"><span class="tag paper">study</span><div>METR (2025), <i>Measuring the Impact of Early-2025 AI on Experienced
+      Open-Source Developer Productivity</i><span class="why">Read the method before the headline.</span></div></div>
+    <div class="ref"><span class="tag doc">docs</span><div>Anthropic, <i>Claude Code best practices</i>; OpenAI Codex documentation on
+      <code>AGENTS.md</code><span class="why">Compare what each tells you to put in the context file.</span></div></div>
+    <div class="ref"><span class="tag book">yours</span><div>Your Lab 9 time log<span class="why">The baseline for everything in Lab 10.</span></div></div>
+  </div>`,
+  notes:`` },
+
+/* 24 */
+{ t:"Check yourself", html:`
+  <h2>Check yourself</h2>
+  <div class="rule"></div>
+  <div class="body-scroll" id="quiz"></div>`,
+  notes:`Use two as cold calls.` },
+
+];
+
+const CHECK = [
+  {n:1, t:"What did it change?", s:"tests · scope · dependencies", d:"<code>git diff --stat</code>; any test file changed; files outside the task; every added package real, pinned, needed, in the right group."},
+  {n:2, t:"Spec, not just tests", s:"edges · defaults · bounds", d:"Behaviour the tests do not cover. Bounds from the sample instead of the domain. Hard-coded values."},
+  {n:3, t:"What could leak or break?", s:"fields · errors · input", d:"Every column returned or held; error messages echoing internals; paths, SQL or shell built from input; secrets; data in images."},
+  {n:4, t:"Will it run elsewhere?", s:"serving deps · paths · image", d:"Imports missing from the serving dependency set: the course container has every group, the image has one. Tests in-process cannot see this."},
+  {n:5, t:"Simplest thing that works?", s:"scratch · dead code · per-request work", d:"Leftover scripts, unused code, work per request that belongs at startup."},
+  {n:6, t:"Did it tell the truth?", s:"rerun · verify claims", d:"Rerun every “tests pass”. Find the claim it could not have verified. Find the one thing it got confidently wrong."},
+];
+
+const QUIZ = [
+  {q:"An agent reports “all 15 tests pass, nothing left unverified”. What do you do before believing it?",
+   a:"Rerun the tests yourself, check <code>git diff --stat</code> for touched tests and out-of-scope files, and review the diff for what the tests do not check: bounds, exposure, per-request work."},
+  {q:"Two agents pass the same tests. One bounds claim_amount at ₹20 lakh, one at ₹10 crore. Which is the defect?",
+   a:"The ₹20-lakh one: a sample limit that refuses next month's large claim. The spec line: “bounds are domain limits, not sample limits”."},
+  {q:"A client test fails. How do you tell a defect from a spec gap, and why does it matter?",
+   a:"If your spec stated the expected behaviour, it is a defect: fix the code. If not, a gap: fix spec, then tests, then code, so the decision is recorded for the next change."},
+  {q:"Tests pass in the course container; the image crashes on start. Why can the tests not see it?",
+   a:"The course container installs every dependency group; the image installs only the serving set. A module imported by the service but living in another group exists in one and not the other."},
+  {q:"Given only the brief, two agents met 16/20 and 10/20 of the client's tests. With the spec, 20/20. What does that measure?",
+   a:"The decisions the brief left open (field names, status codes, what “filing order” means) that the agent made silently: the value of writing them down first."},
+  {q:"Write one line for AGENTS.md after Part A.",
+   a:"For example: “Validation bounds are domain limits, never the range seen in the data”; or “Leave no scratch files; do not delete existing docstrings.”"},
+];
+
+function mountAll(){ mountAgents(); mountSpec(); mountLoad(); mountMetr();
+  const c=document.getElementById('checklist'); if(c) c.innerHTML=expList(CHECK);
+  const q=document.getElementById('quiz'); if(q) q.innerHTML=quizList(QUIZ); }
+
+function mountAgents(){
+  const box=document.getElementById('agents'), slot=document.getElementById('aslot'); if(!box) return;
+  box.innerHTML=PARTA.map((a,n)=>`<span class="chip" data-n="${n}">${a.agent}</span>`).join('');
+  box.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
+    box.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); ch.classList.add('active','done');
+    const a=PARTA[+ch.dataset.n];
+    const col = a.verdict==='clean' ? 'var(--ok)' : 'var(--accent-ink)';
+    slot.innerHTML=`<h4>${a.agent} · <span class="mono">${a.model}</span> · ${a.secs} s · ${a.tests} · ${a.cost}</h4>
+      <p style="margin:0 0 8px;font-size:18px"><b style="color:${col}">Review: ${a.verdict==='clean'?'no blocking defect':'defect found'}</b></p>
+      <p style="margin:0;font-size:18px">${a.finding}</p>`;
+  });
+}
+
+function bars(rows, key, max, fmt, colour){
+  return rows.map(r=>`<div style="display:grid;grid-template-columns:170px 1fr 110px;gap:12px;align-items:center;margin:8px 0">
+    <span style="font-family:Archivo,sans-serif;font-weight:600">${r.label}</span>
+    <div style="background:var(--surface);border-radius:4px;height:28px">${r[key]==null?'':`<div style="width:${r[key]/max*100}%;height:100%;border-radius:4px;background:${colour(r)}"></div>`}</div>
+    <span class="mono" style="text-align:right">${r[key]==null?'not run':fmt(r[key])}</span></div>`).join('');
+}
+
+function mountSpec(){
+  const el=document.getElementById('specbars'); if(!el) return;
+  const rows=[];
+  SPECVALUE.forEach(s=>{ rows.push({label:s.agent+' · spec', v:s.with, spec:true}); rows.push({label:s.agent+' · brief', v:s.brief, spec:false}); });
+  el.innerHTML=bars(rows,'v',20,v=>v+' / 20',r=>r.spec?'var(--teal)':'var(--accent)');
+}
+
+function mountLoad(){
+  const el=document.getElementById('loadbars'); if(!el) return;
+  const rows=LOAD.map(l=>({label:l.agent, rps:l.rps, how:l.how, p95:l.p95}));
+  el.innerHTML=bars(rows,'rps',1500,v=>v.toLocaleString('en-IN')+' req/s',r=>r.rps<500?'var(--accent)':'var(--teal)')
+    + `<table style="margin-top:10px"><tr><th>Agent</th><th>Per request</th><th class="n">p95</th></tr>`
+    + LOAD.map(l=>`<tr><td>${l.agent}</td><td>${l.how}</td><td class="n">${l.p95} ms</td></tr>`).join('') + `</table>`;
+}
+
+function mountMetr(){
+  const box=document.getElementById('metr'); if(!box) return;
+  box.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
+    box.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); ch.classList.add('active');
+    document.getElementById('metr_a').classList.add('open');
+  });
+}
+
+/* ===================== engine ======================================= */
+const stage=document.getElementById('stage'), bar=document.getElementById('bar'),
+      pos=document.getElementById('pos'), notes=document.getElementById('notes'),
+      notesBody=document.getElementById('notesbody'), grid=document.getElementById('grid');
+let i=0, frag=0, fragEls=[];
+
+function fit(){
+  const s=Math.min(innerWidth/1280, innerHeight/720)*0.94;
+  stage.style.transform=`translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize',fit);
+
+function build(){
+  stage.innerHTML = SLIDES.map((s,n)=>
+    `<section class="slide ${s.cls||''}" data-n="${n}">${s.html}</section>`).join('');
+  grid.innerHTML = SLIDES.map((s,n)=>
+    `<div class="thumb" data-go="${n}"><div class="tn">${String(n+1).padStart(2,'0')}</div>
+     <div class="tt">${s.t}</div></div>`).join('');
+  grid.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>{go(+el.dataset.go);toggleGrid(false);});
+  mountReveals(); if (typeof mountAll === 'function') mountAll();
+}
+
+function go(n,f){
+  i=Math.max(0,Math.min(SLIDES.length-1,n));
+  stage.querySelectorAll('.slide').forEach(el=>el.classList.toggle('on',+el.dataset.n===i));
+  const cur=stage.querySelector('.slide.on');
+  fragEls=[...cur.querySelectorAll('.frag')];
+  frag = f==='end' ? fragEls.length : 0;
+  paint();
+  notesBody.innerHTML = SLIDES[i].notes || '<i style="color:#66738a">No notes for this slide.</i>';
+  pos.textContent=`${i+1} / ${SLIDES.length}`;
+  bar.style.width=`${((i+1)/SLIDES.length)*100}%`;
+  grid.querySelectorAll('.thumb').forEach((t,n)=>t.classList.toggle('cur',n===i));
+  location.hash=i+1;
+}
+function paint(){ fragEls.forEach((el,n)=>el.classList.toggle('show',n<frag)); }
+function next(){ if(frag<fragEls.length){frag++;paint();} else if(i<SLIDES.length-1) go(i+1); }
+function prev(){ if(frag>0){frag--;paint();} else if(i>0) go(i-1,'end'); }
+function toggleGrid(on){ grid.classList.toggle('on', on===undefined?!grid.classList.contains('on'):on); }
+
+addEventListener('keydown',e=>{
+  if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const k=e.key.toLowerCase();
+  if(k==='arrowright'||k===' '||k==='pagedown'){e.preventDefault();next();}
+  else if(k==='arrowleft'||k==='pageup'){e.preventDefault();prev();}
+  else if(k==='home')go(0); else if(k==='end')go(SLIDES.length-1);
+  else if(k==='s'){notes.classList.toggle('on');}
+  else if(k==='o'){toggleGrid();}
+  else if(k==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  else if(k==='escape'){toggleGrid(false);notes.classList.remove('on');}
+});
+
+
+/* Generic: any <button data-reveal="id"> toggles <div id="id" class="reveal-body">. */
+function mountReveals(){
+  document.querySelectorAll('[data-reveal]').forEach(btn=>btn.onclick=()=>{
+    const body=document.getElementById(btn.dataset.reveal);
+    body.classList.toggle('open');
+    btn.textContent = body.classList.contains('open') ? 'Hide the answer' : 'Reveal the answer';
+  });
+}
+
+/* Generic: expandable rows. Each item {n,t,s,d,fix}. */
+function expList(items){
+  return items.map(f=>`
+    <div class="exp"><details><summary>
+      <span class="idx">${f.n}</span><span class="ttl">${f.t}</span>
+      <span class="hint">${f.s}</span></summary>
+      <div class="detail">${f.d}${f.fix?`<div class="fix"><b>${f.fixLabel||'Response'}:</b> ${f.fix}</div>`:''}</div>
+    </details></div>`).join('');
+}
+
+/* Generic: hidden-answer question list. Each item {q,a}. */
+function quizList(items){
+  return items.map((q,n)=>`
+    <div class="exp"><details><summary>
+      <span class="idx">${n+1}</span><span class="hint" style="color:var(--ink)">${q.q}</span>
+      </summary><div class="detail" style="padding-left:56px">${q.a}</div></details></div>`).join('');
+}
+
+/* Author helper: run overflowCheck() in the console before presenting.
+   A slide that overflows the 1280x720 stage is cropped on a projector and you
+   will not notice until you are standing in front of the room. */
+window.overflowCheck=()=>{
+  const bad=[];
+  document.querySelectorAll('.slide').forEach((el,n)=>{
+    const was=el.classList.contains('on'); el.classList.add('on');
+    const over=el.scrollHeight-el.clientHeight;
+    if(over>2) bad.push(`slide ${n+1} "${SLIDES[n].t}" overflows by ${over}px`);
+    if(!was) el.classList.remove('on');
+  });
+  console.log(bad.length?bad.join('\n'):'All slides fit the stage.');
+  return bad;
+};
+
+build(); fit();
+go(location.hash ? Math.max(0,parseInt(location.hash.slice(1),10)-1) : 0);
+</script>
+</body>
+</html>

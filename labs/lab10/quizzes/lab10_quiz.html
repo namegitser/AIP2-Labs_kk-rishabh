@@ -1,0 +1,409 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T6 + Lab 10 — Build It with an Agent — quiz</title><style>
+:root{
+  --bg:#fbfbf9; --fg:#1a1a18; --muted:#6b6b64; --line:#e2e1db; --card:#ffffff;
+  --accent:#1f5f4f; --accent-soft:#e8f2ee; --warn:#8a4b16; --warn-soft:#fbf0e4;
+  --bad:#93261f; --bad-soft:#fbeae8; --code:#f4f4f0;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16171a; --fg:#e8e8e4; --muted:#9a9a92; --line:#2e3035; --card:#1d1f23;
+    --accent:#6fc0a8; --accent-soft:#1b2f2a; --warn:#d99a5b; --warn-soft:#31261a;
+    --bad:#e58a80; --bad-soft:#331f1d; --code:#232529;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:16px/1.6 ui-serif,Georgia,"Times New Roman",serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding:40px 24px 96px}
+header{border-bottom:2px solid var(--fg);padding-bottom:18px;margin-bottom:28px}
+.eyebrow{font:600 12px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;font-weight:600}
+.sub{color:var(--muted);margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font:600 12px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em;
+  padding:6px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+.blurb{background:var(--accent-soft);border-left:3px solid var(--accent);
+  padding:14px 18px;margin:24px 0 8px;border-radius:0 4px 4px 0}
+.blurb p{margin:0}
+.ident{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 8px}
+.ident label{display:block;font:600 12px/1 ui-sans-serif,system-ui,sans-serif;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input[type=text]{width:100%;padding:10px 12px;font:16px/1.4 inherit;
+  background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px}
+input[type=text]:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:22px 24px;margin:18px 0}
+.qhead{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
+.qnum{font:700 13px/1 ui-sans-serif,system-ui,sans-serif;color:var(--accent);
+  letter-spacing:.06em}
+.qpart{font:600 11px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin-left:auto}
+.stem{margin:0 0 14px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:6px;
+  padding:14px 16px;overflow-x:auto;
+  font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0 0 14px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;
+  font:0.88em/1.4 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre code{background:none;padding:0}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;
+  border:1px solid transparent;border-radius:6px;cursor:pointer;margin:2px 0}
+.opt:hover{background:var(--accent-soft)}
+.opt input{margin-top:5px;flex:0 0 auto;accent-color:var(--accent)}
+.opt .lt{font:700 13px/1.6 ui-sans-serif,system-ui,sans-serif;color:var(--muted);
+  flex:0 0 auto;min-width:14px}
+.locked .opt{cursor:default}
+.locked .opt:hover{background:none}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:24px}
+button{font:600 15px/1 ui-sans-serif,system-ui,sans-serif;padding:13px 22px;
+  border-radius:6px;border:1px solid var(--accent);background:var(--accent);
+  color:#fff;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.ghost{background:none;color:var(--accent)}
+.progress{font:600 13px/1 ui-sans-serif,system-ui,sans-serif;color:var(--muted);
+  margin-bottom:14px}
+textarea{width:100%;min-height:110px;padding:12px;border-radius:6px;
+  border:1px solid var(--line);background:var(--card);color:var(--fg);
+  font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.note{font-size:14px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font:14px/1.5 ui-sans-serif,system-ui,sans-serif}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.06em;
+  text-transform:uppercase}
+.scroll{overflow-x:auto}
+.ok{color:var(--accent);font-weight:600}
+.no{color:var(--bad);font-weight:600}
+.flag{background:var(--warn-soft);color:var(--warn);padding:1px 7px;
+  border-radius:99px;font:600 11px/1.6 ui-sans-serif,system-ui,sans-serif}
+@media print{
+  body{background:#fff}
+  .noprint{display:none!important}
+  .q{break-inside:avoid;border-color:#ccc}
+}
+@media (max-width:620px){ .ident{grid-template-columns:1fr} .wrap{padding:24px 16px 72px} }
+</style></head><body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">AI in Practice 2</div>
+  <h1>T6 + Lab 10 — Build It with an Agent</h1>
+  <p class="sub">End-of-lab quiz — theory session T6 and Lab 10 combined</p>
+  <div class="meta">
+    <span class="chip">20 questions</span>
+    <span class="chip">20 marks</span>
+    <span class="chip">25 minutes</span>
+    <span class="chip">Open notes, open repo</span>
+  </div>
+</header>
+
+<div class="blurb"><p>Twenty questions from the lab you have just done and its theory. One mark each. Options are of similar length within each question, so length tells you nothing.</p></div>
+
+<p class="note">Answer every question, then press <strong>Finish</strong>. The page
+gives you a <strong>submission code</strong> — copy it and post it where your
+instructor asked. Your score is not shown here; we go through the answers
+together once the codes are in.</p>
+
+<div class="ident noprint">
+  <div><label for="nm">Name</label><input type="text" id="nm" autocomplete="off"></div>
+  <div><label for="rl">Roll number</label><input type="text" id="rl" autocomplete="off"></div>
+</div>
+
+<form id="quiz">
+<section class="q" id="Q1">
+  <div class="qhead"><span class="qnum">Q1</span>
+    <span class="qpart">Part T6 §1</span></div>
+  <p class="stem">Which of these is NOT a consequence of an agent being a model in a loop with tools?</p>
+  
+  <label class="opt"><input type="radio" name="q0" value="0"><span class="lt">A</span><span>Its closing summary is generated text rather than a log</span></label>
+<label class="opt"><input type="radio" name="q0" value="1"><span class="lt">B</span><span>It stops when its own definition of done has been met</span></label>
+<label class="opt"><input type="radio" name="q0" value="2"><span class="lt">C</span><span>It cannot run shell commands without a human typing them</span></label>
+<label class="opt"><input type="radio" name="q0" value="3"><span class="lt">D</span><span>It knows only what has entered its context window so far</span></label>
+  
+</section>
+<section class="q" id="Q2">
+  <div class="qhead"><span class="qnum">Q2</span>
+    <span class="qpart">Part T6 §3</span></div>
+  <p class="stem">Which file does each tool read at start?</p>
+  
+  <label class="opt"><input type="radio" name="q1" value="0"><span class="lt">A</span><span>All three read AGENTS.md, which is a single common standard</span></label>
+<label class="opt"><input type="radio" name="q1" value="1"><span class="lt">B</span><span>Claude Code CLAUDE.md, Codex AGENTS.md, Gemini CLI GEMINI.md</span></label>
+<label class="opt"><input type="radio" name="q1" value="2"><span class="lt">C</span><span>All three read README.md, and nothing else in the repository</span></label>
+<label class="opt"><input type="radio" name="q1" value="3"><span class="lt">D</span><span>Only Claude Code reads a file; the others read the prompt only</span></label>
+  
+</section>
+<section class="q" id="Q3">
+  <div class="qhead"><span class="qnum">Q3</span>
+    <span class="qpart">Part T6 §2</span></div>
+  <p class="stem">Why are the tests written before the implementation?</p>
+  
+  <label class="opt"><input type="radio" name="q2" value="0"><span class="lt">A</span><span>So the agent can copy the expected values directly from them</span></label>
+<label class="opt"><input type="radio" name="q2" value="1"><span class="lt">B</span><span>Because pytest refuses to collect tests written after the code</span></label>
+<label class="opt"><input type="radio" name="q2" value="2"><span class="lt">C</span><span>So they say what the code must do, not what it happens to do</span></label>
+<label class="opt"><input type="radio" name="q2" value="3"><span class="lt">D</span><span>Because the grader checks only the order of the commit history</span></label>
+  
+</section>
+<section class="q" id="Q4">
+  <div class="qhead"><span class="qnum">Q4</span>
+    <span class="qpart">Part Lab 10 · B</span></div>
+  <p class="stem">Your team's tests should first be run…</p>
+  
+  <label class="opt"><input type="radio" name="q3" value="0"><span class="lt">A</span><span>green, against a quick stub the agent writes first</span></label>
+<label class="opt"><input type="radio" name="q3" value="1"><span class="lt">B</span><span>red: failing, because the app does not exist yet</span></label>
+<label class="opt"><input type="radio" name="q3" value="2"><span class="lt">C</span><span>not at all, until the agent says it has finished</span></label>
+<label class="opt"><input type="radio" name="q3" value="3"><span class="lt">D</span><span>only against the client's acceptance suite instead</span></label>
+  
+</section>
+<section class="q" id="Q5">
+  <div class="qhead"><span class="qnum">Q5</span>
+    <span class="qpart">Part T6 §2</span></div>
+  <p class="stem">A client test fails, and your spec never mentioned the behaviour it checks. It is a…</p>
+  
+  <label class="opt"><input type="radio" name="q4" value="0"><span class="lt">A</span><span>a defect, fixed in the code, at the point where it went wrong</span></label>
+<label class="opt"><input type="radio" name="q4" value="1"><span class="lt">B</span><span>a flaky test, to be rerun until it finally passes, then ignored</span></label>
+<label class="opt"><input type="radio" name="q4" value="2"><span class="lt">C</span><span>a client error, to be reported back to the client to be fixed</span></label>
+<label class="opt"><input type="radio" name="q4" value="3"><span class="lt">D</span><span>a spec gap, fixed in the spec first, then the tests, then code</span></label>
+  
+</section>
+<section class="q" id="Q6">
+  <div class="qhead"><span class="qnum">Q6</span>
+    <span class="qpart">Part Lab 10 · reference</span></div>
+  <p class="stem">From the brief alone, two agents met 16/20 and 10/20 client tests; with the spec, 20/20. Why did the brief-only runs fail?</p>
+  
+  <label class="opt"><input type="radio" name="q5" value="0"><span class="lt">A</span><span>They ran out of tokens before they finished writing the service</span></label>
+<label class="opt"><input type="radio" name="q5" value="1"><span class="lt">B</span><span>They could not read the parquet files without a spec to guide</span></label>
+<label class="opt"><input type="radio" name="q5" value="2"><span class="lt">C</span><span>Their containers crashed, because pyarrow was never installed</span></label>
+<label class="opt"><input type="radio" name="q5" value="3"><span class="lt">D</span><span>They decided open questions silently: field names, 400 vs 422</span></label>
+  
+</section>
+<section class="q" id="Q7">
+  <div class="qhead"><span class="qnum">Q7</span>
+    <span class="qpart">Part T6 §4</span></div>
+  <p class="stem">Codex bounded claim_amount at the largest value in the sample. Why is that a defect if every test passes?</p>
+  
+  <label class="opt"><input type="radio" name="q6" value="0"><span class="lt">A</span><span>The tests pass only by chance, as the sample is drawn at random</span></label>
+<label class="opt"><input type="radio" name="q6" value="1"><span class="lt">B</span><span>Large bounds make the service slower under heavy concurrent load</span></label>
+<label class="opt"><input type="radio" name="q6" value="2"><span class="lt">C</span><span>A larger genuine claim next month would be refused with a 422</span></label>
+<label class="opt"><input type="radio" name="q6" value="3"><span class="lt">D</span><span>Pydantic cannot reliably validate any number above a few lakh</span></label>
+  
+</section>
+<section class="q" id="Q8">
+  <div class="qhead"><span class="qnum">Q8</span>
+    <span class="qpart">Part T6 §4</span></div>
+  <p class="stem">Gemini capped claim_to_si_ratio at 2.0 'because it still filters out the test value of 3.0'. What is wrong?</p>
+  
+  <label class="opt"><input type="radio" name="q7" value="0"><span class="lt">A</span><span>Ratios cannot be validated by Pydantic, only by the model itself</span></label>
+<label class="opt"><input type="radio" name="q7" value="1"><span class="lt">B</span><span>It should have used 3.0, so that the test value would be accepted</span></label>
+<label class="opt"><input type="radio" name="q7" value="2"><span class="lt">C</span><span>It tuned the bound to the test instead of to the domain limit of 1</span></label>
+<label class="opt"><input type="radio" name="q7" value="3"><span class="lt">D</span><span>Nothing: any bound that passes the provided tests is a correct one</span></label>
+  
+</section>
+<section class="q" id="Q9">
+  <div class="qhead"><span class="qnum">Q9</span>
+    <span class="qpart">Part T6 §4</span></div>
+  <p class="stem">Which review step catches 'tests pass in the container, image crashes on start'?</p>
+  
+  <label class="opt"><input type="radio" name="q8" value="0"><span class="lt">A</span><span>Did it tell the truth: rerun every claim that tests pass, yourself</span></label>
+<label class="opt"><input type="radio" name="q8" value="1"><span class="lt">B</span><span>Simplest thing that works: remove all dead code before anything else</span></label>
+<label class="opt"><input type="radio" name="q8" value="2"><span class="lt">C</span><span>What did it change: look for any files outside of the task's scope</span></label>
+<label class="opt"><input type="radio" name="q8" value="3"><span class="lt">D</span><span>Will it run elsewhere: imports missing from the serving dependencies</span></label>
+  
+</section>
+<section class="q" id="Q10">
+  <div class="qhead"><span class="qnum">Q10</span>
+    <span class="qpart">Part Lab 10 · C</span></div>
+  <p class="stem">The history service reads parquet, and pyarrow sits in the train group. What happens?</p>
+  
+  <label class="opt"><input type="radio" name="q9" value="0"><span class="lt">A</span><span>Nothing: pandas reads parquet without any extra engine</span></label>
+<label class="opt"><input type="radio" name="q9" value="1"><span class="lt">B</span><span>In-process tests pass; the image crashes at startup</span></label>
+<label class="opt"><input type="radio" name="q9" value="2"><span class="lt">C</span><span>In-process tests fail with an ImportError immediately</span></label>
+<label class="opt"><input type="radio" name="q9" value="3"><span class="lt">D</span><span>The image build fails because uv refuses to lock it</span></label>
+  
+</section>
+<section class="q" id="Q11">
+  <div class="qhead"><span class="qnum">Q11</span>
+    <span class="qpart">Part Lab 10 · D</span></div>
+  <p class="stem">One service filtered all 45,365 rows on every request; the others indexed at startup. Measured at 8 clients:</p>
+  
+  <label class="opt"><input type="radio" name="q10" value="0"><span class="lt">A</span><span>309, against about 1,400 requests/s</span></label>
+<label class="opt"><input type="radio" name="q10" value="1"><span class="lt">B</span><span>about the same, within five percent</span></label>
+<label class="opt"><input type="radio" name="q10" value="2"><span class="lt">C</span><span>faster, because pandas is vectorised</span></label>
+<label class="opt"><input type="radio" name="q10" value="3"><span class="lt">D</span><span>it failed three of the client tests</span></label>
+  
+</section>
+<section class="q" id="Q12">
+  <div class="qhead"><span class="qnum">Q12</span>
+    <span class="qpart">Part T5 §6</span></div>
+  <p class="stem">A service loads the whole extract, outcomes and free text included, but never returns them. Why is that still a review finding?</p>
+  
+  <label class="opt"><input type="radio" name="q11" value="0"><span class="lt">A</span><span>The client's tests fail whenever unused columns are loaded</span></label>
+<label class="opt"><input type="radio" name="q11" value="1"><span class="lt">B</span><span>Pydantic will include every loaded column in its responses</span></label>
+<label class="opt"><input type="radio" name="q11" value="2"><span class="lt">C</span><span>It makes every response slower, as the JSON payload is bigger</span></label>
+<label class="opt"><input type="radio" name="q11" value="3"><span class="lt">D</span><span>Data held in memory can leak through a later change or a dump</span></label>
+  
+</section>
+<section class="q" id="Q13">
+  <div class="qhead"><span class="qnum">Q13</span>
+    <span class="qpart">Part Lab 10 · C</span></div>
+  <p class="stem">Why supply the data on a named volume filled with docker cp, not a bind mount like -v ./data:/data?</p>
+  
+  <label class="opt"><input type="radio" name="q12" value="0"><span class="lt">A</span><span>The engine resolves a bind path on the laptop, not in the container</span></label>
+<label class="opt"><input type="radio" name="q12" value="1"><span class="lt">B</span><span>Bind mounts are refused for any image that runs as a non-root user</span></label>
+<label class="opt"><input type="radio" name="q12" value="2"><span class="lt">C</span><span>docker cp compresses the parquet files, so the container is smaller</span></label>
+<label class="opt"><input type="radio" name="q12" value="3"><span class="lt">D</span><span>Named volumes are faster to read than any bind-mounted data folder</span></label>
+  
+</section>
+<section class="q" id="Q14">
+  <div class="qhead"><span class="qnum">Q14</span>
+    <span class="qpart">Part T6 §5</span></div>
+  <p class="stem">METR's 2025 randomised trial with experienced developers found that with AI tools they were…</p>
+  
+  <label class="opt"><input type="radio" name="q13" value="0"><span class="lt">A</span><span>the same speed, but with markedly fewer defects shipped</span></label>
+<label class="opt"><input type="radio" name="q13" value="1"><span class="lt">B</span><span>about twice as fast on every kind of task they tried</span></label>
+<label class="opt"><input type="radio" name="q13" value="2"><span class="lt">C</span><span>19% slower, while believing they were about 20% faster</span></label>
+<label class="opt"><input type="radio" name="q13" value="3"><span class="lt">D</span><span>faster on small tasks, and much slower on large ones</span></label>
+  
+</section>
+<section class="q" id="Q15">
+  <div class="qhead"><span class="qnum">Q15</span>
+    <span class="qpart">Part Lab 10 · A</span></div>
+  <p class="stem">Which time goes in the Part A comparison with your Lab 9 log?</p>
+  
+  <label class="opt"><input type="radio" name="q14" value="0"><span class="lt">A</span><span>From starting to write the prompt to finishing your review</span></label>
+<label class="opt"><input type="radio" name="q14" value="1"><span class="lt">B</span><span>The agent's wall time, as reported in its closing summary</span></label>
+<label class="opt"><input type="radio" name="q14" value="2"><span class="lt">C</span><span>The time between the agent's first and its last file edit</span></label>
+<label class="opt"><input type="radio" name="q14" value="3"><span class="lt">D</span><span>The time the tests took to run, since that is what changed</span></label>
+  
+</section>
+<section class="q" id="Q16">
+  <div class="qhead"><span class="qnum">Q16</span>
+    <span class="qpart">Part T6 §4</span></div>
+  <p class="stem">An agent says 'all tests pass, nothing left unverified'. First thing you do?</p>
+  
+  <label class="opt"><input type="radio" name="q15" value="0"><span class="lt">A</span><span>Rerun the tests yourself; check git diff --stat for test edits</span></label>
+<label class="opt"><input type="radio" name="q15" value="1"><span class="lt">B</span><span>Merge it, since the agent has already run the full test suite</span></label>
+<label class="opt"><input type="radio" name="q15" value="2"><span class="lt">C</span><span>Read the summary carefully for any mention of test failures</span></label>
+<label class="opt"><input type="radio" name="q15" value="3"><span class="lt">D</span><span>Ask the agent to run the whole test suite again, to confirm it</span></label>
+  
+</section>
+<section class="q" id="Q17">
+  <div class="qhead"><span class="qnum">Q17</span>
+    <span class="qpart">Part T6 §4</span></div>
+  <p class="stem">What is 'dependency hallucination'?</p>
+  
+  <label class="opt"><input type="radio" name="q16" value="0"><span class="lt">A</span><span>A dependency that is installed but never imported at all</span></label>
+<label class="opt"><input type="radio" name="q16" value="1"><span class="lt">B</span><span>Forgetting to pin a real package's version in pyproject</span></label>
+<label class="opt"><input type="radio" name="q16" value="2"><span class="lt">C</span><span>Importing a standard-library module under the wrong name</span></label>
+<label class="opt"><input type="radio" name="q16" value="3"><span class="lt">D</span><span>Adding a package that does not exist, or a squatted name</span></label>
+  
+</section>
+<section class="q" id="Q18">
+  <div class="qhead"><span class="qnum">Q18</span>
+    <span class="qpart">Part Lab 10 · rubric</span></div>
+  <p class="stem">How does the rubric check that you wrote the spec and tests first?</p>
+  
+  <label class="opt"><input type="radio" name="q17" value="0"><span class="lt">A</span><span>The commit history: spec and red tests committed before app.py</span></label>
+<label class="opt"><input type="radio" name="q17" value="1"><span class="lt">B</span><span>A declaration signed by all three teammates in the final report</span></label>
+<label class="opt"><input type="radio" name="q17" value="2"><span class="lt">C</span><span>The instructor watches every team very closely during Part B</span></label>
+<label class="opt"><input type="radio" name="q17" value="3"><span class="lt">D</span><span>The agent log's timestamps, as they were written by the skeptic</span></label>
+  
+</section>
+<section class="q" id="Q19">
+  <div class="qhead"><span class="qnum">Q19</span>
+    <span class="qpart">Part T6 §6</span></div>
+  <p class="stem">An agent launched from inside another tool fails with 'OAuth token expired' although you are logged in. Why?</p>
+  
+  <label class="opt"><input type="radio" name="q18" value="0"><span class="lt">A</span><span>The token is only valid inside the course container</span></label>
+<label class="opt"><input type="radio" name="q18" value="1"><span class="lt">B</span><span>It inherited the other tool's environment variables</span></label>
+<label class="opt"><input type="radio" name="q18" value="2"><span class="lt">C</span><span>Agents cannot run while the course container is up</span></label>
+<label class="opt"><input type="radio" name="q18" value="3"><span class="lt">D</span><span>Your login expires each time Docker Desktop restarts</span></label>
+  
+</section>
+<section class="q" id="Q20">
+  <div class="qhead"><span class="qnum">Q20</span>
+    <span class="qpart">Part T6 §3</span></div>
+  <p class="stem">Where should 'Leave no scratch files; do not delete existing docstrings' go after Part A?</p>
+  
+  <label class="opt"><input type="radio" name="q19" value="0"><span class="lt">A</span><span>Nowhere: agents ignore rules about tidiness anyway</span></label>
+<label class="opt"><input type="radio" name="q19" value="1"><span class="lt">B</span><span>AGENTS.md, as a rule that every future task inherits</span></label>
+<label class="opt"><input type="radio" name="q19" value="2"><span class="lt">C</span><span>The prompt for the next task only, where it is needed</span></label>
+<label class="opt"><input type="radio" name="q19" value="3"><span class="lt">D</span><span>A code comment at the top of app.py, for the reader</span></label>
+  
+</section>
+</form>
+
+<footer>
+  <div class="progress noprint" id="prog">0 of 20 answered</div>
+  <button id="go" class="noprint" disabled>Finish and generate my code</button>
+  <div id="out" style="display:none;margin-top:24px">
+    <p><strong>Submitted.</strong> Copy this and post it as instructed. If you
+    reload this page you will start again, and the code will say so.</p>
+    <textarea id="code" readonly onclick="this.select()"></textarea>
+    <p style="margin-top:12px">
+      <button class="ghost" id="cp" type="button">Copy code</button></p>
+  </div>
+</footer>
+</div>
+
+<script>
+
+function enc(o){
+  const s=JSON.stringify(o), b=new TextEncoder().encode(s);
+  let bin=''; b.forEach(c=>bin+=String.fromCharCode(c));
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function dec(t){
+  t=t.trim().replace(/-/g,'+').replace(/_/g,'/');
+  while(t.length%4)t+='=';
+  const bin=atob(t), b=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(b));
+}
+
+const N=20, IDS=["Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "Q10", "Q11", "Q12", "Q13", "Q14", "Q15", "Q16", "Q17", "Q18", "Q19", "Q20"],
+      MULTI=[false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false];
+const t0=Date.now();
+const form=document.getElementById('quiz'), go=document.getElementById('go'),
+      prog=document.getElementById('prog'), nm=document.getElementById('nm'),
+      rl=document.getElementById('rl');
+
+function picked(i){
+  return [...form.querySelectorAll(`input[name=q${i}]:checked`)]
+           .map(e=>+e.value).sort((a,b)=>a-b);
+}
+function refresh(){
+  let done=0; for(let i=0;i<N;i++) if(picked(i).length) done++;
+  prog.textContent=done+' of '+N+' answered'
+    + (done<N ? ' — '+(N-done)+' to go' : ' — ready');
+  go.disabled = !(done===N && nm.value.trim() && rl.value.trim());
+}
+form.addEventListener('change',refresh);
+nm.addEventListener('input',refresh); rl.addEventListener('input',refresh);
+
+const KEYSAFE='aip2-quiz-lab10-attempt';
+go.addEventListener('click',e=>{
+  e.preventDefault();
+  if(!confirm('Submit? You cannot change your answers afterwards.')) return;
+  let att=1; try{ att=(+localStorage.getItem(KEYSAFE)||0)+1;
+                   localStorage.setItem(KEYSAFE,att); }catch(_){ att=0; }
+  const payload={v:1,lab:10,n:N,
+    name:nm.value.trim(), roll:rl.value.trim(),
+    a:Array.from({length:N},(_,i)=>picked(i)),
+    secs:Math.round((Date.now()-t0)/1000),
+    at:new Date().toISOString().slice(0,16), att:att};
+  document.getElementById('code').value='AIPQ1.'+enc(payload);
+  document.getElementById('out').style.display='block';
+  form.classList.add('locked');
+  form.querySelectorAll('input').forEach(i=>i.disabled=true);
+  nm.disabled=true; rl.disabled=true; go.disabled=true;
+  go.textContent='Submitted';
+  document.getElementById('out').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('cp').addEventListener('click',()=>{
+  const t=document.getElementById('code'); t.select();
+  navigator.clipboard?.writeText(t.value).then(
+    ()=>{document.getElementById('cp').textContent='Copied';},
+    ()=>{document.execCommand('copy');});
+});
+refresh();
+</script>
+</body></html>
