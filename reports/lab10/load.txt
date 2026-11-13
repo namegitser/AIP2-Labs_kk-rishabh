@@ -1,0 +1,2 @@
+concurrency=1  requests_per_s=114  p50_ms=8.5  p95_ms=11.3  p99_ms=14.4  errors=0
+concurrency=8  requests_per_s=363  p50_ms=20.5  p95_ms=33.1  p99_ms=46.4  errors=0

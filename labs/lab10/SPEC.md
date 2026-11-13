@@ -150,18 +150,21 @@ Over the policy's claims with `claim_date ≤ as_of`:
 {
   "policy_id": "AUR-7000803",
   "as_of": "2025-12-31",
-  "total_claims": 3,
-  "claims_last_365d": 1,
-  "amount_last_365d": 48200.0,
+  "claims_total": 3,
+  "claims_in_last_365d": 1,
+  "amount_claimed_last_365d": 48200.0,
   "first_claim_date": "2024-01-01",
   "last_claim_date": "2025-06-14"
 }
 ```
 | Field | Definition |
 |---|---|
-| `total_claims` | count of claims with `claim_date ≤ as_of` |
-| `claims_last_365d` | count of claims in the window |
-| `amount_last_365d` | sum of `claim_amount` in the window; `0.0` when none |
+| `claims_total` | count of claims with `claim_date ≤ as_of` |
+| `claims_in_last_365d` | count of claims in the window |
+| `amount_claimed_last_365d` | sum of `claim_amount` in the window; `0.0` when none |
+
+Field names agreed with the client after its first acceptance run (they were
+Open question #4; see `reports/lab10/defects2.md`, C1).
 | `first_claim_date` | earliest `claim_date ≤ as_of`; `null` when none |
 | `last_claim_date` | latest `claim_date ≤ as_of`; `null` when none |
 
@@ -227,8 +230,11 @@ leak by accident.
     `labs/lab10/app.py`, `pyproject.toml`, `uv.lock`. Verified with
     `docker run --rm --entrypoint sh <image> -c "find / -name '*.parquet'"`
     → nothing.
-  - data is mounted at run time:
-    `docker run -v "$PWD/data/claims:/data:ro" -p 180xx:8000 ...`
+  - data is supplied at run time on a **named Docker volume** `histdata`,
+    filled with `docker cp` (no host paths: the laptop's Docker engine cannot
+    see `/workspace/...`), mounted read-only:
+    `docker run -d --name histsvc -p 18002:8000 -v histdata:/data:ro histsvc:lab10`
+    (RUNSHEET 3.2 has the full pattern).
 - **Tests pass in the container is not the image runs:** the image is built,
   started with the volume, reaches `(healthy)`, and the suite is run against it
   over HTTP.
@@ -257,7 +263,8 @@ tests may disagree, and a failure here is a **spec gap**, not a defect.
    404 Not Found. An alternative reading is 200 with an empty result.
 3. **Response shape of `/claims`:** an object wrapping a list (ours, so
    `as_of` can be echoed) or a bare list?
-4. **Field names** (`claims_last_365d`, `amount_last_365d`, …) are ours; the
+4. **[CLOSED: spec gap, client's names adopted]** **Field names**
+   (`claims_last_365d`, `amount_last_365d`, …) are ours; the
    brief gives none.
 5. **`eldest_age`** is as of the extract, not as of any `as_of` date.
 6. **A policy whose `policy_start_date` is after `as_of`:** answered normally

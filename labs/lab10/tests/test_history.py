@@ -32,7 +32,7 @@ FORBIDDEN_FIELDS = ["rejected", "approved_amount", "assessor_note_length", "diag
 POLICY_FIELDS = {"policy_id", "plan", "sum_insured", "policy_start_date", "eldest_age",
                  "declared_ped", "language", "city_tier"}
 CLAIM_FIELDS = {"claim_id", "claim_date", "claim_amount", "diagnosis_group"}
-SUMMARY_FIELDS = {"policy_id", "as_of", "total_claims", "claims_last_365d", "amount_last_365d",
+SUMMARY_FIELDS = {"policy_id", "as_of", "claims_total", "claims_in_last_365d", "amount_claimed_last_365d",
                   "first_claim_date", "last_claim_date"}
 
 MALFORMED_IDS = ["aur-7000803", "AUR-123", "AUR-70008030", "AUR-700080A", "banana",
@@ -81,9 +81,9 @@ def expected_summary(claims: pd.DataFrame, policy_id: str, as_of: dt.date) -> di
     return {
         "policy_id": policy_id,
         "as_of": as_of.isoformat(),
-        "total_claims": int(len(upto)),
-        "claims_last_365d": int(len(window)),
-        "amount_last_365d": float(window["claim_amount"].sum()),
+        "claims_total": int(len(upto)),
+        "claims_in_last_365d": int(len(window)),
+        "amount_claimed_last_365d": float(window["claim_amount"].sum()),
         "first_claim_date": upto["claim_date"].min().isoformat() if len(upto) else None,
         "last_claim_date": upto["claim_date"].max().isoformat() if len(upto) else None,
     }
@@ -274,8 +274,8 @@ def test_summary_policy_without_claims(client, no_claims):
     r = client.get(f"/policies/{no_claims}/summary")
     assert r.status_code == 200
     assert r.json() == {
-        "policy_id": no_claims, "as_of": "2025-12-31", "total_claims": 0,
-        "claims_last_365d": 0, "amount_last_365d": 0.0,
+        "policy_id": no_claims, "as_of": "2025-12-31", "claims_total": 0,
+        "claims_in_last_365d": 0, "amount_claimed_last_365d": 0.0,
         "first_claim_date": None, "last_claim_date": None,
     }
 
@@ -285,7 +285,7 @@ def test_summary_policy_without_claims(client, no_claims):
 def _in_window(client, pid: str, as_of: dt.date) -> int:
     r = client.get(f"/policies/{pid}/summary", params={"as_of": as_of.isoformat()})
     assert r.status_code == 200
-    return r.json()["claims_last_365d"]
+    return r.json()["claims_in_last_365d"]
 
 
 def test_window_claim_on_as_of_is_inside(client, boundary):
