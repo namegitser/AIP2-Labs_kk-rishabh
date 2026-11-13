@@ -1,0 +1,124 @@
+.F.............FFFF.                                                     [100%]
+=================================== FAILURES ===================================
+______________________________ test_policy_record ______________________________
+
+client = <starlette.testclient.TestClient object at 0x742753d95040>
+data = (          claim_id    policy_id  ... approved_amount           d
+0      CLM-1000000  AUR-7000803  ...         66000.0...en          1
+23999  AUR-7023999  silver      1000000  ...        False     hi-en          1
+
+[24000 rows x 8 columns])
+
+    def test_policy_record(client, data):
+        _, p = data
+        row = p.iloc[123]
+        r = client.get(f"/policies/{row.policy_id}")
+        assert r.status_code == 200, r.text
+        body = r.json()
+>       assert set(body) == POLICY_KEYS
+E       AssertionError: assert {'city_tier',...licy_id', ...} == {'city_tier',...licy_id', ...}
+E         
+E         Extra items in the left set:
+E         'start_date'
+E         Extra items in the right set:
+E         'policy_start_date'
+E         Use -v to get more diff
+
+labs/lab10/client_acceptance/test_client_acceptance.py:83: AssertionError
+__________________________ test_policy_with_no_claims __________________________
+
+client = <starlette.testclient.TestClient object at 0x742753d95040>
+data = (          claim_id    policy_id  ... approved_amount           d
+0      CLM-1000000  AUR-7000803  ...         66000.0...en          1
+23999  AUR-7023999  silver      1000000  ...        False     hi-en          1
+
+[24000 rows x 8 columns])
+
+    def test_policy_with_no_claims(client, data):
+        c, p = data
+        pid = sorted(set(p.policy_id) - set(c.policy_id))[0]
+        assert client.get(f"/policies/{pid}/claims").json()["claims"] == []
+        s = client.get(f"/policies/{pid}/summary").json()
+>       assert (s["claims_total"], s["claims_in_last_365d"], s["amount_claimed_last_365d"]) == (0, 0, 0)
+                ^^^^^^^^^^^^^^^^^
+E       KeyError: 'claims_total'
+
+labs/lab10/client_acceptance/test_client_acceptance.py:148: KeyError
+_____________________________ test_summary_fields ______________________________
+
+client = <starlette.testclient.TestClient object at 0x742753d95040>
+data = (          claim_id    policy_id  ... approved_amount           d
+0      CLM-1000000  AUR-7000803  ...         66000.0...en          1
+23999  AUR-7023999  silver      1000000  ...        False     hi-en          1
+
+[24000 rows x 8 columns])
+
+    def test_summary_fields(client, data):
+        c, _ = data
+        body = client.get(f"/policies/{claimed_policy(c)}/summary").json()
+>       assert set(body) == SUMMARY_KEYS
+E       AssertionError: assert {'amount_last...licy_id', ...} == {'amount_clai...im_date', ...}
+E         
+E         Extra items in the left set:
+E         'claims_last_365d'
+E         'total_claims'
+E         'amount_last_365d'
+E         Extra items in the right set:
+E         'amount_claimed_last_365d'...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+labs/lab10/client_acceptance/test_client_acceptance.py:156: AssertionError
+__________________________ test_365_day_window_edges ___________________________
+
+client = <starlette.testclient.TestClient object at 0x742753d95040>
+data = (          claim_id    policy_id  ... approved_amount           d
+0      CLM-1000000  AUR-7000803  ...         66000.0...en          1
+23999  AUR-7023999  silver      1000000  ...        False     hi-en          1
+
+[24000 rows x 8 columns])
+
+    def test_365_day_window_edges(client, data):
+        """'The 365 days ending on as_of, as_of included': a claim 364 days back is in; 365 is out."""
+        c, _ = data
+        early = c[c.d <= EXTRACT - timedelta(days=366)]
+        for _, row in early.head(5).iterrows():
+            mine = c[c.policy_id == row.policy_id]
+            for back, inside in ((364, True), (365, False)):
+                as_of = row.d + timedelta(days=back)
+                s = client.get(f"/policies/{row.policy_id}/summary", params={"as_of": as_of.isoformat()}).json()
+                expect = int(((mine.d <= as_of) & (mine.d >= as_of - timedelta(days=364))).sum())
+>               assert s["claims_in_last_365d"] == expect, (row.claim_id, back, "inside" if inside else "outside")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+E               KeyError: 'claims_in_last_365d'
+
+labs/lab10/client_acceptance/test_client_acceptance.py:169: KeyError
+______________ test_summary_matches_the_extract_for_many_policies ______________
+
+client = <starlette.testclient.TestClient object at 0x742753d95040>
+data = (          claim_id    policy_id  ... approved_amount           d
+0      CLM-1000000  AUR-7000803  ...         66000.0...en          1
+23999  AUR-7023999  silver      1000000  ...        False     hi-en          1
+
+[24000 rows x 8 columns])
+
+    def test_summary_matches_the_extract_for_many_policies(client, data):
+        c, _ = data
+        pids = sorted(c.policy_id.unique())[::400][:50]
+        for i, pid in enumerate(pids):
+            as_of = START + timedelta(days=(i * 37) % 700 + 30)
+            mine = c[(c.policy_id == pid) & (c.d <= as_of)]
+            recent = mine[mine.d >= as_of - timedelta(days=364)]
+            s = client.get(f"/policies/{pid}/summary", params={"as_of": as_of.isoformat()}).json()
+>           assert s["claims_total"] == len(mine), pid
+                   ^^^^^^^^^^^^^^^^^
+E           KeyError: 'claims_total'
+
+labs/lab10/client_acceptance/test_client_acceptance.py:180: KeyError
+=========================== short test summary info ============================
+FAILED labs/lab10/client_acceptance/test_client_acceptance.py::test_policy_record
+FAILED labs/lab10/client_acceptance/test_client_acceptance.py::test_policy_with_no_claims
+FAILED labs/lab10/client_acceptance/test_client_acceptance.py::test_summary_fields
+FAILED labs/lab10/client_acceptance/test_client_acceptance.py::test_365_day_window_edges
+FAILED labs/lab10/client_acceptance/test_client_acceptance.py::test_summary_matches_the_extract_for_many_policies
+5 failed, 15 passed in 10.19s

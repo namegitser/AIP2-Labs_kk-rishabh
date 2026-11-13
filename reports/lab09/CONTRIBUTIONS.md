@@ -22,3 +22,4 @@
 - **Part C (Load, Latency & Batching):** Benchmarked single-request load across concurrency levels 1, 8, and 32; identified the knee at $c=1$; verified Little's Law ($N \approx \text{throughput} \times \text{mean latency}$); measured batching speedups at batches 10 and 50 (127× throughput gain); evaluated workload sizing against Aurora's 2,000 claims/day requirement.
 - **Part D (Cross-Machine Rebuild & Verification):** Rebuilt container on secondary port 18002 (`claims-b`); validated contract suite (15/15 passed); verified bit-identical prediction fingerprint matching driver build while documenting image digest variation.
 - **Report & Wrap-up:** Authored final analytical synthesis in `reports/lab09/report.md` covering all rubric criteria, tagged and pushed release `lab09`.
+

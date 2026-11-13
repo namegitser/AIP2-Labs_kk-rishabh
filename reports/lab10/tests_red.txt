@@ -1,0 +1,329 @@
+EEEEEEEEEEEEE                                                            [100%]
+==================================== ERRORS ====================================
+___________________ ERROR at setup of test_health_and_ready ____________________
+
+    @pytest.fixture(scope="module")
+    def client():
+        spec = importlib.util.spec_from_file_location("lab10_app", APP_PATH)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["lab10_app"] = mod
+>       spec.loader.exec_module(mod)
+
+labs/lab10/tests/test_history.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x78742b79b770>
+path = '/workspace/labs/lab10/app.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/labs/lab10/app.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+__________________ ERROR at setup of test_get_policy_details ___________________
+
+    @pytest.fixture(scope="module")
+    def client():
+        spec = importlib.util.spec_from_file_location("lab10_app", APP_PATH)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["lab10_app"] = mod
+>       spec.loader.exec_module(mod)
+
+labs/lab10/tests/test_history.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x78742b79b770>
+path = '/workspace/labs/lab10/app.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/labs/lab10/app.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_________ ERROR at setup of test_get_claims_default_and_as_of_ordering _________
+
+    @pytest.fixture(scope="module")
+    def client():
+        spec = importlib.util.spec_from_file_location("lab10_app", APP_PATH)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["lab10_app"] = mod
+>       spec.loader.exec_module(mod)
+
+labs/lab10/tests/test_history.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x78742b79b770>
+path = '/workspace/labs/lab10/app.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/labs/lab10/app.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_________ ERROR at setup of test_zero_claim_policy_claims_and_summary __________
+
+    @pytest.fixture(scope="module")
+    def client():
+        spec = importlib.util.spec_from_file_location("lab10_app", APP_PATH)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["lab10_app"] = mod
+>       spec.loader.exec_module(mod)
+
+labs/lab10/tests/test_history.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x78742b79b770>
+path = '/workspace/labs/lab10/app.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/labs/lab10/app.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______ ERROR at setup of test_summary_exact_values_and_365_day_boundary _______
+
+    @pytest.fixture(scope="module")
+    def client():
+        spec = importlib.util.spec_from_file_location("lab10_app", APP_PATH)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["lab10_app"] = mod
+>       spec.loader.exec_module(mod)
+
+labs/lab10/tests/test_history.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x78742b79b770>
+path = '/workspace/labs/lab10/app.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/labs/lab10/app.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+__________ ERROR at setup of test_malformed_policy_id_is_422[BAD-123] __________
+
+    @pytest.fixture(scope="module")
+    def client():
+        spec = importlib.util.spec_from_file_location("lab10_app", APP_PATH)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["lab10_app"] = mod
+>       spec.loader.exec_module(mod)
+
+labs/lab10/tests/test_history.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x78742b79b770>
+path = '/workspace/labs/lab10/app.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/labs/lab10/app.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+__________ ERROR at setup of test_malformed_policy_id_is_422[AUR-12] ___________
+
+    @pytest.fixture(scope="module")
+    def client():
+        spec = importlib.util.spec_from_file_location("lab10_app", APP_PATH)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["lab10_app"] = mod
+>       spec.loader.exec_module(mod)
+
+labs/lab10/tests/test_history.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x78742b79b770>
+path = '/workspace/labs/lab10/app.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/labs/lab10/app.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_______ ERROR at setup of test_malformed_policy_id_is_422[AUR-12345678] ________
+
+    @pytest.fixture(scope="module")
+    def client():
+        spec = importlib.util.spec_from_file_location("lab10_app", APP_PATH)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["lab10_app"] = mod
+>       spec.loader.exec_module(mod)
+
+labs/lab10/tests/test_history.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x78742b79b770>
+path = '/workspace/labs/lab10/app.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/labs/lab10/app.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+__________ ERROR at setup of test_malformed_policy_id_is_422[7000000] __________
+
+    @pytest.fixture(scope="module")
+    def client():
+        spec = importlib.util.spec_from_file_location("lab10_app", APP_PATH)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["lab10_app"] = mod
+>       spec.loader.exec_module(mod)
+
+labs/lab10/tests/test_history.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x78742b79b770>
+path = '/workspace/labs/lab10/app.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/labs/lab10/app.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_________________ ERROR at setup of test_unknown_policy_is_404 _________________
+
+    @pytest.fixture(scope="module")
+    def client():
+        spec = importlib.util.spec_from_file_location("lab10_app", APP_PATH)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["lab10_app"] = mod
+>       spec.loader.exec_module(mod)
+
+labs/lab10/tests/test_history.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x78742b79b770>
+path = '/workspace/labs/lab10/app.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/labs/lab10/app.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_invalid_or_out_of_range_date_is_422_even_for_unknown_policy[2023-12-31] _
+
+    @pytest.fixture(scope="module")
+    def client():
+        spec = importlib.util.spec_from_file_location("lab10_app", APP_PATH)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["lab10_app"] = mod
+>       spec.loader.exec_module(mod)
+
+labs/lab10/tests/test_history.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x78742b79b770>
+path = '/workspace/labs/lab10/app.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/labs/lab10/app.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_invalid_or_out_of_range_date_is_422_even_for_unknown_policy[2026-01-01] _
+
+    @pytest.fixture(scope="module")
+    def client():
+        spec = importlib.util.spec_from_file_location("lab10_app", APP_PATH)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["lab10_app"] = mod
+>       spec.loader.exec_module(mod)
+
+labs/lab10/tests/test_history.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x78742b79b770>
+path = '/workspace/labs/lab10/app.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/labs/lab10/app.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+_ ERROR at setup of test_invalid_or_out_of_range_date_is_422_even_for_unknown_policy[not-a-date] _
+
+    @pytest.fixture(scope="module")
+    def client():
+        spec = importlib.util.spec_from_file_location("lab10_app", APP_PATH)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules["lab10_app"] = mod
+>       spec.loader.exec_module(mod)
+
+labs/lab10/tests/test_history.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<frozen importlib._bootstrap_external>:995: in exec_module
+    ???
+<frozen importlib._bootstrap_external>:1132: in get_code
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_frozen_importlib_external.SourceFileLoader object at 0x78742b79b770>
+path = '/workspace/labs/lab10/app.py'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/labs/lab10/app.py'
+
+<frozen importlib._bootstrap_external>:1190: FileNotFoundError
+=========================== short test summary info ============================
+ERROR labs/lab10/tests/test_history.py::test_health_and_ready - FileNotFoundE...
+ERROR labs/lab10/tests/test_history.py::test_get_policy_details - FileNotFoun...
+ERROR labs/lab10/tests/test_history.py::test_get_claims_default_and_as_of_ordering
+ERROR labs/lab10/tests/test_history.py::test_zero_claim_policy_claims_and_summary
+ERROR labs/lab10/tests/test_history.py::test_summary_exact_values_and_365_day_boundary
+ERROR labs/lab10/tests/test_history.py::test_malformed_policy_id_is_422[BAD-123]
+ERROR labs/lab10/tests/test_history.py::test_malformed_policy_id_is_422[AUR-12]
+ERROR labs/lab10/tests/test_history.py::test_malformed_policy_id_is_422[AUR-12345678]
+ERROR labs/lab10/tests/test_history.py::test_malformed_policy_id_is_422[7000000]
+ERROR labs/lab10/tests/test_history.py::test_unknown_policy_is_404 - FileNotF...
+ERROR labs/lab10/tests/test_history.py::test_invalid_or_out_of_range_date_is_422_even_for_unknown_policy[2023-12-31]
+ERROR labs/lab10/tests/test_history.py::test_invalid_or_out_of_range_date_is_422_even_for_unknown_policy[2026-01-01]
+ERROR labs/lab10/tests/test_history.py::test_invalid_or_out_of_range_date_is_422_even_for_unknown_policy[not-a-date]
+13 errors in 3.58s
