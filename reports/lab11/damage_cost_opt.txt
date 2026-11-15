@@ -1,0 +1,11 @@
+model: /workspace/artifacts/lab08/model.joblib   holdout n = 3,796   threshold 0.014
+
+                          as evaluated   as served
+AUC                             0.9224      0.8984
+automation_rate                   2.4%        2.6%
+reject_recall                    0.998       0.997
+bad_claims_paid                      1           2
+cost_per_claim_inr                ₹494        ₹511
+
+decisions that change between the two: 13 of 3,796
+at 2,000 claims/day, as served costs ₹+1.22 crore/yr against what you evaluated
