@@ -1,0 +1,9 @@
+# Allowlist: ignore everything, then admit only what the image needs.
+# artifacts/features/ is deliberately NOT admitted: the history is data and
+# arrives on a volume at run time.
+*
+!labs/lab11/app.py
+!labs/lab11/features.py
+!artifacts/bundle/**
+!pyproject.toml
+!uv.lock

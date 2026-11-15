@@ -1,0 +1,5 @@
+  labs/lab11/test_no_skew.py::test_service_uses_the_shared_definition PASSED [ 25%]
+  labs/lab11/test_no_skew.py::test_training_features_equal_online_features PASSED [ 50%]
+  labs/lab11/test_no_skew.py::test_definition_never_sees_the_future PASSED [ 75%]
+  labs/lab11/test_no_skew.py::test_service_reproduces_the_pipeline PASSED  [100%]
+============================== 4 passed in 4.58s ===============================

@@ -1,0 +1,3 @@
+threshold 0.017   holdout n = 3,796   bad claims paid 2   automated 6.4%
+Rs/claim 492   95% interval Rs 466 - 528   (1,000 resamples)
+beats reviewing everything (Rs 500) in 68.0% of resamples

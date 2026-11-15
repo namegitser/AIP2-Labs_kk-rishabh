@@ -1,0 +1,72 @@
+Lab 11 D5 -- the guards shown failing on purpose. Captured 2026-11-15 18:06Z, course container.
+
+================ RED 2: the window becomes centred (labs/lab11/features.py) ================
+-    prior_mask = (seqs < this_seq) & (days <= this_day) & (days >= this_day - WINDOW_DAYS)
++    prior_mask = (seqs != this_seq) & (np.abs(days - this_day) <= WINDOW_DAYS)   # RED 2: centred window
+'data/claims/claims.parquet.dvc' didn't change, skipping
+Stage 'features' didn't change, skipping
+Stage 'train' didn't change, skipping
+Stage 'operating_point' didn't change, skipping
+Stage 'bundle' didn't change, skipping
+
+labs/lab11/test_no_skew.py::test_service_uses_the_shared_definition PASSED [ 25%]
+labs/lab11/test_no_skew.py::test_training_features_equal_online_features PASSED [ 50%]
+labs/lab11/test_no_skew.py::test_definition_never_sees_the_future FAILED [ 75%]
+labs/lab11/test_no_skew.py::test_service_reproduces_the_pipeline PASSED  [100%]
+E   AssertionError: 147 of 500 values change when the future is deleted (claim, with future, without): [('CLM-1036414', 1, 0), ('CLM-1042291', 1, 0), ('CLM-1024820', 2, 1), ('CLM-1016761', 2, 0), ('CLM-1033892', 2, 1)]
+FAILED labs/lab11/test_no_skew.py::test_definition_never_sees_the_future - As...
+========================= 1 failed, 3 passed in 4.48s ==========================
+
+================ RED 1: training goes back to the batch column (labs/lab08/params.yaml) ================
+-  path: data/claims/claims.parquet
++  path: data/claims/claims.parquet   # RED 1: back to the batch column
+'data/claims/claims.parquet.dvc' didn't change, skipping
+Stage 'operating_point' didn't change, skipping
+
+labs/lab11/test_no_skew.py::test_service_uses_the_shared_definition PASSED [ 25%]
+labs/lab11/test_no_skew.py::test_training_features_equal_online_features PASSED [ 50%]
+labs/lab11/test_no_skew.py::test_definition_never_sees_the_future PASSED [ 75%]
+labs/lab11/test_no_skew.py::test_service_reproduces_the_pipeline FAILED  [100%]
+E   AssertionError: service and pipeline disagree on 75 of 300 holdout claims (claim, pipeline, service): [('CLM-1020766', 0.022504, 0.021608), ('CLM-1024340', 0.019877, 0.017313), ('CLM-1021266', 0.363392, 0.168547), ('CLM-1022353', 0.024003, 0.021506), ('CLM-1021354', 0.232644, 0.178067)]
+FAILED labs/lab11/test_no_skew.py::test_service_reproduces_the_pipeline - Ass...
+========================= 1 failed, 3 passed in 4.15s ==========================
+
+================ BOTH PUT BACK ================
+'data/claims/claims.parquet.dvc' didn't change, skipping
+Stage 'features' didn't change, skipping
+
+labs/lab11/test_no_skew.py::test_service_uses_the_shared_definition PASSED [ 25%]
+labs/lab11/test_no_skew.py::test_training_features_equal_online_features PASSED [ 50%]
+labs/lab11/test_no_skew.py::test_definition_never_sees_the_future PASSED [ 75%]
+labs/lab11/test_no_skew.py::test_service_reproduces_the_pipeline PASSED  [100%]
+============================== 4 passed in 4.60s ===============================
+
+================ NOTES ================
+* `dvc repro` lines above show only "skipping": both breakages had already been run once
+  minutes earlier, so DVC restored train/bundle from its run cache instead of retraining
+  (identical inputs -> identical outputs). The first, uncached runs printed
+  "Running stage 'train' ... 'bundle'" and model_version claims-triage-5e8ad77559b8
+  for BOTH reds.
+* The RED 1 `git diff` line compares with the last commit, where data.path was still the
+  batch path; the working version before the break was
+  `path: artifacts/features/claims_features.parquet`.
+* After putting both back: `dvc status` -> "Data and pipelines are up to date";
+  bundle model_version claims-triage-f923f55e2a0d, holdout AUC 0.913787, threshold 0.017;
+  feature table mean 0.266; features.py identical to the committed version.
+
+Why each red fails exactly one guard:
+* RED 1 -- the feature table is still built by features.py (guard 2 passes), the
+  definition still looks only backwards (guard 3 passes), the service still imports it
+  (guard 1 passes). Only the end-to-end guard sees that the MODEL was trained on a
+  different column than the service computes.
+  Only 75/300 differ, not ~100%. Likely (not verified): the batch-trained model never saw a 0 (batch >= 1), so
+  it has no split between 0 and 1; claims whose online value is 0 and batch value is 1
+  land in the same leaves either way.
+* RED 2 -- training table, model and service all use the same centred definition, so
+  they AGREE (guards 2 and 4 pass: consistency is not correctness). The test history is a
+  full offline snapshot that contains the future, so the service can compute the centred
+  value too. Only guard 3 -- delete the future, recompute -- catches it.
+  Surprise: the centred-window model is bit-identical to the Lab 8 batch model
+  (fingerprint 5e8ad77559b8 both). Centred-without-self is exactly batch - 1 on every row
+  (mean 0.533 = 1.533 - 1), and gradient-boosted trees are invariant to a constant shift
+  of a feature. So the Lab 8 model WAS a centred-window model, minus nothing.

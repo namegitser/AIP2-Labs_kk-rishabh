@@ -1,0 +1,17 @@
+..................                                                       [100%]
+18 passed in 7.55s
+$ docker run --rm --entrypoint sh claims:lab11 -c "ls -la /data; ls /app"
+ls: cannot access '/data': No such file or directory
+--- /app:
+app.py
+artifacts
+features.py
+
+$ docker exec claims-lab11 ls -la /data   (running container, volume mounted read-only)
+total 512
+drwxr-xr-x 2 root root   4096 Nov 15 18:04 .
+drwxr-xr-x 1 root root   4096 Nov 15 18:04 ..
+-rw-r--r-- 1 1000 1000 514180 Nov 15 18:01 history.parquet
+
+$ docker inspect mounts
+volume claims-history-lab11 -> /data rw=false

@@ -1,8 +1,21 @@
 stages:
+  # Lab 11: the ONE definition of claims_in_last_90d (labs/lab11/features.py),
+  # applied to every claim. train depends on features.py, so changing the
+  # definition retrains the model on the new meaning.
+  features:
+    cmd: python labs/lab11/build_features.py
+    deps:
+      - data/claims/claims.parquet
+      - labs/lab11/features.py
+      - labs/lab11/build_features.py
+    outs:
+      - artifacts/features/claims_features.parquet
+      - artifacts/features/history.parquet
   train:
     cmd: python labs/lab08/train.py --params labs/lab08/params.yaml --out artifacts/lab08 --no-mlflow
     deps:
-      - data/claims/claims.parquet
+      - artifacts/features/claims_features.parquet
+      - labs/lab11/features.py
       - labs/lab08/train.py
     params:
       - labs/lab08/params.yaml: # every key in this file; not ./params.yaml

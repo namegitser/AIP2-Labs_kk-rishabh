@@ -4,10 +4,10 @@
 # supplied_model/train_model.py does today -- flaws included. Your job in
 # Part B is to make it produce the same model every time, and to decide which
 # of these features the model is allowed to see.
-run_name: honest-seeded
+run_name: point-in-time-v2
 
 data:
-  path: data/claims/claims.parquet
+  path: artifacts/features/claims_features.parquet   # Lab 11: point-in-time claims_in_last_90d (was data/claims/claims.parquet, the batch column)
   label: rejected
   train_months: [0, 11]
   holdout_months: [12, 13]
