@@ -86,6 +86,7 @@ def rescore(claims: list[dict]) -> tuple[dict[str, float], str]:
     svc = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(svc)
     svc.load_bundle()
+    svc.load_history()
     decided = svc.decide([svc.Claim(**c) for c in claims])
     return {d.claim_id: d.p_reject for d in decided}, svc.STATE["version"]
 
@@ -122,14 +123,43 @@ def judge(pools: dict[str, dict], local_version: str) -> list[str]:
         and for the canary only: n_differ, max_abs_diff  (the fidelity check)
     local_version: the model_version of the bundle CI evaluated (artifacts/bundle).
 
-    Decide, and write in your report where each number came from:
-      * how few canary requests are too few to judge at all
-      * what error rate fails a canary, and compared with what
-      * what latency fails a canary, and compared with WHICH pool -- measure the
-        noise first (RUNSHEET 3.2): same image in every pool, several runs
-      * what the fidelity check must see before you trust the canary
+    Four decisions justified from the noise run (RUNSHEET 3.1 & CODE_GUIDE §4):
     """
-    raise NotImplementedError("Part C -- see RUNSHEET 3.3")
+    problems: list[str] = []
+    canary = pools["canary"]
+    baseline = pools["baseline"]
+
+    # 1. Too little traffic: In 3.1 noise run, 400 requests routed ~35-45 to canary (10%).
+    #    Below 20 requests we cannot make statistical inferences with confidence; fail closed.
+    if canary["n"] < MIN_CANARY_N:
+        problems.append(f"too few requests to judge: canary n={canary['n']} < {MIN_CANARY_N}")
+
+    # 2. Errors: In 3.1 noise run, error count was 0 across all runs. Any 500 error or
+    #    an error rate higher than baseline warrants immediate rollback.
+    if canary["errors"] > 0 or canary["error_rate"] > baseline["error_rate"]:
+        problems.append(f"canary errors: {canary['errors']} (rate {canary['error_rate']:.2%}) "
+                        f"vs baseline {baseline['errors']} (rate {baseline['error_rate']:.2%})")
+
+    # 3. Latency: Measured against baseline (equal 10% load), NOT stable (which handles 80% load).
+    #    In 3.1 noise run, canary/baseline p95 ratio was 0.87-1.70 (median 1.10).
+    #    We allow normal jitter up to 2.2x baseline p95 (or baseline + 15ms slack).
+    #    A real thread/lock regression (e.g. without OMP_NUM_THREADS=1, RUNSHEET 3.3)
+    #    jumps to 5.0x (55.6ms vs 11.1ms), which trips rollback cleanly.
+    max_allowed_p95 = max(pools["baseline"]["p95_ms"] * 2.2, pools["baseline"]["p95_ms"] + 15.0)
+    if canary["p95_ms"] > max_allowed_p95:
+        problems.append(f"canary p95 too slow: {canary['p95_ms']:.1f}ms > {max_allowed_p95:.1f}ms "
+                        f"(baseline: {pools['baseline']['p95_ms']:.1f}ms)")
+
+    # 4. Fidelity: The canary must serve the exact model version evaluated by CI,
+    #    and predictions must match the offline rescoring within floating-point tolerance (max_diff <= 1e-3).
+    if canary["versions"] != [local_version]:
+        problems.append(f"canary served version {canary['versions']}, expected [{local_version}]")
+
+    if canary.get("max_abs_diff", 0.0) > 1e-3:
+        problems.append(f"canary predictions differ from offline rescore: "
+                        f"max_abs_diff={canary['max_abs_diff']:.6f} > 0.001")
+
+    return problems
 
 
 def main() -> None:
