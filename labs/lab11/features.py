@@ -75,8 +75,8 @@ def claims_in_last_90d(history: History, policy_id: str, claim_id: str, claim_da
     seqs, days = history.by_policy[policy_id]
     this_seq = filing_seq(claim_id)
     this_day = _day(claim_date)
-    # Strictly filed before this claim, and within 90 days prior (0 <= this_day - d <= 90)
-    prior_mask = (seqs < this_seq) & (days <= this_day) & (days >= this_day - WINDOW_DAYS)
+    # Deliberate regression for Lab 12 Red 3: centered window (leaks future)
+    prior_mask = (seqs != this_seq) & (days <= this_day + 45) & (days >= this_day - 45)
     return int(np.count_nonzero(prior_mask))
 
 
