@@ -46,3 +46,20 @@ Each CI stage exists to catch a specific type of regression before bad code or b
 * **Resolution:** Reverted cleanly via `git revert --no-edit 691178b`.
 
 ---
+
+## Red 3: `test`
+
+* **What was changed:** Reverted point-in-time calculation in `labs/lab11/features.py` back to a centered window `[-45, +45]` days (Lab 11's red demo 2), and properly ran `dvc repro` so `reproduce` passed.
+* **Stage that went red:** `test`
+* **Error message:**
+  ```text
+  FAILED labs/lab11/test_no_skew.py::test_training_features_equal_online_features
+  FAILED labs/lab11/test_no_skew.py::test_definition_never_sees_the_future - AssertionError: 93 of 500 values change when the future is deleted
+  FAILED labs/lab11/test_no_skew.py::test_service_reproduces_the_pipeline - AssertionError: service and pipeline disagree on 37 of 300 holdout claims
+  3 failed, 19 passed in 23.76s
+  ```
+* **Push → Red time:** **38 seconds** for the `test` job (Job Started: 19:03:24Z, Job Failed: 19:04:02Z; Reference: 41 s).
+* **Downstream impact:** `eval-gate`, `image`, and `deploy` were skipped. Even though the model was fully reproducible, unit and skew tests prevented a data-leaking model from proceeding to the gate or production.
+* **Resolution:** Reverted cleanly via `git revert --no-edit f7ad079 ba5c39a` and re-synced artifacts with `dvc repro`.
+
+---

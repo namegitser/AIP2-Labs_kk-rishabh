@@ -181,10 +181,12 @@ stages:
       hash: md5
       md5: b733785ddfbb98fc161c1b05aa0f52e3
       size: 1983
+      isexec: true
     - path: labs/lab11/features.py
       hash: md5
       md5: f9e15449f90008e6c688ae58e7d4b05c
       size: 4145
+      isexec: true
     outs:
     - path: artifacts/features/claims_features.parquet
       hash: md5
