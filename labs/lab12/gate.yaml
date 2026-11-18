@@ -1,0 +1,36 @@
+# Lab 12 -- the evaluation gate.  YOURS.
+#
+# One line per bound:   metric_name:  {min: <number>, max: <number>}     (either or both)
+# Metrics gate.py can check (run it once to see today's values):
+#   holdout_auc  holdout_reject_rate  n_iter  threshold  cost_per_claim_inr
+#   automation_rate  bad_claims_paid  review_everything_inr  saving_vs_review_everything_inr
+#
+# Every bound needs a comment saying WHICH measurement it came from (Lab 8, Lab 11,
+# your own run). A bound with no reason is a guess, and a guess set at today's value
+# fails on noise, while one set far below it never fires. See CONCEPTS "The eval gate".
+#
+# Three questions your gate must answer, at least:
+#   1. Is the model still good at ranking claims?
+#   2. Is it still worth having -- compared with running the business with NO model?
+#   3. Is it suspiciously good? (Lab 8: the leaky model scored 0.997.)
+
+# Question 1: Is the model still good at ranking claims?
+# Lab 11 Part C retrained model achieved holdout AUC 0.9138.
+# Lower bound of 0.905 gives ~0.009 headroom for sample variation while catching real degradation.
+holdout_auc:
+  min: 0.905
+  # Question 3: Is it suspiciously good?
+  # In Lab 8, assessor_note_length target leakage produced AUC 0.997.
+  # Ceiling of 0.950 catches future leaks before corrupt models ship.
+  max: 0.950
+
+# Question 2: Is it still worth having compared with NO model?
+# Reviewing everything costs exactly ₹500/claim. Our retrained model costs ₹492/claim.
+# If cost per claim exceeds ₹500, the ML system is losing money against human review.
+cost_per_claim_inr:
+  max: 500.0
+
+# Safeguard against excessive leakage of bad claims:
+# At threshold 0.017, only 2 bad claims are paid in holdout. Ceiling of 10 stops catastrophic recall collapse.
+bad_claims_paid:
+  max: 10

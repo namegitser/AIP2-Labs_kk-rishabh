@@ -17,6 +17,7 @@ stages:
       hash: md5
       md5: f9e15449f90008e6c688ae58e7d4b05c
       size: 4145
+      isexec: true
     params:
       labs/lab08/params.yaml:
         data:
@@ -109,7 +110,7 @@ stages:
       size: 440
     - path: artifacts/lab08/model.joblib
       hash: md5
-      md5: 388460e190fff403141fa6a8fca723a4
+      md5: a8e792dce834baa60037dcc1a09b0148
       size: 266040
     - path: artifacts/lab08/predictions.parquet
       hash: md5
@@ -146,7 +147,7 @@ stages:
       size: 440
     - path: artifacts/lab08/model.joblib
       hash: md5
-      md5: 388460e190fff403141fa6a8fca723a4
+      md5: a8e792dce834baa60037dcc1a09b0148
       size: 266040
     - path: artifacts/lab08/operating_point.json
       hash: md5
@@ -161,10 +162,11 @@ stages:
       hash: md5
       md5: 55e05e9f971a5bc76568dfd65eb9592a
       size: 1896
+      isexec: true
     outs:
     - path: artifacts/bundle
       hash: md5
-      md5: 97283d71d805dd0398fcec2a9071a42d.dir
+      md5: 5dea20562e649d0605cf3dfbc6a6d3d4.dir
       size: 266951
       nfiles: 2
   features:

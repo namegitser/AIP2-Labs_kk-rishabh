@@ -1,0 +1,113 @@
+# Lab 12 -- your pipeline.  Copy to .github/workflows/ci.yml, then finish it.
+#
+#   mkdir -p .github/workflows && cp labs/lab12/ci.template.yml .github/workflows/ci.yml
+#
+# lint -> reproduce -> test -> eval-gate -> image -> deploy
+#
+# Every job runs on YOUR team's runner (labs/lab12/runner.sh), inside the course
+# container on the laptop that hosts "production". That is why each job can
+# `dvc pull` from /workspace/.dvcstore and talk to the laptop's Docker.
+#
+# The rule this pipeline is built on: CI BUILDS the model. It never trusts a
+# model file somebody uploaded -- including one a teammate pushed to their own
+# laptop's DVC store, which this runner cannot even see.
+# `lint` and `test` are written for you as the pattern. The other four are yours.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:           # a "Run workflow" button in the Actions tab
+
+# Never two pipelines on one branch at once: a second push waits for the first.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  IMAGE: localhost:18050/claims-triage
+  MODEL_DIR: artifacts/bundle
+  HISTORY_PATH: artifacts/features/history.parquet
+
+jobs:
+  lint:
+    runs-on: [self-hosted, aip2]
+    steps:
+      - uses: actions/checkout@v7
+      - run: ruff check labs/
+
+  # ── YOURS ────────────────────────────────────────────────────────────────────
+  # reproduce:  needs lint. Pull ONLY the raw data (`dvc pull <that file>`),
+  #             rebuild with `dvc repro --force`, then labs/lab12/same_model.py
+  #             (is it the model the commit claims?), then `dvc push` so the
+  #             jobs below can pull what CI built.
+  reproduce:
+    needs: lint
+    runs-on: [self-hosted, aip2]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pull only raw data
+        run: dvc pull data/claims/claims.parquet.dvc
+      - name: Rebuild model from code and data
+        run: dvc repro --force
+      - name: Verify rebuilt model matches commit fingerprint
+        run: python labs/lab12/same_model.py
+      - name: Push built artifacts to local DVC store
+        run: dvc push
+
+  test:
+    needs: reproduce
+    runs-on: [self-hosted, aip2]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pull what `reproduce` built
+        run: dvc pull
+      - name: Contract and skew guards
+        run: pytest -q -p no:cacheprovider labs/lab11/test_contract_v2.py labs/lab11/test_no_skew.py
+
+  eval-gate:
+    needs: test
+    runs-on: [self-hosted, aip2]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pull what reproduce built
+        run: dvc pull
+      - name: Check model metrics against evaluation gate
+        run: python labs/lab12/gate.py
+
+  image:
+    needs: eval-gate
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, aip2]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pull what reproduce built
+        run: dvc pull
+      - name: Ensure team registry is running
+        run: python labs/lab12/deploy.py up
+      - name: Build and push versioned image
+        run: |
+          SHA12=$(echo "${{ github.sha }}" | cut -c1-12)
+          docker build -f labs/lab11/Dockerfile -t "$IMAGE:$SHA12" .
+          docker push "$IMAGE:$SHA12"
+
+  deploy:
+    needs: image
+    if: github.ref == 'refs/heads/main'
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
+    runs-on: [self-hosted, aip2]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pull history data
+        run: dvc pull
+      - name: Ensure infrastructure is up
+        run: python labs/lab12/deploy.py up
+      - name: Populate history volume
+        run: python labs/lab12/deploy.py history
+      - name: Release image through canary router
+        run: |
+          SHA12=$(echo "${{ github.sha }}" | cut -c1-12)
+          python labs/lab12/deploy.py release "$IMAGE:$SHA12"
