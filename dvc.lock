@@ -6,8 +6,8 @@ stages:
     deps:
     - path: artifacts/features/claims_features.parquet
       hash: md5
-      md5: 846c3e9b18a472702c05fe895a615f5a
-      size: 1235505
+      md5: 139aeaceeded973272e38055cc30f996
+      size: 1233547
     - path: labs/lab08/train.py
       hash: md5
       md5: e62e98c521e5697eb570a1e839fdce57
@@ -15,8 +15,8 @@ stages:
       isexec: true
     - path: labs/lab11/features.py
       hash: md5
-      md5: f9e15449f90008e6c688ae58e7d4b05c
-      size: 4145
+      md5: 33783115204408e3b574054c45395523
+      size: 4128
       isexec: true
     params:
       labs/lab08/params.yaml:
@@ -106,23 +106,23 @@ stages:
     outs:
     - path: artifacts/lab08/metrics.json
       hash: md5
-      md5: 65ccc9e238cf189d295c89a03de441b7
+      md5: 21201fffcc83325670d31d3483356dc7
       size: 440
     - path: artifacts/lab08/model.joblib
       hash: md5
-      md5: a8e792dce834baa60037dcc1a09b0148
-      size: 266040
+      md5: 265c539c45451ccf2e48646c148c447c
+      size: 242184
     - path: artifacts/lab08/predictions.parquet
       hash: md5
-      md5: 5954fa2d2fea0ddb8f0412c91d1bce9a
-      size: 716951
+      md5: d65676a29101d3264ec00899c1809235
+      size: 717431
   operating_point:
     cmd: python labs/lab08/operating_point.py
     deps:
     - path: artifacts/lab08/predictions.parquet
       hash: md5
-      md5: 5954fa2d2fea0ddb8f0412c91d1bce9a
-      size: 716951
+      md5: d65676a29101d3264ec00899c1809235
+      size: 717431
     - path: data/claims/claims.parquet
       hash: md5
       md5: 4e43c760148c2d26547be33a4fc584c4
@@ -136,23 +136,23 @@ stages:
     outs:
     - path: artifacts/lab08/operating_point.json
       hash: md5
-      md5: c7dca01b82aa1115721032f532ef53c6
-      size: 1192
+      md5: 74dbcfa3acf78c14c84e4d255e58ea8d
+      size: 1196
   bundle:
     cmd: python labs/lab09/bundle.py
     deps:
     - path: artifacts/lab08/metrics.json
       hash: md5
-      md5: 65ccc9e238cf189d295c89a03de441b7
+      md5: 21201fffcc83325670d31d3483356dc7
       size: 440
     - path: artifacts/lab08/model.joblib
       hash: md5
-      md5: a8e792dce834baa60037dcc1a09b0148
-      size: 266040
+      md5: 265c539c45451ccf2e48646c148c447c
+      size: 242184
     - path: artifacts/lab08/operating_point.json
       hash: md5
-      md5: c7dca01b82aa1115721032f532ef53c6
-      size: 1192
+      md5: 74dbcfa3acf78c14c84e4d255e58ea8d
+      size: 1196
     - path: labs/lab08/params.yaml
       hash: md5
       md5: ec76c3b7384ca370cdee58b640ead873
@@ -166,8 +166,8 @@ stages:
     outs:
     - path: artifacts/bundle
       hash: md5
-      md5: 5dea20562e649d0605cf3dfbc6a6d3d4.dir
-      size: 266951
+      md5: 2b33137f1c87c75fd8908b5b4a90eefc.dir
+      size: 243095
       nfiles: 2
   features:
     cmd: python labs/lab11/build_features.py
@@ -181,15 +181,17 @@ stages:
       hash: md5
       md5: b733785ddfbb98fc161c1b05aa0f52e3
       size: 1983
+      isexec: true
     - path: labs/lab11/features.py
       hash: md5
-      md5: f9e15449f90008e6c688ae58e7d4b05c
-      size: 4145
+      md5: 33783115204408e3b574054c45395523
+      size: 4128
+      isexec: true
     outs:
     - path: artifacts/features/claims_features.parquet
       hash: md5
-      md5: 846c3e9b18a472702c05fe895a615f5a
-      size: 1235505
+      md5: 139aeaceeded973272e38055cc30f996
+      size: 1233547
     - path: artifacts/features/history.parquet
       hash: md5
       md5: 6661bd8adb98fa7b8611c0d07c6ec1cb
