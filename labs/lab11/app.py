@@ -23,6 +23,7 @@ Do NOT add `from __future__ import annotations` to this file: Pydantic resolves
 the Claim annotations at class-creation time (Lab 9 CONCEPTS).
 """
 import datetime as dt
+import math  # Deliberate unused import for Lab 12 Red 1 (lint)
 import json
 import os
 import sys
