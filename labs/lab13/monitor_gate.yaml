@@ -1,0 +1,22 @@
+# Lab 13 -- the monitoring gate.  YOURS: set every number, and say where it came from.
+# monitor.py reads exactly these keys. Replace each `null` with a number.
+
+input_drift:
+  # Alert when any feature's PSI (this month vs training) exceeds this.
+  # The usual rule of thumb is in CONCEPTS. Decide whether it is right HERE.
+  psi_max: null
+
+performance:
+  # Alert when the model's cost per claim, averaged over the last 3 labelled
+  # months, exceeds this. What would the business pay with no model at all?
+  cost_3m_max_inr: null
+  # Alert when a slice's calibration z moves this far from its level in the
+  # first two production months (12-13). Why a CHANGE, not a level? RUNSHEET 3.2.
+  slice_z_change_max: null
+
+subgroups:
+  # Alert when hi-en claims are auto-approved at less than this fraction of the
+  # en rate. Look up the "four-fifths rule" (CONCEPTS).
+  automation_ratio_min: null
+  # Alert when AUC(en) - AUC(hi-en) exceeds this.
+  auc_gap_max: null

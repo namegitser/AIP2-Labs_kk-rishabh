@@ -1,0 +1,68 @@
+# Lab 12 -- your pipeline.  Copy to .github/workflows/ci.yml, then finish it.
+#
+#   mkdir -p .github/workflows && cp labs/lab12/ci.template.yml .github/workflows/ci.yml
+#
+# lint -> reproduce -> test -> eval-gate -> image -> deploy
+#
+# Every job runs on YOUR team's runner (labs/lab12/runner.sh), inside the course
+# container on the laptop that hosts "production". That is why each job can
+# `dvc pull` from /workspace/.dvcstore and talk to the laptop's Docker.
+#
+# The rule this pipeline is built on: CI BUILDS the model. It never trusts a
+# model file somebody uploaded -- including one a teammate pushed to their own
+# laptop's DVC store, which this runner cannot even see.
+# `lint` and `test` are written for you as the pattern. The other four are yours.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:           # a "Run workflow" button in the Actions tab
+
+# Never two pipelines on one branch at once: a second push waits for the first.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  IMAGE: localhost:18050/claims-triage
+  MODEL_DIR: artifacts/bundle
+  HISTORY_PATH: artifacts/features/history.parquet
+
+jobs:
+  lint:
+    runs-on: [self-hosted, aip2]
+    steps:
+      - uses: actions/checkout@v7
+      - run: ruff check labs/
+
+  # ── YOURS ────────────────────────────────────────────────────────────────────
+  # reproduce:  needs lint. Pull ONLY the raw data (`dvc pull <that file>`),
+  #             rebuild with `dvc repro --force`, then labs/lab12/same_model.py
+  #             (is it the model the commit claims?), then `dvc push` so the
+  #             jobs below can pull what CI built.
+
+  test:
+    needs: lint               # change to `reproduce` once you have written it
+    runs-on: [self-hosted, aip2]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Pull what `reproduce` built
+        run: dvc pull
+      - name: Contract and skew guards
+        run: pytest -q -p no:cacheprovider labs/lab11/test_contract_v2.py labs/lab11/test_no_skew.py
+
+  # ── YOURS ────────────────────────────────────────────────────────────────────
+  # eval-gate:  needs test. python labs/lab12/gate.py, with YOUR gate.yaml.
+  #
+  # image:      needs eval-gate. ONLY on a push to main (look up `if:` and
+  #             github.ref). Build labs/lab11/Dockerfile, tag it $IMAGE:<first 12
+  #             characters of $GITHUB_SHA>, and push it to the team registry.
+  #             The registry is started by `deploy.py up` -- on the very first
+  #             run nothing has started it yet. Never tag `latest`: a tag must
+  #             name exactly one build.
+  #
+  # deploy:     needs image. deploy.py up, deploy.py history, then
+  #             deploy.py release $IMAGE:<the same tag>. Only one deploy at a time,
+  #             ever, across branches: look up job-level `concurrency`.
