@@ -1,9 +1,9 @@
 {
-  "holdout_auc": 0.913787,
-  "holdout_accuracy_at_0.5": 0.913857,
+  "holdout_auc": 0.892366,
+  "holdout_accuracy_at_0.5": 0.912803,
   "holdout_reject_rate": 0.166228,
-  "n_iter": 58,
-  "prediction_fingerprint": "f923f55e2a0d693b31f01d1976b69d19abcdd4ed3113f99bf8cefaf895d46c64",
+  "n_iter": 16,
+  "prediction_fingerprint": "7168aa79e70cbbab66e419ea3f8896ae013444665d5aceb03d18ee1aa6118982",
   "environment": {
     "python": "3.12.15",
     "machine": "x86_64",
