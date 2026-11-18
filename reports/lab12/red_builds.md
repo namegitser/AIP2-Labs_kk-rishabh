@@ -1,6 +1,17 @@
 # Lab 12 Part B: The Four Red Builds
 
-Each CI stage exists to catch a specific type of regression before bad code or bad models reach production. This document records each deliberate regression, the stage that tripped, the error message, and the turnaround time from push to red.
+Each CI stage exists to catch a specific type of regression before bad code or defective models reach production. This document records each deliberate regression, the stage that tripped, the exact error message, and the turnaround time from push to red.
+
+---
+
+## Summary Table
+
+| Build | Stage Tested | Regression Injected | Stage That Went Red | Push → Red Time | Reference Time |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Red 1** | `lint` | Unused import (`import math`) in `labs/lab11/app.py` | `lint` | **21 s** | 18 s |
+| **Red 2** | `reproduce` | Hyperparameter tweak in `params.yaml` without running `dvc repro` | `reproduce` | **49 s** | 49 s |
+| **Red 3** | `test` | Centered window `[-45, +45]` days in `labs/lab11/features.py` | `test` | **38 s** | 41 s |
+| **Red 4** | `eval-gate` | Retrained with `learning_rate: 0.5` (AUC drops below quality floor) | `eval-gate` | **2 m 12 s** | 2 m 17 s |
 
 ---
 
@@ -63,3 +74,22 @@ Each CI stage exists to catch a specific type of regression before bad code or b
 * **Resolution:** Reverted cleanly via `git revert --no-edit f7ad079 ba5c39a` and re-synced artifacts with `dvc repro`.
 
 ---
+
+## Red 4: `eval-gate`
+
+* **What was changed:** Changed `learning_rate: 0.5` in `labs/lab08/params.yaml` and re-trained properly with `dvc repro`. The model converged in 16 iterations.
+* **Test results:** All 22 contract and unit tests passed cleanly because the code had no syntax bugs and no data leakage.
+* **Gate results:**
+  ```text
+  metric                                   value       min       max  result
+  holdout_auc                             0.8924     0.905      0.95  FAIL
+  cost_per_claim_inr                    494.3361               500.0  pass
+  bad_claims_paid                         0.0000                  10  pass
+
+  gate: FAILED -- 1 bound(s) broken
+  ```
+* **Stage that went red:** `eval-gate`
+* **Which bound caught it:** `holdout_auc >= 0.905`. While cost was ₹494.34 (cheaper than human review ₹500) and bad claims paid was 0, the model's discriminative ability dropped to 0.8924, tripping our quality floor.
+* **Push → Red time:** **2 minutes 12 seconds** (Job Started: 19:10:13Z, Job Failed: 19:12:25Z; Reference: 2 m 17 s).
+* **Downstream impact:** `image` (Docker build) and `deploy` were aborted. The bad model was never packaged into a container and never touched the production router.
+* **Resolution:** Reverted cleanly via `git revert --no-edit c70ca44` and re-synced artifacts with `dvc repro`.
