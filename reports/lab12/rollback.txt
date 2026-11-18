@@ -1,0 +1,6 @@
+[deploy 20:52:58] router: 100% aip2-prod-a4c4846823cf
+[deploy 20:52:59] rollback done in 8.1s; serving localhost:18050/claims-triage:a4c4846823cf
+
+real	0m8.300s
+user	0m1.717s
+sys	0m1.298s

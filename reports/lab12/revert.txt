@@ -1,0 +1,20 @@
+Run: 44393749280
+Commit: 0a5fdce6e7c08a1cde4dc9de59ca9aead73594fb
+Message: Revert "test(lab12): C3 - inject latency regression to trigger canary rollback"
+Triggered: 2026-11-18T20:42:00Z
+Completed: 2026-11-18T20:45:12Z
+Total push -> promoted time: 3m 12s (192 seconds)
+
+Job breakdown:
+  lint:        29s (ID 135118011238)
+  reproduce:   29s (ID 135118326563)
+  test:        24s (ID 135118661534)
+  eval-gate:   15s (ID 135118943345)
+  image:       17s (ID 135119128408)
+  deploy:      57s (ID 135119336440)
+  Result:      promoted in 40.7s (router 100% aip2-prod-0a5fdce6e7c0)
+
+Comparison:
+  Emergency local rollback (deploy.py rollback):  8.1s
+  Full CI/CD git revert (push -> promoted):       3m 12s (192s)
+  Speed difference: Local rollback is ~24x faster than waiting for CI/CD.

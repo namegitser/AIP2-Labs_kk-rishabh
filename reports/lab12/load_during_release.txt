@@ -1,0 +1,11 @@
+concurrency=8  batch=1  requests=1267  claims_per_s=21.1  p50_ms=369.0  p95_ms=492.4  p99_ms=594.5  mean_ms=379.4  errors=0
+
+--- Rollback 1 ---
+[deploy 20:58:36] router: 100% aip2-prod-0a5fdce6e7c0
+[deploy 20:58:37] rollback done in 8.6s; serving localhost:18050/claims-triage:0a5fdce6e7c0
+
+--- Rollback 2 ---
+[deploy 20:58:59] router: 100% aip2-prod-a4c4846823cf
+[deploy 20:59:01] rollback done in 8.2s; serving localhost:18050/claims-triage:a4c4846823cf
+
+--- Non-200 Router Log Lines (0 errors found) ---
