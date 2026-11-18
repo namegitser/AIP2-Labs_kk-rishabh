@@ -99,30 +99,30 @@ stages:
           random_state: 0
           hyperparameters:
             max_iter: 250
-            learning_rate: 0.5
+            learning_rate: 0.08
             early_stopping: auto
             validation_fraction: 0.1
         run_name: point-in-time-v2
     outs:
     - path: artifacts/lab08/metrics.json
       hash: md5
-      md5: 4dfa5c0994dbef25534b69c1e5fb2a46
+      md5: 65ccc9e238cf189d295c89a03de441b7
       size: 440
     - path: artifacts/lab08/model.joblib
       hash: md5
-      md5: bf158f79b6ab0a1d2971c73a675e590c
-      size: 87448
+      md5: a8e792dce834baa60037dcc1a09b0148
+      size: 266040
     - path: artifacts/lab08/predictions.parquet
       hash: md5
-      md5: b404a8f39c31acbe27d02bf71c4f3340
-      size: 634421
+      md5: 5954fa2d2fea0ddb8f0412c91d1bce9a
+      size: 716951
   operating_point:
     cmd: python labs/lab08/operating_point.py
     deps:
     - path: artifacts/lab08/predictions.parquet
       hash: md5
-      md5: b404a8f39c31acbe27d02bf71c4f3340
-      size: 634421
+      md5: 5954fa2d2fea0ddb8f0412c91d1bce9a
+      size: 716951
     - path: data/claims/claims.parquet
       hash: md5
       md5: 4e43c760148c2d26547be33a4fc584c4
@@ -136,27 +136,27 @@ stages:
     outs:
     - path: artifacts/lab08/operating_point.json
       hash: md5
-      md5: 6bfa5f480955485dce30d45c43a66184
-      size: 1196
+      md5: c7dca01b82aa1115721032f532ef53c6
+      size: 1192
   bundle:
     cmd: python labs/lab09/bundle.py
     deps:
     - path: artifacts/lab08/metrics.json
       hash: md5
-      md5: 4dfa5c0994dbef25534b69c1e5fb2a46
+      md5: 65ccc9e238cf189d295c89a03de441b7
       size: 440
     - path: artifacts/lab08/model.joblib
       hash: md5
-      md5: bf158f79b6ab0a1d2971c73a675e590c
-      size: 87448
+      md5: a8e792dce834baa60037dcc1a09b0148
+      size: 266040
     - path: artifacts/lab08/operating_point.json
       hash: md5
-      md5: 6bfa5f480955485dce30d45c43a66184
-      size: 1196
+      md5: c7dca01b82aa1115721032f532ef53c6
+      size: 1192
     - path: labs/lab08/params.yaml
       hash: md5
-      md5: 05d90378d14aa704a61bdf87014b3674
-      size: 2849
+      md5: ec76c3b7384ca370cdee58b640ead873
+      size: 2788
       isexec: true
     - path: labs/lab09/bundle.py
       hash: md5
@@ -166,8 +166,8 @@ stages:
     outs:
     - path: artifacts/bundle
       hash: md5
-      md5: 32510949fcd73034336326f5e81b2f63.dir
-      size: 88359
+      md5: 5dea20562e649d0605cf3dfbc6a6d3d4.dir
+      size: 266951
       nfiles: 2
   features:
     cmd: python labs/lab11/build_features.py
