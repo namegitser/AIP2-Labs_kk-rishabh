@@ -179,8 +179,6 @@ class Batch(BaseModel):
 
 @app.post("/predict", response_model=Decision)
 def predict(claim: Claim) -> Decision:
-    import time
-    time.sleep(0.6)
     return decide([claim])[0]
 
 
