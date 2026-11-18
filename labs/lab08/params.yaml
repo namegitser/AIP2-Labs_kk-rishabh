@@ -20,7 +20,7 @@ model:
   random_state: 0
   hyperparameters:
     max_iter: 250
-    learning_rate: 0.08
+    learning_rate: 0.09  # Lab 12 Red 2: modified without running dvc repro
     # sklearn's defaults, written out so they are pinned here rather than by
     # the library: "auto" switches early stopping on above 10,000 rows.
     early_stopping: auto
