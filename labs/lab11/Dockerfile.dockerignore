@@ -4,6 +4,7 @@
 *
 !labs/lab11/app.py
 !labs/lab11/features.py
+!labs/lab11/telemetry.py
 !artifacts/bundle/**
 !pyproject.toml
 !uv.lock

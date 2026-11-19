@@ -18,15 +18,17 @@ RUN uv sync --frozen --no-dev --no-default-groups --no-install-project
 FROM python:3.12-slim
 
 WORKDIR /app
-RUN useradd --uid 10001 app
+RUN useradd --create-home --uid 10001 app \
+ && mkdir /predictions && chown app /predictions
 
 COPY --from=builder /app/.venv /app/.venv
 ENV PATH="/app/.venv/bin:$PATH"
 ENV MODEL_DIR=/app/artifacts/bundle
 ENV HISTORY_PATH=/data/history.parquet
+ENV OMP_NUM_THREADS=1
 
-# app.py imports features.py from its own folder: the one shared definition.
-COPY labs/lab11/app.py labs/lab11/features.py ./
+# app.py imports features.py and telemetry.py from its own folder: the shared definition.
+COPY labs/lab11/app.py labs/lab11/features.py labs/lab11/telemetry.py ./
 COPY artifacts/bundle artifacts/bundle
 
 USER app

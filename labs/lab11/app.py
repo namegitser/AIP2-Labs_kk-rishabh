@@ -39,6 +39,7 @@ from pydantic import BaseModel, ConfigDict, Field
 # features.py sits beside this file: in the repo (labs/lab11/) and in the image (/app).
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import features as F  # THE one definition of claims_in_last_90d
+import telemetry  # Lab 13: telemetry and prediction logging
 
 MODEL_DIR = Path(os.environ.get("MODEL_DIR", "/app/model"))
 HISTORY_PATH = Path(os.environ.get("HISTORY_PATH", "/data/history.parquet"))
@@ -74,6 +75,22 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Aurora claims triage", version="2.0", lifespan=lifespan)
+telemetry.setup(app)
+TRACER, METER = telemetry.tracer(), telemetry.meter()
+DECISIONS = METER.create_counter(
+    "claims_decisions",
+    unit="{claim}",
+    description="Claims evaluated, by decision, language, channel, and model version",
+)
+P_REJECT = METER.create_histogram(
+    "claims_p_reject",
+    unit="1",
+    description="Predicted p_reject score distribution",
+    explicit_bucket_boundaries_advisory=[
+        0.001, 0.005, 0.01, 0.015, 0.017, 0.02, 0.03, 0.05, 0.1, 0.2, 0.5, 1.0
+    ],
+)
+LOG = telemetry.PredictionLog()
 
 
 class Decision(BaseModel):
@@ -85,7 +102,7 @@ class Decision(BaseModel):
     model_version: str
 
 
-def to_frame(claims: list) -> pd.DataFrame:
+def to_frame(claims: list) -> tuple[pd.DataFrame, list[dict]]:
     """Validated claims -> the model's feature frame, in the bundle's column order.
 
     claims_in_last_90d is computed here, by the shared definition, from the
@@ -100,17 +117,54 @@ def to_frame(claims: list) -> pd.DataFrame:
         X[c] = X[c].astype("category")
     for c in STATE["boolean"]:
         X[c] = X[c].astype(int)
-    return X
+    return X, rows
 
 
 def decide(claims: list) -> list[Decision]:
     """Score validated claims and apply the operating threshold from the bundle."""
-    p = STATE["model"].predict_proba(to_frame(claims))[:, 1]
+    with TRACER.start_as_current_span("features"):
+        X, rows = to_frame(claims)
+    with TRACER.start_as_current_span("model.predict"):
+        p = STATE["model"].predict_proba(X)[:, 1]
     t = STATE["threshold"]
-    return [Decision(claim_id=c.claim_id, p_reject=round(float(pi), 6),
-                     decision="auto_approve" if pi < t else "review",
-                     threshold=t, model_version=STATE["version"])
-            for c, pi in zip(claims, p, strict=True)]
+    v = STATE["version"]
+
+    decisions: list[Decision] = []
+    log_rows: list[dict] = []
+    for c, pi, row in zip(claims, p, rows, strict=True):
+        p_val = round(float(pi), 6)
+        dec_str = "auto_approve" if pi < t else "review"
+        dec = Decision(
+            claim_id=c.claim_id,
+            p_reject=p_val,
+            decision=dec_str,
+            threshold=t,
+            model_version=v,
+        )
+        decisions.append(dec)
+
+        attrs = {
+            "decision": dec_str,
+            "language": c.language,
+            "channel": c.channel,
+            "model_version": v,
+        }
+        DECISIONS.add(1, attrs)
+        P_REJECT.record(p_val, attrs)
+
+        log_entry = dict(row)
+        log_entry.update({
+            "claim_id": c.claim_id,
+            "claim_date": str(c.claim_date),
+            "p_reject": p_val,
+            "decision": dec_str,
+            "threshold": t,
+            "model_version": v,
+        })
+        log_rows.append(log_entry)
+
+    LOG.write(log_rows)
+    return decisions
 
 
 @app.get("/health")
