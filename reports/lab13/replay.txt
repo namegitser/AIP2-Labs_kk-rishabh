@@ -1,0 +1,14 @@
+replaying months 12-23 to http://host.docker.internal:18080, 15.0 s/month
+  month 12:  1920 claims in 103.1s  errors 0   p50 360.7 ms  p95  572.9 ms
+  month 13:  1876 claims in  95.5s  errors 0   p50 375.2 ms  p95  591.2 ms
+  month 14:  2075 claims in  96.7s  errors 0   p50 369.3 ms  p95  440.4 ms
+  month 15:  2009 claims in  98.0s  errors 0   p50 378.6 ms  p95  479.2 ms
+  month 16:  2035 claims in 101.4s  errors 0   p50 386.2 ms  p95  506.1 ms
+  month 17:  1975 claims in  93.6s  errors 0   p50 375.9 ms  p95  446.8 ms
+  month 18:  2131 claims in 104.0s  errors 0   p50 383.8 ms  p95  481.7 ms
+  month 19:  2092 claims in  99.9s  errors 0   p50 377.6 ms  p95  449.2 ms
+  month 20:  2049 claims in  99.0s  errors 0   p50 380.1 ms  p95  466.1 ms
+  month 21:  2220 claims in 106.8s  errors 0   p50 379.9 ms  p95  457.9 ms
+  month 22:  2137 claims in 102.5s  errors 0   p50 377.6 ms  p95  457.4 ms
+  month 23:  2100 claims in 100.5s  errors 0   p50 377.7 ms  p95  455.9 ms
+done: 24,619 claims, 0 errors

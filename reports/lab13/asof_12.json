@@ -1,0 +1,19 @@
+{
+  "as_of": 12,
+  "n": 1920,
+  "psi": {
+    "channel": 0.103,
+    "policy_tenure_months": 0.078,
+    "diagnosis_group": 0.013,
+    "p_reject": 0.012,
+    "claims_in_last_90d": 0.011
+  },
+  "subgroups": {
+    "automation_en": 0.075,
+    "automation_hi_en": 0.014,
+    "automation_ratio": 0.19
+  },
+  "alerts": [
+    "subgroup: hi-en automated at 0.19x the en rate (< 0.8)"
+  ]
+}

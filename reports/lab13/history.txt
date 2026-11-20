@@ -1,0 +1,15 @@
+as of      n  top PSI                   cost 3m auto hi/en  alerts
+   12   1920  channel 0.103                           0.19  1
+   13   1876  channel 0.111               468.2      0.033  2
+   14   2075  channel 0.179               492.0      0.095  1
+   15   2009  channel 0.217               510.4      0.131  9
+   16   2035  channel 0.267               540.3      0.095  10
+   17   1975  channel 0.303               527.9      0.166  9
+   18   2131  channel 0.376               517.0      0.153  7
+   19   2092  channel 0.418               517.2      0.083  9
+   20   2049  channel 0.579               580.0      0.083  8
+   21   2220  channel 0.58                593.1      0.123  9
+   22   2137  channel 0.655               628.2      0.214  9
+   23   2100  channel 0.756               573.9      0.166  8
+
+first month each monitor fired: {"subgroup": 12, "performance": 15, "input drift": 16}

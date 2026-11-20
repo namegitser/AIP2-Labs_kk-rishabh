@@ -1,0 +1,45 @@
+{
+  "as_of": 16,
+  "n": 2035,
+  "psi": {
+    "channel": 0.267,
+    "policy_tenure_months": 0.091,
+    "p_reject": 0.009,
+    "diagnosis_group": 0.009,
+    "eldest_age": 0.006
+  },
+  "business": {
+    "cost_per_claim_inr": 558.5864,
+    "automation_rate": 0.0667,
+    "bad_claims_paid": 4,
+    "auc": 0.8553
+  },
+  "cost_3m_inr": 540.3,
+  "slices_moved": {
+    "tenure_band=12-24": -7.2,
+    "diagnosis_group=cataract": -6.7,
+    "diagnosis_group=kidney_stone": -6.7,
+    "language=en": -5.1,
+    "diagnosis_group=hernia": -5.0,
+    "channel=app": -4.4,
+    "plan=silver": -4.2
+  },
+  "subgroups": {
+    "automation_en": 0.077,
+    "automation_hi_en": 0.007,
+    "automation_ratio": 0.095,
+    "auc_gap": 0.029
+  },
+  "alerts": [
+    "input drift: PSI channel = 0.27 > 0.25",
+    "performance: 3-month cost ₹540/claim > ₹500 (review everything)",
+    "performance: calibration of tenure_band=12-24 moved -7.2 z (month 15)",
+    "performance: calibration of diagnosis_group=cataract moved -6.7 z (month 15)",
+    "performance: calibration of diagnosis_group=kidney_stone moved -6.7 z (month 15)",
+    "performance: calibration of language=en moved -5.1 z (month 15)",
+    "performance: calibration of diagnosis_group=hernia moved -5.0 z (month 15)",
+    "performance: calibration of channel=app moved -4.4 z (month 15)",
+    "performance: calibration of plan=silver moved -4.2 z (month 15)",
+    "subgroup: hi-en automated at 0.09x the en rate (< 0.8)"
+  ]
+}

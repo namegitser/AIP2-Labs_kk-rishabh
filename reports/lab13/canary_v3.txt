@@ -1,0 +1,199 @@
+﻿deploy	Set up job	﻿2026-11-19T17:01:25.7360216Z Current runner version: '2.338.2'
+deploy	Set up job	2026-11-19T17:01:25.7451984Z Runner name: 'aip2-dc6d3e34832d'
+deploy	Set up job	2026-11-19T17:01:25.7455804Z Runner group name: 'Default'
+deploy	Set up job	2026-11-19T17:01:25.7461394Z Machine name: 'dc6d3e34832d'
+deploy	Set up job	2026-11-19T17:01:25.7488971Z ##[group]GITHUB_TOKEN Permissions
+deploy	Set up job	2026-11-19T17:01:25.7506182Z Contents: read
+deploy	Set up job	2026-11-19T17:01:25.7509132Z Metadata: read
+deploy	Set up job	2026-11-19T17:01:25.7512322Z Packages: read
+deploy	Set up job	2026-11-19T17:01:25.7515336Z ##[endgroup]
+deploy	Set up job	2026-11-19T17:01:25.7544906Z Secret source: Actions
+deploy	Set up job	2026-11-19T17:01:25.7555049Z Cache mode: write
+deploy	Set up job	2026-11-19T17:01:25.7559937Z Prepare workflow directory
+deploy	Set up job	2026-11-19T17:01:25.9665474Z Prepare all required actions
+deploy	Set up job	2026-11-19T17:01:25.9784920Z Getting action download info
+deploy	Set up job	2026-11-19T17:01:27.1599522Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+deploy	Set up job	2026-11-19T17:01:30.4393384Z Complete job name: deploy
+deploy	Run actions/checkout@v7	﻿2026-11-19T17:01:30.9497369Z ##[group]Run actions/checkout@v7
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9508043Z with:
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9514371Z   repository: namegitser/AIP2-Labs_kk-rishabh
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9585691Z   token: ***
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9589229Z   ssh-strict: true
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9594468Z   ssh-user: git
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9599024Z   persist-credentials: true
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9603733Z   clean: true
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9607674Z   sparse-checkout-cone-mode: true
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9612449Z   fetch-depth: 1
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9615947Z   fetch-tags: false
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9620960Z   show-progress: true
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9625335Z   lfs: false
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9628653Z   submodules: false
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9632633Z   set-safe-directory: true
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9637691Z   allow-unsafe-pr-checkout: false
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9645406Z env:
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9649344Z   IMAGE: localhost:18050/claims-triage
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9654320Z   MODEL_DIR: artifacts/bundle
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9659618Z   HISTORY_PATH: artifacts/features/history.parquet
+deploy	Run actions/checkout@v7	2026-11-19T17:01:30.9666070Z ##[endgroup]
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.2942239Z Syncing repository: namegitser/AIP2-Labs_kk-rishabh
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.2949066Z ##[group]Getting Git version info
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.2950494Z Working directory is '/home/student/actions-runner/_work/AIP2-Labs_kk-rishabh/AIP2-Labs_kk-rishabh'
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.2952806Z [command]/usr/bin/git version
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.2953556Z git version 2.47.3
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.2957504Z ##[endgroup]
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.2990641Z Copying '/home/student/.gitconfig' to '/home/student/actions-runner/_work/_temp/bbf4c998-a87f-4e18-8e76-dbd5e183e825/.gitconfig'
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.3032619Z Temporarily overriding HOME='/home/student/actions-runner/_work/_temp/bbf4c998-a87f-4e18-8e76-dbd5e183e825' before making global git config changes
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.3042038Z Adding repository directory to the temporary git global config as a safe directory
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.3048171Z [command]/usr/bin/git config --global --add safe.directory /home/student/actions-runner/_work/AIP2-Labs_kk-rishabh/AIP2-Labs_kk-rishabh
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.3181032Z [command]/usr/bin/git config --local --get remote.origin.url
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.3248499Z https://github.com/namegitser/AIP2-Labs_kk-rishabh
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.3313703Z ##[group]Removing previously created refs, to avoid conflicts
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.3325008Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.3410558Z refs/heads/main
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.3434225Z [command]/usr/bin/git checkout --detach
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.4001108Z HEAD is now at 777f70d feat(lab13): instrument claims triage v3 with OpenTelemetry and prediction log
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.4235155Z [command]/usr/bin/git branch --delete --force main
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.4328145Z Deleted branch main (was 777f70d).
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.4543035Z ##[endgroup]
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.4546177Z [command]/usr/bin/git submodule status
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.5473154Z ##[group]Cleaning the repository
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.5482295Z [command]/usr/bin/git clean -ffdx
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.5994956Z Removing .dvc/cache/
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.5998041Z Removing .dvc/tmp/
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.5999686Z Removing artifacts/bundle/
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.6001040Z Removing artifacts/features/
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.6002325Z Removing artifacts/lab08/model.joblib
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.6003921Z Removing artifacts/lab08/operating_point.json
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.6006205Z Removing artifacts/lab08/predictions.parquet
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.6007861Z Removing data/claims/claims.parquet
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.6022849Z [command]/usr/bin/git reset --hard HEAD
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.6194536Z HEAD is now at 777f70d feat(lab13): instrument claims triage v3 with OpenTelemetry and prediction log
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.6215421Z ##[endgroup]
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.6219650Z ##[group]Disabling automatic garbage collection
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.6241453Z [command]/usr/bin/git config --local gc.auto 0
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.6351546Z ##[endgroup]
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.6353870Z ##[group]Setting up auth
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.6358431Z Removing SSH command configuration
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.6382081Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.6564365Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.7762843Z Removing HTTP extra header
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.7775379Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.7869273Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.8976413Z Removing includeIf entries pointing to credentials config files
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.8993162Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Run actions/checkout@v7	2026-11-19T17:01:32.9091867Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Run actions/checkout@v7	2026-11-19T17:01:33.0335347Z [command]/usr/bin/git config --file /home/student/actions-runner/_work/_temp/git-credentials-45bd5fe1-8e00-4d80-9e6b-ab4dbf45d053.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+deploy	Run actions/checkout@v7	2026-11-19T17:01:33.0527971Z [command]/usr/bin/git config --local includeIf.gitdir:/home/student/actions-runner/_work/AIP2-Labs_kk-rishabh/AIP2-Labs_kk-rishabh/.git.path /home/student/actions-runner/_work/_temp/git-credentials-45bd5fe1-8e00-4d80-9e6b-ab4dbf45d053.config
+deploy	Run actions/checkout@v7	2026-11-19T17:01:33.0639817Z [command]/usr/bin/git config --local includeIf.gitdir:/home/student/actions-runner/_work/AIP2-Labs_kk-rishabh/AIP2-Labs_kk-rishabh/.git/worktrees/*.path /home/student/actions-runner/_work/_temp/git-credentials-45bd5fe1-8e00-4d80-9e6b-ab4dbf45d053.config
+deploy	Run actions/checkout@v7	2026-11-19T17:01:33.0778725Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-45bd5fe1-8e00-4d80-9e6b-ab4dbf45d053.config
+deploy	Run actions/checkout@v7	2026-11-19T17:01:33.0881969Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-45bd5fe1-8e00-4d80-9e6b-ab4dbf45d053.config
+deploy	Run actions/checkout@v7	2026-11-19T17:01:33.0964726Z ##[endgroup]
+deploy	Run actions/checkout@v7	2026-11-19T17:01:33.0965995Z ##[group]Fetching the repository
+deploy	Run actions/checkout@v7	2026-11-19T17:01:33.0991360Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +777f70de4ec50a26459d10e95c301fdc7424f64b:refs/remotes/origin/main
+deploy	Run actions/checkout@v7	2026-11-19T17:01:34.7745246Z [command]/usr/bin/git branch --list --remote origin/main
+deploy	Run actions/checkout@v7	2026-11-19T17:01:34.7851905Z   origin/main
+deploy	Run actions/checkout@v7	2026-11-19T17:01:34.7875633Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+deploy	Run actions/checkout@v7	2026-11-19T17:01:34.7946420Z 777f70de4ec50a26459d10e95c301fdc7424f64b
+deploy	Run actions/checkout@v7	2026-11-19T17:01:34.7959871Z ##[endgroup]
+deploy	Run actions/checkout@v7	2026-11-19T17:01:34.7961043Z ##[group]Determining the checkout info
+deploy	Run actions/checkout@v7	2026-11-19T17:01:34.7964684Z ##[endgroup]
+deploy	Run actions/checkout@v7	2026-11-19T17:01:34.7976197Z [command]/usr/bin/git sparse-checkout disable
+deploy	Run actions/checkout@v7	2026-11-19T17:01:34.8449681Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+deploy	Run actions/checkout@v7	2026-11-19T17:01:34.8551135Z ##[group]Checking out the ref
+deploy	Run actions/checkout@v7	2026-11-19T17:01:34.8566108Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+deploy	Run actions/checkout@v7	2026-11-19T17:01:34.9037298Z Switched to a new branch 'main'
+deploy	Run actions/checkout@v7	2026-11-19T17:01:34.9045296Z branch 'main' set up to track 'origin/main'.
+deploy	Run actions/checkout@v7	2026-11-19T17:01:34.9069665Z ##[endgroup]
+deploy	Run actions/checkout@v7	2026-11-19T17:01:34.9831557Z [command]/usr/bin/git log -1 --format=%H
+deploy	Run actions/checkout@v7	2026-11-19T17:01:35.1084368Z 777f70de4ec50a26459d10e95c301fdc7424f64b
+deploy	Pull history data	﻿2026-11-19T17:01:35.3285849Z ##[group]Run dvc pull
+deploy	Pull history data	2026-11-19T17:01:35.3288316Z ^[[36;1mdvc pull^[[0m
+deploy	Pull history data	2026-11-19T17:01:35.3372383Z shell: /usr/bin/bash -e {0}
+deploy	Pull history data	2026-11-19T17:01:35.3374237Z env:
+deploy	Pull history data	2026-11-19T17:01:35.3375661Z   IMAGE: localhost:18050/claims-triage
+deploy	Pull history data	2026-11-19T17:01:35.3378557Z   MODEL_DIR: artifacts/bundle
+deploy	Pull history data	2026-11-19T17:01:35.3381166Z   HISTORY_PATH: artifacts/features/history.parquet
+deploy	Pull history data	2026-11-19T17:01:35.3383462Z ##[endgroup]
+deploy	Pull history data	2026-11-19T17:01:42.9258854Z A       artifacts/bundle/
+deploy	Pull history data	2026-11-19T17:01:42.9269332Z A       artifacts/features/claims_features.parquet
+deploy	Pull history data	2026-11-19T17:01:42.9279341Z A       artifacts/features/history.parquet
+deploy	Pull history data	2026-11-19T17:01:42.9288043Z A       artifacts/lab08/model.joblib
+deploy	Pull history data	2026-11-19T17:01:42.9296868Z A       artifacts/lab08/operating_point.json
+deploy	Pull history data	2026-11-19T17:01:42.9307314Z A       artifacts/lab08/predictions.parquet
+deploy	Pull history data	2026-11-19T17:01:42.9317960Z A       data/claims/claims.parquet
+deploy	Pull history data	2026-11-19T17:01:42.9354097Z 8 files fetched and 8 files added
+deploy	Ensure infrastructure is up	﻿2026-11-19T17:01:43.7390110Z ##[group]Run python labs/lab12/deploy.py up
+deploy	Ensure infrastructure is up	2026-11-19T17:01:43.7391304Z ^[[36;1mpython labs/lab12/deploy.py up^[[0m
+deploy	Ensure infrastructure is up	2026-11-19T17:01:43.7409815Z shell: /usr/bin/bash -e {0}
+deploy	Ensure infrastructure is up	2026-11-19T17:01:43.7410465Z env:
+deploy	Ensure infrastructure is up	2026-11-19T17:01:43.7410907Z   IMAGE: localhost:18050/claims-triage
+deploy	Ensure infrastructure is up	2026-11-19T17:01:43.7411472Z   MODEL_DIR: artifacts/bundle
+deploy	Ensure infrastructure is up	2026-11-19T17:01:43.7412062Z   HISTORY_PATH: artifacts/features/history.parquet
+deploy	Ensure infrastructure is up	2026-11-19T17:01:43.7412777Z ##[endgroup]
+deploy	Ensure infrastructure is up	2026-11-19T17:01:44.4557906Z [deploy 17:01:44] up: registry localhost:18050, router localhost:18080 (from your laptop)
+deploy	Populate history volume	﻿2026-11-19T17:01:44.4870561Z ##[group]Run python labs/lab12/deploy.py history
+deploy	Populate history volume	2026-11-19T17:01:44.4874140Z ^[[36;1mpython labs/lab12/deploy.py history^[[0m
+deploy	Populate history volume	2026-11-19T17:01:44.4898184Z shell: /usr/bin/bash -e {0}
+deploy	Populate history volume	2026-11-19T17:01:44.4899411Z env:
+deploy	Populate history volume	2026-11-19T17:01:44.4899970Z   IMAGE: localhost:18050/claims-triage
+deploy	Populate history volume	2026-11-19T17:01:44.4900593Z   MODEL_DIR: artifacts/bundle
+deploy	Populate history volume	2026-11-19T17:01:44.4901228Z   HISTORY_PATH: artifacts/features/history.parquet
+deploy	Populate history volume	2026-11-19T17:01:44.4901906Z ##[endgroup]
+deploy	Populate history volume	2026-11-19T17:01:46.2738673Z [deploy 17:01:46] history: artifacts/features/history.parquet -> volume aip2-prod-history
+deploy	Release image through canary router	﻿2026-11-19T17:01:46.3856616Z ##[group]Run SHA12=$(echo "777f70de4ec50a26459d10e95c301fdc7424f64b" | cut -c1-12)
+deploy	Release image through canary router	2026-11-19T17:01:46.3859679Z ^[[36;1mSHA12=$(echo "777f70de4ec50a26459d10e95c301fdc7424f64b" | cut -c1-12)^[[0m
+deploy	Release image through canary router	2026-11-19T17:01:46.3861805Z ^[[36;1mpython labs/lab12/deploy.py release "$IMAGE:$SHA12"^[[0m
+deploy	Release image through canary router	2026-11-19T17:01:46.3891780Z shell: /usr/bin/bash -e {0}
+deploy	Release image through canary router	2026-11-19T17:01:46.3892807Z env:
+deploy	Release image through canary router	2026-11-19T17:01:46.3893763Z   IMAGE: localhost:18050/claims-triage
+deploy	Release image through canary router	2026-11-19T17:01:46.3895451Z   MODEL_DIR: artifacts/bundle
+deploy	Release image through canary router	2026-11-19T17:01:46.3897601Z   HISTORY_PATH: artifacts/features/history.parquet
+deploy	Release image through canary router	2026-11-19T17:01:46.3898897Z ##[endgroup]
+deploy	Release image through canary router	2026-11-19T17:01:48.0302478Z 777f70de4ec5: Pulling from claims-triage
+deploy	Release image through canary router	2026-11-19T17:01:49.3723657Z Digest: sha256:6ad915527e7d50193f287fb269f48268a33d5772c145e877259ae404734fb080
+deploy	Release image through canary router	2026-11-19T17:01:49.3731063Z Status: Image is up to date for localhost:18050/claims-triage:777f70de4ec5
+deploy	Release image through canary router	2026-11-19T17:01:49.3943071Z localhost:18050/claims-triage:777f70de4ec5
+deploy	Release image through canary router	2026-11-19T17:01:51.2919652Z [deploy 17:01:51] candidate aip2-prod-777f70de4ec5 started; waiting for healthy
+deploy	Release image through canary router	2026-11-19T17:02:19.0558151Z [deploy 17:02:19] healthy in 27.7s
+deploy	Release image through canary router	2026-11-19T17:03:06.4567092Z [deploy 17:03:06] router: 80% aip2-prod-122acf0f370f, 10% aip2-prod-baseline (baseline), 10% aip2-prod-777f70de4ec5
+deploy	Release image through canary router	2026-11-19T17:04:25.9850052Z canary check: 400 claims in 49.9s (seed 1795107794)
+deploy	Release image through canary router	2026-11-19T17:04:25.9853371Z   stable   n=317  errors=0   p50=479.7ms p95=878.1ms auto=6.3% claims-triage-f923f55e2a0d
+deploy	Release image through canary router	2026-11-19T17:04:25.9856323Z   baseline n=43   errors=0   p50=118.8ms p95=318.3ms auto=7.0% claims-triage-f923f55e2a0d
+deploy	Release image through canary router	2026-11-19T17:04:25.9858905Z   canary   n=40   errors=0   p50=118.3ms p95=368.8ms auto=17.5% claims-triage-f923f55e2a0d  differ=0
+deploy	Release image through canary router	2026-11-19T17:04:25.9860995Z   verdict: PROMOTE
+deploy	Release image through canary router	2026-11-19T17:04:28.6221040Z [deploy 17:04:28] router: 100% aip2-prod-777f70de4ec5
+deploy	Release image through canary router	2026-11-19T17:04:35.3556684Z [deploy 17:04:35] promoted localhost:18050/claims-triage:777f70de4ec5 in 168.4s; previous kept stopped: aip2-prod-122acf0f370f
+deploy	Post Run actions/checkout@v7	﻿2026-11-19T17:04:35.4958818Z Post job cleanup.
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.3059791Z [command]/usr/bin/git version
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.3425221Z git version 2.47.3
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.3714635Z Copying '/home/student/.gitconfig' to '/home/student/actions-runner/_work/_temp/a49d0f5b-0e49-46d7-a947-02a2226b8741/.gitconfig'
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.3788972Z Temporarily overriding HOME='/home/student/actions-runner/_work/_temp/a49d0f5b-0e49-46d7-a947-02a2226b8741' before making global git config changes
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.3794809Z Adding repository directory to the temporary git global config as a safe directory
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.3813252Z [command]/usr/bin/git config --global --add safe.directory /home/student/actions-runner/_work/AIP2-Labs_kk-rishabh/AIP2-Labs_kk-rishabh
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.4013771Z Removing SSH command configuration
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.4052494Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.4229300Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.6723075Z Removing HTTP extra header
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.6753621Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.7038007Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.9742154Z Removing includeIf entries pointing to credentials config files
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.9777444Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.9890566Z includeif.gitdir:/home/student/actions-runner/_work/AIP2-Labs_kk-rishabh/AIP2-Labs_kk-rishabh/.git.path
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.9896656Z includeif.gitdir:/home/student/actions-runner/_work/AIP2-Labs_kk-rishabh/AIP2-Labs_kk-rishabh/.git/worktrees/*.path
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.9900030Z includeif.gitdir:/github/workspace/.git.path
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.9902479Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:36.9936998Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/student/actions-runner/_work/AIP2-Labs_kk-rishabh/AIP2-Labs_kk-rishabh/.git.path
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:37.0067277Z /home/student/actions-runner/_work/_temp/git-credentials-45bd5fe1-8e00-4d80-9e6b-ab4dbf45d053.config
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:37.0105449Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/student/actions-runner/_work/AIP2-Labs_kk-rishabh/AIP2-Labs_kk-rishabh/.git.path \/home\/student\/actions\-runner\/_work\/_temp\/git\-credentials\-45bd5fe1\-8e00\-4d80\-9e6b\-ab4dbf45d053\.config
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:37.0287329Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/student/actions-runner/_work/AIP2-Labs_kk-rishabh/AIP2-Labs_kk-rishabh/.git/worktrees/*.path
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:37.0502814Z /home/student/actions-runner/_work/_temp/git-credentials-45bd5fe1-8e00-4d80-9e6b-ab4dbf45d053.config
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:37.0539898Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/student/actions-runner/_work/AIP2-Labs_kk-rishabh/AIP2-Labs_kk-rishabh/.git/worktrees/*.path \/home\/student\/actions\-runner\/_work\/_temp\/git\-credentials\-45bd5fe1\-8e00\-4d80\-9e6b\-ab4dbf45d053\.config
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:37.0995767Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:37.1102140Z /github/runner_temp/git-credentials-45bd5fe1-8e00-4d80-9e6b-ab4dbf45d053.config
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:37.1138100Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-45bd5fe1\-8e00\-4d80\-9e6b\-ab4dbf45d053\.config
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:37.1248869Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:37.1325263Z /github/runner_temp/git-credentials-45bd5fe1-8e00-4d80-9e6b-ab4dbf45d053.config
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:37.1351757Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-45bd5fe1\-8e00\-4d80\-9e6b\-ab4dbf45d053\.config
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:37.1527619Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Post Run actions/checkout@v7	2026-11-19T17:04:37.2734190Z Removing credentials config '/home/student/actions-runner/_work/_temp/git-credentials-45bd5fe1-8e00-4d80-9e6b-ab4dbf45d053.config'
+deploy	Complete job	﻿2026-11-19T17:04:37.3374572Z Cleaning up orphan processes

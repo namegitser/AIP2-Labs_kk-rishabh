@@ -3,20 +3,25 @@
 
 input_drift:
   # Alert when any feature's PSI (this month vs training) exceeds this.
-  # The usual rule of thumb is in CONCEPTS. Decide whether it is right HERE.
-  psi_max: null
+  # Sourced from standard credit scorecard / statistical rule-of-thumb:
+  # PSI < 0.1 stable, 0.1-0.25 moderate shift, > 0.25 significant drift requiring action.
+  psi_max: 0.25
 
 performance:
   # Alert when the model's cost per claim, averaged over the last 3 labelled
-  # months, exceeds this. What would the business pay with no model at all?
-  cost_3m_max_inr: null
+  # months, exceeds this. Reviewing everything manually costs ₹500 (Lab 8 / Lab 11);
+  # if cost exceeds ₹500, the triage model is economically worse than having no model.
+  cost_3m_max_inr: 500
   # Alert when a slice's calibration z moves this far from its level in the
-  # first two production months (12-13). Why a CHANGE, not a level? RUNSHEET 3.2.
-  slice_z_change_max: null
+  # first two production months (12-13). Sourced from Gaussian calibration statistics:
+  # |z| > 3 is beyond chance (p < 0.003); the difference of two slice z estimates has
+  # std dev ~ sqrt(2) ≈ 1.41, making a threshold of 4.0 (~2.8 std dev) robust against noise.
+  slice_z_change_max: 4.0
 
 subgroups:
   # Alert when hi-en claims are auto-approved at less than this fraction of the
-  # en rate. Look up the "four-fifths rule" (CONCEPTS).
-  automation_ratio_min: null
-  # Alert when AUC(en) - AUC(hi-en) exceeds this.
-  auc_gap_max: null
+  # en rate. Sourced from the legal "four-fifths rule" (EEOC 80% disparate impact threshold).
+  automation_ratio_min: 0.8
+  # Alert when AUC(en) - AUC(hi-en) exceeds this. Sourced from baseline months 12-13
+  # where language AUC gap is ~0.01-0.03; 0.05 allows headroom while flagging genuine divergence.
+  auc_gap_max: 0.05

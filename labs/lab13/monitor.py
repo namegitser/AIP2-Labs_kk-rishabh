@@ -94,7 +94,38 @@ def psi(reference: pd.Series, current: pd.Series, bins: int = 10) -> float:
     Floor every share at 1e-4, so an empty bin cannot divide by zero.
     test_monitors.py checks the three properties that matter.
     """
-    raise NotImplementedError("Part C1 -- see RUNSHEET 3.1")
+    ref = reference.dropna()
+    cur = current.dropna()
+    if len(ref) == 0 or len(cur) == 0:
+        return 0.0
+
+    is_cat = not pd.api.types.is_numeric_dtype(ref) or pd.api.types.is_bool_dtype(ref)
+
+    if is_cat:
+        cats = sorted(set(ref.unique()) | set(cur.unique()))
+        ref_vc = ref.value_counts()
+        cur_vc = cur.value_counts()
+        e = np.array([ref_vc.get(c, 0) / len(ref) for c in cats], dtype=float)
+        a = np.array([cur_vc.get(c, 0) / len(cur) for c in cats], dtype=float)
+    else:
+        q = np.linspace(0, 1, bins + 1)
+        edges = np.quantile(ref, q)
+        edges = np.unique(edges)
+        if len(edges) <= 1:
+            return 0.0
+        cur_clipped = np.clip(cur, edges[0], edges[-1])
+        edges[0] = -np.inf
+        edges[-1] = np.inf
+        ref_binned = pd.cut(ref, bins=edges)
+        cur_binned = pd.cut(cur_clipped, bins=edges)
+        ref_vc = ref_binned.value_counts(sort=False)
+        cur_vc = cur_binned.value_counts(sort=False)
+        e = ref_vc.to_numpy(dtype=float) / len(ref)
+        a = cur_vc.to_numpy(dtype=float) / len(cur)
+
+    e = np.maximum(e, 1e-4)
+    a = np.maximum(a, 1e-4)
+    return float(np.sum((a - e) * np.log(a / e)))
 
 
 def calibration_slices(month: pd.DataFrame) -> pd.DataFrame:
@@ -107,7 +138,23 @@ def calibration_slices(month: pd.DataFrame) -> pd.DataFrame:
         z         (observed - expected) / sqrt(sum of p * (1 - p))
     Return a DataFrame indexed by "column=value" (e.g. "diagnosis_group=cataract").
     """
-    raise NotImplementedError("Part C2 -- see RUNSHEET 3.2")
+    rows = {}
+    for col in SLICES:
+        if col not in month.columns:
+            continue
+        for val, sub in month.groupby(col, observed=True):
+            n = len(sub)
+            if n < 30:
+                continue
+            observed = float(sub["y"].sum())
+            p = sub["p_reject"].to_numpy(dtype=float)
+            expected = float(p.sum())
+            var = float(np.sum(p * (1.0 - p)))
+            z = (observed - expected) / np.sqrt(var) if var > 0 else 0.0
+            rows[f"{col}={val}"] = {"n": n, "observed": observed, "expected": expected, "z": z}
+    if not rows:
+        return pd.DataFrame(columns=["n", "observed", "expected", "z"])
+    return pd.DataFrame.from_dict(rows, orient="index")
 
 
 def business(month: pd.DataFrame) -> dict:
@@ -117,7 +164,32 @@ def business(month: pd.DataFrame) -> dict:
     rejected costs its claim_amount. Return cost_per_claim_inr, automation_rate,
     bad_claims_paid, and auc (sklearn roc_auc_score of y against p_reject).
     """
-    raise NotImplementedError("Part C3 -- see RUNSHEET 3.3")
+    n = len(month)
+    if n == 0:
+        return {"cost_per_claim_inr": 0.0, "automation_rate": 0.0, "bad_claims_paid": 0, "auc": 0.0}
+
+    is_auto = month["decision"] == "auto_approve"
+    is_review = month["decision"] == "review"
+    bad_claims = is_auto & (month["y"] == 1)
+
+    bad_claims_paid = int(bad_claims.sum())
+    loss = float(month.loc[bad_claims, "claim_amount"].sum())
+    reviews = int(is_review.sum())
+    total_cost = loss + reviews * REVIEW_COST
+
+    cost_per_claim = float(total_cost / n)
+    automation_rate = float(is_auto.mean())
+    try:
+        auc = float(roc_auc_score(month["y"], month["p_reject"]))
+    except ValueError:
+        auc = float("nan")
+
+    return {
+        "cost_per_claim_inr": cost_per_claim,
+        "automation_rate": automation_rate,
+        "bad_claims_paid": bad_claims_paid,
+        "auc": auc,
+    }
 
 
 def subgroups(month: pd.DataFrame, labelled: bool) -> dict:
@@ -127,7 +199,28 @@ def subgroups(month: pd.DataFrame, labelled: bool) -> dict:
     automation_ratio = hi-en rate / en rate.
     Only when labelled: auc_gap = AUC(en) - AUC(hi-en).
     """
-    raise NotImplementedError("Part C4 -- see RUNSHEET 3.4")
+    en = month[month["language"] == "en"]
+    hi = month[month["language"] == "hi-en"]
+
+    rate_en = float((en["decision"] == "auto_approve").mean()) if len(en) > 0 else 0.0
+    rate_hi = float((hi["decision"] == "auto_approve").mean()) if len(hi) > 0 else 0.0
+    ratio = float(rate_hi / rate_en) if rate_en > 0 else 0.0
+
+    res = {
+        "automation_en": rate_en,
+        "automation_hi_en": rate_hi,
+        "automation_ratio": ratio,
+    }
+
+    if labelled:
+        try:
+            auc_en = float(roc_auc_score(en["y"], en["p_reject"]))
+            auc_hi = float(roc_auc_score(hi["y"], hi["p_reject"]))
+            res["auc_gap"] = float(auc_en - auc_hi)
+        except (ValueError, KeyError):
+            res["auc_gap"] = 0.0
+
+    return res
 
 
 # ════════════════════════════════════════════════════════════════════════════
@@ -136,7 +229,7 @@ def subgroups(month: pd.DataFrame, labelled: bool) -> dict:
 def report(pred: pd.DataFrame, ref: pd.DataFrame, as_of: int, bounds: dict) -> dict:
     """Everything known at the end of month `as_of`, and the alerts it raises."""
     feats = [c for c in pred.columns if c in ref.columns and c not in
-             ("claim_id", "claim_date", "month_index", "rejected", "y", "tenure_band")]
+             ("claim_id", "claim_date", "month_index", "rejected", "y", "tenure_band", "policy_id")]
     now = pred[pred["month_index"] == as_of]
     labelled_month = as_of - LABEL_DELAY_MONTHS
     alerts: list[str] = []
