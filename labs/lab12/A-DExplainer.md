@@ -1,5 +1,36 @@
 # Lab 12, part by part: what · why · how · production
 
+## Lab 12 in one paragraph
+Lab 12 automated the route from `git push` to production, so no check depends on
+someone remembering to run it. Every push now goes through a GitHub Actions
+pipeline running on a self-hosted runner on our production laptop (so the data
+never leaves it), in six jobs: **lint** (code style and mistakes), **reproduce**
+(pull only the raw data, rebuild the model, and check its fingerprint matches the
+committed one, because CI never trusts an uploaded model), **test** (the 22
+contract and skew tests), **eval-gate** (`gate.yaml`: AUC between 0.905 and 0.95,
+cost ≤ ₹500 a claim, ≤ 10 bad claims paid), **image** (built and tagged with the
+commit SHA) and **deploy** (a canary release). We proved each stage works by
+pushing four deliberate regressions, each caught at a different stage: an unused
+import (lint, 21 s), a hyperparameter changed without rebuilding the model
+(reproduce, 49 s), the future-looking feature window again (test, 38 s), and
+`learning_rate: 0.5` (eval-gate, 2 m 12 s), which passed every test and was even
+*cheaper* but had AUC 0.8924, so only the AUC floor stopped it. Each release
+first gets 10% of traffic and is compared with a freshly started copy of the old
+version (the **baseline**) getting the same 10%, not with stable, which carries
+80% of the traffic and was ~4.5× slower from queueing alone. The canary's rules
+were set from five noise runs (same image: canary/baseline latency ratio
+0.87–1.70); a release rolls back on fewer than 20 requests, any error, p95 above
+~2.2× the baseline's, or a model version or scores that differ from what CI
+evaluated. A release with an artificial 0.6 s delay passed every CI stage, but
+its canary p95 was 701 ms against the baseline's 106 ms, and it was rolled back
+automatically in 1.7 s; a good release was promoted. Finally, `deploy.py
+rollback` restored production in **8.1 s**, while a `git revert` through the full
+pipeline took **3 m 12 s**, and two rollbacks under 8-client load failed 0 of
+1,267 requests. The rule: **roll back first under pressure, then revert in git**
+so the next push does not ship the bad change again. A pipeline earns trust by
+failing, a canary by being judged against the right thing, and a rollback by
+being timed before it is needed.
+
 This file walks Lab 12 ("Ship It Continuously") from setup to Part D. For each
 part it covers **what** the lab asks, **why** it matters, **how** it works (down
 to the YAML and the judge's rules), what **we** measured, and **how the same
