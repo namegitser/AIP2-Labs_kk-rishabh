@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Subrat Panda">
+<meta name="description" content="AI in Practice 2, Theory 7 -- CI that builds the model, the eval gate, canaries judged against a baseline, rollback as a drill, observability, SLOs, drift with delayed labels, subgroups, and incidents.">
+<title>T7 · Delivery and Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#FCFCFD; --surface:#F1F3F6; --sunk:#E7EAEF;
+  --ink:#14161B; --body:#2B303A; --muted:#626A78; --faint:#8A929F;
+  --rule:#DCE0E7; --rule-strong:#BFC5D0;
+  --slate:#16212E; --slate-2:#1E2C3D; --slate-ink:#E9EDF3; --slate-muted:#8FA3BC;
+  --accent:#AE4224; --accent-ink:#8E3520; --accent-soft:#F7E7E1;
+  --teal:#1D5E5C; --teal-soft:#DCEBE8;
+  --gold:#8A6A16; --gold-soft:#F6EEDA;
+  --ok:#1F6B45; --ok-soft:#DFF0E6;
+  --shadow:0 1px 2px rgba(20,22,27,.06), 0 18px 44px -28px rgba(20,22,27,.4);
+  --stage-w:1280px; --stage-h:720px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0B0F14}
+body{font-family:"Source Serif 4",Georgia,serif;color:var(--body);-webkit-font-smoothing:antialiased}
+.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- stage ---------- */
+#stage{position:absolute;top:50%;left:50%;width:var(--stage-w);height:var(--stage-h);
+  transform-origin:center center;background:var(--paper);overflow:hidden;
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.slide{position:absolute;inset:0;padding:56px 72px;display:none;flex-direction:column;
+  background:var(--paper);animation:in .28s ease both}
+.slide.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}}
+
+/* ---------- typography ---------- */
+h1{font-family:Archivo,sans-serif;font-size:56px;font-weight:700;line-height:1.03;
+  letter-spacing:-.025em;margin:0 0 16px;color:#fff;text-wrap:balance}
+h2{font-family:Archivo,sans-serif;font-size:38px;font-weight:600;letter-spacing:-.018em;
+  margin:0 0 6px;color:var(--ink);line-height:1.12;text-wrap:balance}
+h3{font-family:Archivo,sans-serif;font-size:15px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+p{margin:0 0 15px;font-size:22px;line-height:1.5;max-width:64ch}
+.sub{font-size:19px;color:var(--accent-ink);font-weight:600;font-family:Archivo,sans-serif;
+  margin:-2px 0 20px}
+.rule{height:2px;background:var(--ink);margin:14px 0 26px;flex:none}
+.small{font-size:17px;line-height:1.45;color:var(--muted)}
+.tiny{font-size:14.5px;line-height:1.45;color:var(--faint)}
+b,strong{font-weight:600;color:var(--ink)}
+em{font-style:italic}
+.body-scroll{overflow-y:auto;flex:1;min-height:0;padding-right:6px}
+
+/* ---------- title & section slides ---------- */
+.dark{background:var(--slate);color:var(--slate-ink)}
+.dark h2{color:#fff}.dark p{color:#C3D0E0}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--slate-muted);margin:0 0 26px}
+.tick{width:74px;height:5px;background:var(--accent);margin:0 0 30px;border-radius:2px}
+.byline{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;
+  border-top:1px solid rgba(255,255,255,.14);padding-top:18px;
+  font-family:Archivo,sans-serif;font-size:15px;color:var(--slate-muted)}
+.byline b{color:#fff;font-weight:600;display:block;font-size:17px}
+.secnum{font-family:"IBM Plex Mono",monospace;font-size:80px;font-weight:600;
+  color:rgba(255,255,255,.16);line-height:1;margin-bottom:4px}
+
+/* ---------- statement ---------- */
+.statement{font-family:Archivo,sans-serif;font-size:40px;font-weight:600;line-height:1.24;
+  letter-spacing:-.016em;color:#fff;max-width:24ch;margin:0}
+.attrib{margin-top:26px;font-size:18px;line-height:1.5;color:#A9BBD0;max-width:62ch;
+  font-family:"Source Serif 4",serif}
+
+/* ---------- generic blocks ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:9px;padding:18px 20px}
+.card h4{font-family:Archivo,sans-serif;font-size:13px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;margin:0 0 10px;color:var(--muted)}
+.card.good h4{color:var(--ok)} .card.bad h4{color:var(--accent-ink)}
+.card ul{margin:0;padding-left:18px} .card li{font-size:17px;line-height:1.42;margin-bottom:8px}
+.card li:last-child{margin-bottom:0}
+
+.pull{border-left:4px solid var(--accent);background:var(--accent-soft);
+  padding:16px 22px;border-radius:0 7px 7px 0;margin:6px 0 18px}
+.pull p{margin:0;font-size:20px;color:var(--ink)}
+
+table{border-collapse:collapse;width:100%;font-size:17px}
+th{font-family:Archivo,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);text-align:left;padding:0 14px 8px 0;
+  border-bottom:2px solid var(--rule-strong)}
+td{padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.38}
+tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:right;padding-right:0;font-family:"IBM Plex Mono",monospace}
+
+pre{font-family:"IBM Plex Mono",monospace;font-size:15.5px;line-height:1.5;
+  background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:16px 20px;margin:0;overflow:auto;color:var(--ink)}
+code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--sunk);
+  padding:1px 5px;border-radius:4px}
+
+/* ---------- fragments ---------- */
+.frag{opacity:.12;filter:blur(.4px);transition:opacity .3s,filter .3s,transform .3s}
+.frag.show{opacity:1;filter:none}
+@media (prefers-reduced-motion:reduce){.frag{transition:none}}
+
+/* ---------- interactive: reveal ---------- */
+.reveal-btn{font-family:Archivo,sans-serif;font-size:14px;font-weight:600;
+  background:var(--ink);color:#fff;border:0;border-radius:6px;padding:9px 16px;
+  cursor:pointer;letter-spacing:.02em}
+.reveal-btn:hover{background:var(--accent)}
+.reveal-body{display:none;margin-top:14px}
+.reveal-body.open{display:block;animation:in .25s ease both}
+
+/* ---------- interactive: clickable rows ---------- */
+.exp{border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-bottom:7px;
+  background:var(--paper)}
+.exp summary{list-style:none;cursor:pointer;padding:11px 16px;display:flex;gap:14px;
+  align-items:center;font-size:17px;background:var(--surface)}
+.exp summary::-webkit-details-marker{display:none}
+.exp summary:hover{background:var(--sunk)}
+.exp[open] summary{background:var(--ink);color:#fff}
+.exp[open] summary .idx{background:var(--accent);color:#fff}
+.exp .idx{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+  background:var(--sunk);color:var(--muted);width:26px;height:26px;border-radius:5px;
+  display:grid;place-items:center;flex:none}
+.exp .ttl{font-family:Archivo,sans-serif;font-weight:600;flex:none;min-width:210px}
+.exp .hint{color:var(--muted);font-size:15.5px}
+.exp[open] summary .hint{color:#B9C4D2}
+.exp .detail{padding:14px 16px 16px 56px;font-size:17px;line-height:1.5}
+.exp .detail .fix{margin-top:9px;padding-left:12px;border-left:3px solid var(--ok);
+  color:var(--ink)}
+
+/* ---------- interactive: boundary chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.chip{font-family:Archivo,sans-serif;font-size:16px;font-weight:600;padding:9px 15px;
+  border-radius:7px;border:1.5px solid var(--rule-strong);background:var(--paper);
+  cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--ink)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.done{border-color:var(--rule);color:var(--faint)}
+#bslot{min-height:132px;background:var(--surface);border:1px solid var(--rule);
+  border-radius:9px;padding:18px 22px}
+#bslot .who{font-family:Archivo,sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:8px}
+#bslot .who.code{color:var(--ok)} #bslot .who.model{color:var(--accent-ink)}
+#bslot .why{font-size:19px;line-height:1.45;margin:0}
+
+/* ---------- interactive: cost calculator ---------- */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.ctl{margin-bottom:15px}
+.ctl label{display:flex;justify-content:space-between;font-family:Archivo,sans-serif;
+  font-size:14px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.ctl label b{font-family:"IBM Plex Mono",monospace;color:var(--ink);font-size:15px}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.readout{background:var(--slate);border-radius:10px;padding:20px 22px;color:var(--slate-ink)}
+.readout .row{display:flex;justify-content:space-between;align-items:baseline;
+  padding:9px 0;border-bottom:1px solid rgba(255,255,255,.11)}
+.readout .row:last-child{border-bottom:none}
+.readout .lbl{font-family:Archivo,sans-serif;font-size:14px;color:var(--slate-muted)}
+.readout .val{font-family:"IBM Plex Mono",monospace;font-size:23px;font-weight:600;color:#fff}
+.readout .val.big{font-size:31px}
+.readout .val.accent{color:#F0A18A}
+.verdict{margin-top:12px;font-size:16px;line-height:1.45;color:#C3D0E0;font-family:"Source Serif 4",serif}
+
+/* ---------- interactive: layer stack ---------- */
+.stack{display:flex;flex-direction:column-reverse;gap:5px}
+.layer{display:flex;align-items:center;gap:14px;padding:9px 16px;border-radius:7px;
+  background:var(--surface);border:1px solid var(--rule);cursor:pointer;transition:.15s}
+.layer:hover{border-color:var(--rule-strong);transform:translateX(3px)}
+.layer.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layer.hl{border-color:var(--accent);border-width:2px}
+.layer .no{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--faint);width:16px}
+.layer.active .no{color:#8FA3BC}
+.layer .nm{font-family:Archivo,sans-serif;font-weight:600;font-size:16px;min-width:150px}
+.layer .ds{font-size:15.5px;color:var(--muted)}
+.layer.active .ds{color:#B9C4D2}
+#lslot{margin-top:14px;background:var(--accent-soft);border-left:4px solid var(--accent);
+  border-radius:0 7px 7px 0;padding:14px 18px;font-size:17px;line-height:1.45;min-height:74px}
+#lslot .mod{font-family:"IBM Plex Mono",monospace;font-size:15px;color:var(--accent-ink);
+  font-weight:600;display:block;margin-bottom:5px}
+
+/* ---------- references ---------- */
+.refs{display:grid;gap:9px}
+.ref{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:11px 0;
+  border-bottom:1px solid var(--rule);font-size:16.5px;line-height:1.42}
+.ref:last-child{border-bottom:none}
+.ref .tag{font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:#fff;background:var(--muted);border-radius:4px;
+  padding:3px 8px;height:fit-content;text-align:center}
+.ref .tag.paper{background:var(--teal)} .ref .tag.doc{background:var(--gold)}
+.ref .tag.repo{background:var(--accent)} .ref .tag.book{background:var(--slate-2)}
+.ref a{color:var(--accent-ink);word-break:break-word}
+.ref .why{display:block;color:var(--muted);font-size:15px;margin-top:3px}
+
+/* ---------- chrome ---------- */
+#bar{position:fixed;left:0;bottom:0;height:3px;background:var(--accent);z-index:40;
+  transition:width .25s}
+#hud{position:fixed;right:16px;bottom:14px;z-index:40;font-family:Archivo,sans-serif;
+  font-size:13px;color:#8895A6;display:flex;gap:14px;align-items:center}
+#hud kbd{font-family:"IBM Plex Mono",monospace;background:#1A222C;color:#B9C4D2;
+  border-radius:4px;padding:2px 6px;font-size:11.5px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;z-index:50;
+  background:#0E141B;color:#C7D2E0;border-top:2px solid var(--accent);padding:18px 26px;
+  display:none;font-size:15.5px;line-height:1.55}
+#notes.on{display:block}
+#notes h5{font-family:Archivo,sans-serif;font-size:11.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:#7A8899;margin:0 0 8px}
+#notes b{color:#fff}
+#grid{position:fixed;inset:0;z-index:60;background:#0B0F14;overflow:auto;padding:26px;
+  display:none;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:14px;
+  align-content:start}
+#grid.on{display:grid}
+.thumb{background:var(--paper);border-radius:7px;padding:12px;cursor:pointer;
+  border:2px solid transparent;min-height:104px}
+.thumb:hover,.thumb.cur{border-color:var(--accent)}
+.thumb .tn{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--faint)}
+.thumb .tt{font-family:Archivo,sans-serif;font-size:13.5px;font-weight:600;color:var(--ink);
+  margin-top:5px;line-height:1.28}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* --- per-slide density adjustments -------------------------------------
+   Measured, not guessed: these two slides overflowed the 1280x720 stage by
+   33px and 25px respectively. A slide that overflows is silently cropped on
+   a projector, so the deck self-checks -- see the console helper at the
+   bottom of the script. --------------------------------------------------- */
+.slide.tight p{margin-bottom:10px;font-size:20.5px}
+.slide.tight .rule{margin:9px 0 15px}
+.slide.tight .ctl{margin-bottom:10px}
+.slide.tight .pull{margin:4px 0 0;padding:13px 20px}
+.slide.tight .pull p{font-size:18px}
+.slide.tight table{font-size:16.5px}
+.slide.tight table td{padding:6px 14px 6px 0}
+.slide.tight .sub{margin:-2px 0 12px}
+.slide.tight h2{font-size:34px}
+
+@media print{
+  html,body{overflow:visible;background:#fff;height:auto}
+  #stage{position:static;transform:none!important;width:100%;height:auto;box-shadow:none}
+  .slide{display:flex!important;position:relative;page-break-after:always;
+    height:190mm;animation:none}
+  .frag{opacity:1!important;filter:none!important}
+  .reveal-body{display:block!important}
+  .exp .detail{display:block!important}
+  #bar,#hud,#notes,#grid{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="stage" aria-live="polite"></div>
+<div id="bar"></div>
+<div id="hud">
+  <span id="pos" class="mono">1 / 1</span>
+  <span><kbd>←</kbd><kbd>→</kbd> move</span>
+  <span><kbd>S</kbd> notes</span>
+  <span><kbd>O</kbd> overview</span>
+  <span><kbd>F</kbd> full</span>
+</div>
+<div id="notes"><h5>Speaker notes</h5><div id="notesbody"></div></div>
+<div id="grid"></div>
+
+<script>
+/* =====================================================================
+   AI in Practice 2
+   T7 · Delivery and Operations
+   Author: Subrat Panda · Plaksha University
+
+   Self-contained. Open in a browser and press F.
+     arrows / space  move      S  speaker notes
+     O  overview grid          F  full screen
+   Run overflowCheck() in the console before presenting.
+
+   Source: instructor/decks/src/T7.js  ·  Rebuild: python instructor/decks/build_html_decks.py
+   ===================================================================== */
+
+const AUTHOR = "Subrat Panda";
+
+/* Measured: Lab 12 pipeline and canary runs, Lab 13 replay and monitors
+   (instructor/MEASURED_RESULTS.md §5, §6). */
+const PIPE = [{"stage": "lint", "secs": 13, "catches": "an unused import, a syntax error", "red": "unused import in app.py", "red_time": "18 s"}, {"stage": "reproduce", "secs": 25, "catches": "a model nobody can build from the commit", "red": "params changed, committed without dvc repro", "red_time": "49 s"}, {"stage": "test", "secs": 16, "catches": "a broken contract or a returning skew", "red": "features.py made centred again (Lab 11)", "red_time": "41 s"}, {"stage": "eval-gate", "secs": 13, "catches": "a model that got worse but still passes every test", "red": "learning_rate 0.5: AUC 0.891, and ₹492 — cheaper", "red_time": "2 m 17 s"}, {"stage": "image", "secs": 17, "catches": "a build that does not build; one image per commit, never 'latest'", "red": "first run: pushed before the registry existed", "red_time": "2 m 42 s"}, {"stage": "deploy", "secs": 19, "catches": "what only the running system shows: speed, environment, data", "red": "image without OMP_NUM_THREADS=1: canary p95 55.6 vs 11.1 ms", "red_time": "5 m 15 s"}];
+const CANARY = {"same": [[25.8, 13.8, 13.1], [25.4, 12.5, 11.4], [25.7, 12.3, 11.1], [28.0, 12.0, 13.1], [33.8, 17.5, 21.5], [25.0, 20.6, 12.4], [28.2, 12.2, 13.6], [25.8, 7.4, 17.1], [24.0, 11.3, 13.8], [31.8, 21.5, 16.5], [27.6, 12.8, 12.7], [26.5, 17.6, 11.9]], "slow": [[27.4, 12.0, 50.3], [27.4, 11.6, 61.0], [27.1, 13.5, 51.2], [30.5, 21.3, 51.2], [27.7, 16.6, 40.4], [25.4, 16.5, 38.0], [24.3, 14.8, 47.4], [29.9, 11.5, 47.9], [31.2, 17.1, 45.9], [30.4, 21.1, 49.0], [29.1, 12.6, 55.1], [24.3, 12.0, 41.1]]};
+const YEAR = [{"m": 12, "cost": 471, "auc": 0.935, "psi": 0.103, "ratio": 0.384, "z_ten": -0.6, "z_cat": -0.2, "z_all": 3.5, "p95": 61.8}, {"m": 13, "cost": 525, "auc": 0.899, "psi": 0.111, "ratio": 0.453, "z_ten": 0.5, "z_cat": -1.5, "z_all": 5.8, "p95": 28.9}, {"m": 14, "cost": 555, "auc": 0.873, "psi": 0.179, "ratio": 0.424, "z_ten": -8.8, "z_cat": -5.8, "z_all": 0.5, "p95": 47.2}, {"m": 15, "cost": 655, "auc": 0.859, "psi": 0.217, "ratio": 0.444, "z_ten": -7.2, "z_cat": -7.8, "z_all": 0.2, "p95": 52.7}, {"m": 16, "cost": 503, "auc": 0.859, "psi": 0.267, "ratio": 0.611, "z_ten": -8.9, "z_cat": -7.4, "z_all": 0.6, "p95": 38.0}, {"m": 17, "cost": 557, "auc": 0.854, "psi": 0.303, "ratio": 0.41, "z_ten": -10.3, "z_cat": -4.5, "z_all": 1.3, "p95": 22.6}, {"m": 18, "cost": 521, "auc": 0.894, "psi": 0.376, "ratio": 0.432, "z_ten": -9.1, "z_cat": -4.0, "z_all": 0.4, "p95": 71.0}, {"m": 19, "cost": 672, "auc": 0.87, "psi": 0.418, "ratio": 0.336, "z_ten": -10.0, "z_cat": -5.3, "z_all": 2.4, "p95": 65.3}, {"m": 20, "cost": 802, "auc": 0.885, "psi": 0.579, "ratio": 0.345, "z_ten": -10.2, "z_cat": -8.7, "z_all": -0.3, "p95": 46.0}, {"m": 21, "cost": 486, "auc": 0.877, "psi": 0.58, "ratio": 0.426, "z_ten": -8.8, "z_cat": -6.2, "z_all": 3.3, "p95": 54.4}, {"m": 22, "cost": 515, "auc": 0.89, "psi": 0.655, "ratio": 0.522, "z_ten": -10.7, "z_cat": -5.3, "z_all": 2.2, "p95": 75.7}, {"m": 23, "cost": 485, "auc": 0.901, "psi": 0.756, "ratio": 0.661, "z_ten": -10.8, "z_cat": -3.9, "z_all": 0.7, "p95": 69.1}];
+const COST3M = {"13": 470.6, "14": 497.6, "15": 517.8, "16": 579.3, "17": 570.6, "18": 571.6, "19": 526.9, "20": 583.6, "21": 663.2, "22": 648.9, "23": 596.8};
+
+const SLIDES = [
+
+/* 1 */
+{ t:"Title", cls:"dark", html:`
+  <p class="eyebrow">AI in Practice 2 · Theory 7 · Week 3</p>
+  <div class="tick"></div>
+  <h1>Delivery and operations</h1>
+  <p style="font-size:24px;max-width:60ch;color:#B6C3D4;margin-top:6px">
+    After the first release, and after the hundredth: shipping safely, and knowing whether
+    the model is still right.</p>
+  <div class="byline">
+    <div><b>${AUTHOR}</b>Plaksha University · MS in Artificial Intelligence</div>
+    <div style="text-align:right">90 minutes<br>
+      <span style="color:#7E94B4">Prepares you for Labs 12 and 13</span></div>
+  </div>`,
+  notes:`Every number is from this course's claims service: a real GitHub Actions pipeline, and a replay
+  of the model's year in production. Two findings in this lecture changed the lab's design while it was
+  being built; say so when you reach them. Measurement changes minds, including the instructor's.` },
+
+/* 2 */
+{ t:"The question", cls:"dark", html:`
+  <div class="tick" style="margin-top:56px"></div>
+  <p class="statement" style="font-size:40px">Every failure in Labs 8–11 was caught<br>because somebody ran a check.</p>
+  <p class="attrib">The leak, the unseeded model, the missing dependency, the skew. A system that depends on
+    somebody remembering will, one day, not be checked. And the model you checked in September is
+    not the model the world is using in March.</p>`,
+  notes:`Ask: who ran the reproducibility check more than once in Lab 8? Then: who would have run it on
+  the Friday before a holiday release?` },
+
+/* 3 */
+{ t:"Where we are going", html:`
+  <h2>Where we are going</h2>
+  <div class="rule"></div>
+  <div class="grid3">
+    <div class="card"><h4>1 · CI/CD for ML</h4><p class="small" style="margin:0">The pipeline builds the model. The eval gate.</p></div>
+    <div class="card"><h4>2 · Releasing</h4><p class="small" style="margin:0">Canary, baseline, shadow. Rollback as a drill.</p></div>
+    <div class="card"><h4>3 · Observability</h4><p class="small" style="margin:0">Telemetry, traces, and the prediction log.</p></div>
+    <div class="card"><h4>4 · SLOs</h4><p class="small" style="margin:0">A number you promise, and a budget you spend.</p></div>
+    <div class="card"><h4>5 · Drift</h4><p class="small" style="margin:0">Three kinds, three detectors, one label delay.</p></div>
+    <div class="card"><h4>6–7 · Subgroups, incidents</h4><p class="small" style="margin:0">What aggregates hide. Mitigate first.</p></div>
+  </div>
+  <p class="tiny" style="margin-top:14px">Full prose: <code>theory/T7-delivery-and-operations.md</code></p>`,
+  notes:`60 seconds.` },
+
+/* 4 */
+{ t:"§1 CI/CD", cls:"dark", html:`
+  <p class="secnum mono">01</p>
+  <h2 style="font-size:44px">CI/CD for ML</h2>
+  <p style="font-size:22px;max-width:52ch;margin-top:10px">The pipeline builds the model, and a test that fails when the model gets worse.</p>`,
+  notes:`0–15 min.` },
+
+/* 5 */
+{ t:"What each removes", html:`
+  <h2>What each one removes</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div class="card"><h4>Continuous integration</h4><p style="margin:0 0 8px">Every check, on every change, the same way, without anyone choosing to.</p>
+      <p class="small" style="margin:0"><b>Removes remembering.</b></p></div>
+    <div class="card"><h4>Continuous delivery</h4><p style="margin:0 0 8px">Every green change releasable; releases small, frequent, reversible.</p>
+      <p class="small" style="margin:0"><b>Removes courage.</b></p></div>
+  </div>
+  <div class="pull frag" style="margin-top:18px"><p>The two failures they prevent: a check nobody ran, and a release nobody dared undo.</p></div>`,
+  notes:`Ask for an example of each from anyone's internship.` },
+
+/* 6 */
+{ t:"The pipeline", cls:"tight", html:`
+  <h2>Six jobs, each catching one thing</h2>
+  <p class="sub">Measured on a real GitHub repository, runner on the laptop. Click a stage.</p>
+  <div class="rule"></div>
+  <div class="chips" id="pipe"></div>
+  <div id="pslot" class="card" style="min-height:170px"><p class="small" style="margin:0">
+    Green, first release included: 1 m 59 s at best, 4 m 30 s when GitHub waited about a minute before each job.</p></div>
+  <p class="tiny" style="margin-top:10px">Red times are push → red, from the Actions tab. Every one of these was committed on purpose.</p>`,
+  notes:`Click lint first (18 s), deploy last (5 m 15 s). Ask: why does a later failure cost more?
+  Because everything before it had to pass first. Order the jobs cheapest-first.` },
+
+/* 7 */
+{ t:"CI builds the model", html:`
+  <h2>CI builds the model. It never trusts one.</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div>
+      <pre>reproduce:
+  dvc pull data/claims/claims.parquet   # raw data only
+  dvc repro --force                     # every stage
+  python same_model.py                  # fingerprint = committed?
+  dvc push                              # publish what CI built</pre>
+      <p class="small">Lab 8's clean clone, on every push. Committed without <code>dvc repro</code>: <b>red in 49 s</b>, two fingerprints side by side.</p>
+    </div>
+    <div>
+      <div class="card bad frag"><h4>The first design</h4><p class="small" style="margin:0">Pulled the committed model from DVC. Green on every run on the reference laptop.</p></div>
+      <div class="card frag" style="margin-top:10px"><h4>Why it was wrong</h4><p class="small" style="margin:0">Each laptop's DVC store is local. The runner sees one. A teammate's model is invisible to CI.</p></div>
+      <div class="card good frag" style="margin-top:10px"><h4>A binary is a claim</h4><p class="small" style="margin:0">A build is evidence. Rebuilding makes whose laptop irrelevant.</p></div>
+    </div>
+  </div>`,
+  notes:`Found while writing the student handout, not while running the reference. The reference passed.
+  A design can be green on the only machine you tested and wrong for everyone else.` },
+
+/* 8 */
+{ t:"The eval gate", html:`
+  <h2>A test that fails when the model gets worse</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>Question</th><th>Bound</th><th>From</th></tr>
+    <tr><td>Still good at ranking?</td><td>AUC ≥ 0.905</td><td>the skewed model, as served: 0.9025</td></tr>
+    <tr><td>Still worth having?</td><td>₹/claim ≤ 500</td><td>no model at all: review everything</td></tr>
+    <tr><td>Suspiciously good?</td><td>AUC ≤ 0.95</td><td>the leak: 0.997</td></tr>
+  </table>
+  <div class="readout frag" style="margin-top:16px">
+    <div class="row"><span class="lbl">learning_rate 0.08 → 0.5 · every test</span><span class="val">passes</span></div>
+    <div class="row"><span class="lbl">AUC</span><span class="val">0.916 → 0.891</span></div>
+    <div class="row"><span class="lbl">₹ per claim</span><span class="val big accent">498 → 492</span></div>
+    <p class="verdict">Worse, and cheaper. A cost tuned and scored on the same 3,796 claims is noisy. A cost-only gate ships it.</p>
+  </div>`,
+  notes:`Then the uncomfortable one: the honest model passes the ₹500 bound by ₹2. Lab 11's finding,
+  showing up in CI. Hold that thought until §5.` },
+
+/* 9 */
+{ t:"Where the runner runs", html:`
+  <h2>Where CI runs is a design decision</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th></th><th>GitHub's machines</th><th>A runner on your laptop</th></tr>
+    <tr><td>The data</td><td>uploaded to GitHub</td><td><b>never leaves</b></td></tr>
+    <tr><td>Environment</td><td>a fresh VM, rebuilt each job</td><td>the course container: identical to your work</td></tr>
+    <tr><td>"Deploy"</td><td>cannot reach you</td><td>the laptop's Docker</td></tr>
+    <tr><td>Risk</td><td>theirs</td><td><b>yours</b>: it runs whatever the workflow says</td></tr>
+  </table>
+  <div class="pull frag" style="margin-top:16px"><p><b>Private repositories only.</b> On a public one, a stranger's pull request is a program running on your laptop.</p></div>`,
+  notes:`This is the on-premises pattern the Immersion partners with NDAs will expect: the orchestrator in
+  the cloud, the work where the data is. T10 comes back to it.` },
+
+/* 10 */
+{ t:"§2 Releasing", cls:"dark", html:`
+  <p class="secnum mono">02</p>
+  <h2 style="font-size:44px">Releasing</h2>
+  <p style="font-size:22px;max-width:52ch;margin-top:10px">Small, judged, reversible, and judged against the right thing.</p>`,
+  notes:`15–35 min.` },
+
+/* 11 */
+{ t:"Four strategies", html:`
+  <h2>Four ways to release</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>Strategy</th><th>Mechanism</th><th>Catches</th><th>Costs</th></tr>
+    <tr><td>Recreate</td><td>stop old, start new</td><td>after users notice</td><td>downtime</td></tr>
+    <tr><td>Blue/green</td><td>two environments, switch all at once</td><td>"does it start"</td><td>2× capacity; wrong for everyone</td></tr>
+    <tr class="frag"><td><b>Canary</b></td><td>a small share of real traffic, judged</td><td>runtime regressions on real inputs</td><td>a few users, briefly</td></tr>
+    <tr class="frag"><td><b>Shadow</b></td><td>every request to both; new answer discarded</td><td>decision differences, request by request</td><td>2× compute; no side effects</td></tr>
+  </table>`,
+  notes:`Shadow is the strongest for a MODEL change (same claims, both answers), canary for a RUNTIME
+  change. Lab 12's stretch 1 is a shadow.` },
+
+/* 12 */
+{ t:"Judge against what?", cls:"tight", html:`
+  <h2>Judge the canary against what?</h2>
+  <p class="sub">12 runs each · 400 claims · 10% canary · rule: canary p95 &gt; 2 × comparison + 5 ms</p>
+  <div class="rule"></div>
+  <div class="grid2" style="gap:18px">
+    <div>
+      <div class="chips" id="cn_img"><span class="chip active" data-v="same">identical image</span><span class="chip" data-v="slow">image without OMP_NUM_THREADS=1</span></div>
+      <div class="chips" id="cn_cmp" style="margin-top:6px"><span class="chip active" data-v="0">compare with stable (80%)</span><span class="chip" data-v="1">compare with a baseline (10%)</span></div>
+      <svg id="cn_svg" viewBox="0 0 520 250" style="width:100%;height:250px;margin-top:6px"></svg>
+    </div>
+    <div class="readout">
+      <div class="row"><span class="lbl">Runs the rule flags</span><span class="val big accent" id="cn_n">–</span></div>
+      <div class="row"><span class="lbl">canary / comparison p95</span><span class="val" id="cn_r">–</span></div>
+      <p class="verdict" id="cn_v">–</p>
+    </div>
+  </div>`,
+  notes:`Start: identical image, against stable. Ask why the identical canary is "faster": stable carries
+  eight times the traffic and queues. Switch to the slow image: against stable it is caught once in 12.
+  Switch to baseline: 11 of 12, and 0 of 12 identical ones flagged. The baseline came from measuring
+  this; the first version of the lab compared with stable.` },
+
+/* 13 */
+{ t:"Noise and fidelity", html:`
+  <h2>Measure the noise. Check the answers.</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div class="card"><h4>Noise before rules</h4>
+      <p class="small">Run it with <b>nothing</b> different, several times. A threshold inside that spread rolls back good releases.</p>
+      <p class="small" style="margin:0">Identical pools, ~40 claims each: automation rate swung <b>2% to 19%</b>. Rates on small samples say little.</p></div>
+    <div class="card"><h4>Fidelity: served = evaluated</h4>
+      <p class="small">Re-score every claim the canary served, in-process, with the same code, bundle and data. Any difference is the image, the environment, or the data.</p>
+      <p class="small" style="margin:0">History volume two weeks stale: <b>3 of 42</b> scores differ, max |Δp| 0.10, refused. Lab 11's skew, on the live system.</p></div>
+  </div>`,
+  notes:`Stable was unaffected by the stale volume only because it had loaded the history before the swap.
+  Its next restart would not have been. Ask: what else does a restart change?` },
+
+/* 14 */
+{ t:"Rollback is a drill", html:`
+  <h2>Rollback is a drill, not an emergency</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>Way back</th><th class="n">Measured</th><th>Leaves <code>main</code></th></tr>
+    <tr><td>Rollback: restart the stopped previous version, switch</td><td class="n"><b>6.3–6.7 s</b></td><td>still holding the bad change</td></tr>
+    <tr><td>Revert through CI</td><td class="n"><b>2 m 10 s</b></td><td>correct</td></tr>
+  </table>
+  <p style="margin-top:14px">Rollback first, then revert, or the next push ships it again.</p>
+  <div class="pull frag" style="margin-top:12px"><p><b>Zero downtime ≠ zero dropped.</b> Two releases and two rollbacks under load:
+    <b>1 of 15,892</b> requests lost, a kept-alive connection closed during reload. Not in the router's log: it never arrived.</p></div>`,
+  notes:`Keep the previous version stopped, not deleted: the rollback is then a container start. Clients retry
+  requests that are safe to repeat. Scoring is safe to repeat. Paying is not.` },
+
+/* 15 */
+{ t:"§3 Observability", cls:"dark", html:`
+  <p class="secnum mono">03</p>
+  <h2 style="font-size:44px">Observability</h2>
+  <p style="font-size:22px;max-width:52ch;margin-top:10px">Is the service healthy? Is the model right? Two questions, two records.</p>`,
+  notes:`35–47 min.` },
+
+/* 16 */
+{ t:"Two records", html:`
+  <h2>Telemetry and the prediction log</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th></th><th>Telemetry</th><th>Prediction log</th></tr>
+    <tr><td>Asks</td><td>is the <b>service</b> healthy now?</td><td>is the <b>model</b> still right?</td></tr>
+    <tr><td>Grain</td><td>rates, histograms</td><td>one line per decision: inputs, score, decision, version</td></tr>
+    <tr><td>Read</td><td>in seconds, by a dashboard</td><td>weeks later, with outcomes, by a batch job</td></tr>
+    <tr><td>Here</td><td>Prometheus, Jaeger, Grafana</td><td>JSON lines on a volume</td></tr>
+  </table>
+  <p class="frag" style="margin-top:16px">A service can be fast and error-free while its model is wrong.</p>`,
+  notes:`Data minimisation still applies: what the model saw and said, and ids to join the outcome.` },
+
+/* 17 */
+{ t:"OpenTelemetry", html:`
+  <h2>OpenTelemetry: instrument once</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div>
+      <p><b>Traces</b>: a request as timed spans. <b>Metrics</b>: counters, histograms. <b>Logs</b>: events.
+        Pushed over OTLP; backends chosen later.</p>
+      <div class="readout" style="margin-top:10px">
+        <div class="row"><span class="lbl">POST /predict, under load</span><span class="val">12.8 ms</span></div>
+        <div class="row"><span class="lbl">└ features</span><span class="val">2.75 ms</span></div>
+        <div class="row"><span class="lbl">└ model.predict</span><span class="val">7.43 ms</span></div>
+      </div>
+    </div>
+    <div class="card"><h4>Cardinality</h4>
+      <p class="small">Every attribute combination is a time series.</p>
+      <p class="small">decision × language × channel × version ≤ <b>48</b>: fine.</p>
+      <p class="small" style="margin:0">+ claim_id: one series per claim, and the store falls over. Per-entity detail belongs in the log.</p></div>
+  </div>`,
+  notes:`Libraries instrument HTTP for free. What the MODEL decides, only you can instrument.` },
+
+/* 18 */
+{ t:"Not free", html:`
+  <h2>Observability is not free</h2>
+  <p class="sub">v2 vs v3 (telemetry + prediction log), back to back, three rounds</p>
+  <div class="rule"></div>
+  <table>
+    <tr><th></th><th class="n">v2</th><th class="n">v3</th><th class="n">cost</th></tr>
+    <tr><td>1 client</td><td class="n">191–201 claims/s</td><td class="n">181–197</td><td class="n">noise (−10 to +3%)</td></tr>
+    <tr><td>8 clients</td><td class="n">179–194</td><td class="n">155–176</td><td class="n">−8 to −14%</td></tr>
+    <tr><td>batches of 50</td><td class="n">7,161–7,974</td><td class="n">6,106–6,703</td><td class="n">−6 to −21%</td></tr>
+  </table>
+  <p class="frag" style="margin-top:16px">The canary saw none of it: p50 7.7 vs 7.6 ms. At 10% of traffic nothing was busy.
+    Overheads show under load; an A/B measures them.</p>`,
+  notes:`The cost grows with claims per second: per-claim work. One round said v3 was FASTER at one client: that is what noise looks like. Worth it? A decision, now made with a number.` },
+
+/* 19 */
+{ t:"§4 SLOs", html:`
+  <p class="secnum mono" style="color:var(--accent)">04</p>
+  <h2>SLOs and error budgets</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div>
+      <p><b>SLO</b>: a promise about what users experience. <i>95% of /predict within 50 ms, per month.</i></p>
+      <p><b>Error budget</b>: what the promise leaves. At 99.9%, 1 in 1,000 may fail.
+        Budget left: ship. Budget spent: fix reliability.</p>
+    </div>
+    <div class="readout">
+      <div class="row"><span class="lbl">Replay, ~135 claims/s</span><span class="val">~60% of one worker</span></div>
+      <div class="row"><span class="lbl">Months with p95 &gt; 50 ms</span><span class="val big accent">7 of 12</span></div>
+      <p class="verdict">Queueing breaches a latency SLO long before throughput runs out. Add capacity, or change the promise, with numbers.</p>
+    </div>
+  </div>`,
+  notes:`47–55 min. The budget turns "move fast" vs "be careful" from an argument into arithmetic.` },
+
+/* 20 */
+{ t:"§5 Drift", cls:"dark", html:`
+  <p class="secnum mono">05</p>
+  <h2 style="font-size:44px">Drift</h2>
+  <p style="font-size:22px;max-width:52ch;margin-top:10px">Trained on months 0–11. A year in production, replayed: months 12–23.</p>`,
+  notes:`55–72 min. The longest section, and the one Lab 13 is built on.` },
+
+/* 21 */
+{ t:"Three drifts", html:`
+  <h2>Three things drift, three detectors</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>Drift</th><th>What changes</th><th>Detector</th><th>Needs outcomes?</th></tr>
+    <tr><td>Data</td><td>P(x)</td><td>PSI / KS per feature</td><td>no</td></tr>
+    <tr><td>Prediction</td><td>P(ŷ)</td><td>PSI on the score</td><td>no</td></tr>
+    <tr class="frag"><td><b>Concept</b></td><td>P(y | x)</td><td>performance, calibration</td><td><b>yes</b></td></tr>
+  </table>
+  <div class="pull frag" style="margin-top:16px"><p>A change in what an input <i>means</i> leaves the input where it was.
+    With outcomes a month late, a change in month 14 is visible <b>in month 15 at the earliest</b>.</p></div>`,
+  notes:`The label delay sets a floor no monitor beats. In insurance audit outcomes can take a year.` },
+
+/* 22 */
+{ t:"The year", cls:"tight", html:`
+  <h2>What could you have known, and when?</h2>
+  <p class="sub">Drag through the year. Inputs are known the same month; outcomes one month later.</p>
+  <div class="rule"></div>
+  <div class="calc">
+    <div>
+      <div class="ctl"><label>As of month <b id="y_m">12</b></label>
+        <input type="range" id="y_s" min="12" max="23" step="1" value="12"></div>
+      <svg id="y_svg" viewBox="0 0 520 230" style="width:100%;height:230px"></svg>
+      <p class="tiny" style="margin:4px 0 0">Lines: channel PSI (input) · calibration z, tenure 12–24 (outcomes) · hi-en/en automation (no outcomes)</p>
+    </div>
+    <div class="readout">
+      <div class="row"><span class="lbl">Input drift: PSI channel &gt; 0.25</span><span class="val" id="y_in">–</span></div>
+      <div class="row"><span class="lbl">Performance: outcomes to month</span><span class="val" id="y_lab">–</span></div>
+      <div class="row"><span class="lbl">&nbsp;&nbsp;3-month ₹/claim &gt; 500 · slices moved</span><span class="val" id="y_perf">–</span></div>
+      <div class="row"><span class="lbl">Subgroup: hi-en / en &lt; 0.8</span><span class="val" id="y_sub">–</span></div>
+      <p class="verdict" id="y_v">–</p>
+    </div>
+  </div>`,
+  notes:`Drag slowly from 12. Month 12: only the subgroup alert. 14: nothing new yet (no outcomes for 14).
+  15: performance fires, pointing at tenure 12–24 and four specified illnesses. 16: the channel alert,
+  a month late and about the wrong thing. Ask the room to guess the order before you drag.` },
+
+/* 23 */
+{ t:"Calibration by slice", html:`
+  <h2>Calibration by slice, and alerting on change</h2>
+  <div class="rule"></div>
+  <p class="small">expected = Σp · observed = Σy · z = (obs − exp) / √Σp(1−p)</p>
+  <table>
+    <tr><th>Slice</th><th class="n">months 12–13</th><th class="n">month 14</th><th class="n">month 15</th></tr>
+    <tr><td>all claims</td><td class="n">+3.5, +5.8</td><td class="n">+0.5</td><td class="n">+0.2</td></tr>
+    <tr><td>cataract</td><td class="n">−0.2, −1.5</td><td class="n"><b>−5.8</b></td><td class="n"><b>−7.8</b></td></tr>
+    <tr><td>tenure 12–24</td><td class="n">−0.6, +0.5</td><td class="n"><b>−8.8</b></td><td class="n"><b>−7.2</b></td></tr>
+    <tr><td>tenure 0–12</td><td class="n">+6.0, +7.8</td><td class="n">+8.3</td><td class="n">+6.4</td></tr>
+  </table>
+  <div class="grid2 frag" style="margin-top:14px">
+    <div class="pull"><p><b>Overall hid it.</b> The drift offset an older error: all-claims z fell to ~0.</p></div>
+    <div class="pull"><p><b>Alert on change.</b> New policies were off from day one. A level alert fires forever.</p></div>
+  </div>`,
+  notes:`Specified illnesses at 12–24 months' tenure: rejected 91.5% before, 5.5% after. A rule change.
+  Their inputs did not move: diagnosis PSI stayed under 0.02, the score's under 0.023.` },
+
+/* 24 */
+{ t:"What it cost", html:`
+  <h2>What the year cost</h2>
+  <p class="sub">At the deployed threshold, 0.017: about 93% of claims reviewed</p>
+  <div class="rule"></div>
+  <div class="readout">
+    <div class="row"><span class="lbl">CI's eval gate (holdout, threshold tuned on it)</span><span class="val">₹498</span></div>
+    <div class="row"><span class="lbl">Production, months 14–23</span><span class="val big accent">≈ ₹575</span></div>
+    <div class="row"><span class="lbl">Reviewing everything</span><span class="val">₹500</span></div>
+    <div class="row"><span class="lbl">At 2,000 claims a day</span><span class="val">≈ ₹5.5 cr/yr worse than no model</span></div>
+  </div>
+  <div class="reveal-body" id="retrain"><div class="pull" style="margin-top:14px"><p><b>Retrain?</b> Months 0–15, threshold on 16–17, tested on 18–23:
+    AUC 0.886 → 0.906, and <b>still more than ₹500</b>. Better ranking, no saving.</p></div></div>
+  <button class="reveal-btn" data-target="retrain" style="margin-top:12px">Does retraining fix it?</button>`,
+  notes:`Ask for a guess before revealing. Then: what should Aurora do today? The kill switch in §7.
+  One month is ±₹50 per bad claim paid: judge on three months.` },
+
+/* 25 */
+{ t:"§6 Subgroups", html:`
+  <p class="secnum mono" style="color:var(--accent)">06</p>
+  <h2>Aggregates hide subgroups</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div class="readout">
+      <div class="row"><span class="lbl">Recall, English</span><span class="val">≈ 0.99</span></div>
+      <div class="row"><span class="lbl">Recall, Hinglish</span><span class="val">≈ 0.99</span></div>
+      <div class="row"><span class="lbl">Fast-tracked, English</span><span class="val">7.4–7.7%</span></div>
+      <div class="row"><span class="lbl">Fast-tracked, Hinglish</span><span class="val big accent">3.1–3.5%</span></div>
+    </div>
+    <div>
+      <p><b>Four-fifths rule</b> (US guidelines, 1978): a group receiving a benefit at under 80% of another's rate is a flag.
+        A screen, not a verdict, and it needs <b>no outcomes</b>.</p>
+      <p class="frag">Fired month 12, never stopped. Not drift: the model shipped this way (66% of Hinglish claims coded
+        <code>other</code>). <b>A fairness bound belongs in the release gate.</b></p>
+    </div>
+  </div>`,
+  notes:`72–80 min. At this threshold the error gap vanishes and the SERVICE gap appears. Ask: whose job is it?` },
+
+/* 26 */
+{ t:"§7 Incidents", html:`
+  <p class="secnum mono" style="color:var(--accent)">07</p>
+  <h2>Incidents: mitigate first</h2>
+  <div class="rule"></div>
+  <div class="grid3">
+    <div class="card"><h4>1 · Stop the loss</h4><p class="small" style="margin:0">A <b>kill switch</b>: review everything, as before the model. No retraining, minutes through the same pipeline, a known cost.</p></div>
+    <div class="card"><h4>2 · Classify the alert</h4><p class="small" style="margin:0"><b>Drift</b> (changed), <b>standing</b> (always true: an owner and a date), <b>false alarm</b> (fix the monitor).</p></div>
+    <div class="card"><h4>3 · The blameless note</h4><p class="small" style="margin:0">What happened, since when, impact in rupees, what was done, what the system will do differently.</p></div>
+  </div>
+  <div class="pull frag" style="margin-top:16px"><p>Describe what the system allowed, not who erred. The next person in that seat makes the same choices unless the system changes.</p></div>`,
+  notes:`80–87 min. Lab 13 ends with this note, to the head of claims.` },
+
+/* 27 */
+{ t:"This week", html:`
+  <h2>This week</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div class="card"><h4>Lab 12 · Ship it continuously</h4><ul>
+      <li>A runner on your production laptop</li>
+      <li>lint → reproduce → test → gate → image → deploy</li>
+      <li>Four red builds, four stages</li>
+      <li>A canary judged against a baseline</li>
+      <li>Rollback vs revert, timed</li></ul></div>
+    <div class="card"><h4>Lab 13 · Operate it</h4><ul>
+      <li>OpenTelemetry + the prediction log, shipped by Lab 12</li>
+      <li>The year, replayed live</li>
+      <li>Three monitors and a gate</li>
+      <li>Every alert classified</li>
+      <li>A one-page note, in rupees</li></ul></div>
+  </div>
+  <p class="frag" style="margin-top:16px"><b>Before Lab 12:</b> team repo private; production laptop chosen; runner downloaded; Lab 13's images pulled at home.</p>`,
+  notes:`87–90 min.` },
+
+/* 28 */
+{ t:"Reading", html:`
+  <h2>Reading</h2>
+  <div class="rule"></div>
+  <div class="refs">
+    <div class="ref"><span class="tag paper">paper</span><div>Sculley et al. (2015), <i>Hidden Technical Debt in Machine Learning Systems</i><span class="why">The problem this lecture answers.</span></div></div>
+    <div class="ref"><span class="tag paper">paper</span><div>Breck et al. (2017), <i>The ML Test Score</i><span class="why">Score your Lab 12 pipeline against it.</span></div></div>
+    <div class="ref"><span class="tag book">book</span><div>Google, <i>Site Reliability Engineering</i>: ch. 4 SLOs, ch. 15 Postmortem Culture<span class="why">Free online.</span></div></div>
+    <div class="ref"><span class="tag doc">blog</span><div>Netflix (2018), <i>Automated Canary Analysis at Netflix with Kayenta</i><span class="why">Where the baseline comes from.</span></div></div>
+    <div class="ref"><span class="tag paper">paper</span><div>Rabanser et al. (2019), <i>Failing Loudly</i><span class="why">Detecting dataset shift, measured.</span></div></div>
+  </div>`,
+  notes:`` },
+
+/* 29 */
+{ t:"Check yourself", html:`
+  <h2>Check yourself</h2>
+  <div class="rule"></div>
+  <div class="body-scroll" id="quiz"></div>`,
+  notes:`Use two as cold calls.` },
+
+];
+
+const QUIZ = [
+  {q:"Your CI deploys the model file a teammate pushed. Name two ways that goes wrong.",
+   a:"The runner may not even see their store (it is on their laptop), and CI is then testing their machine, not the commit. CI should rebuild from code and raw data and check the fingerprint."},
+  {q:"A gate bounds only ₹/claim. Describe a change that passes it and should not ship.",
+   a:"learning_rate 0.5: AUC 0.916 → 0.891, yet ₹498 → ₹492, because a holdout-tuned cost is noisy. An AUC floor catches it."},
+  {q:"An identical canary shows p95 13 ms against stable's 28 ms. Why, and what do you compare with instead?",
+   a:"Stable carries 8× the traffic and queues more. Compare with a fresh baseline of the old version at the same share: 11/12 slow images caught, against 1/12 via stable."},
+  {q:"Rollback took 7 s; revert through CI 2 minutes. Which first, and why both?",
+   a:"Rollback first, to stop the harm. Then revert, or main still holds the bad change and the next push ships it again."},
+  {q:"Input drift fires on channel in month 16; performance fired in month 15. Which do you act on?",
+   a:"Performance: it names the claims (tenure 12–24, four specified illnesses) whose outcomes changed. Channel is harmless: reject rate the same in every channel."},
+  {q:"Why could no monitor see the month-14 change before month 15?",
+   a:"It changed P(y|x), not the inputs; only outcomes show it, and they arrive a month late. The label delay sets the floor."},
+  {q:"Recall ≈ 0.99 for both languages, yet the four-fifths screen fails. Explain both.",
+   a:"At 0.017 almost everything is reviewed, so both recalls are high. The gap moved to who is auto-approved: 7.5% vs 3.3%. It needs no outcomes, and belongs in the release gate."},
+];
+
+function mountAll(){ mountPipe(); mountCanary(); mountYear();
+  const q=document.getElementById('quiz'); if(q) q.innerHTML=quizList(QUIZ);
+  document.querySelectorAll('.reveal-btn[data-target]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.target).classList.add('open')); }
+
+function mountPipe(){
+  const box=document.getElementById('pipe'), slot=document.getElementById('pslot'); if(!box) return;
+  box.innerHTML=PIPE.map((p,n)=>`<span class="chip" data-n="${n}">${n+1} · ${p.stage}</span>`).join('');
+  box.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
+    box.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); ch.classList.add('active','done');
+    const p=PIPE[+ch.dataset.n];
+    slot.innerHTML=`<h4>${p.stage} · <span class="mono">${p.secs} s</span> when green</h4>
+      <p style="margin:0 0 8px;font-size:18px"><b>Catches:</b> ${p.catches}</p>
+      <p style="margin:0;font-size:18px"><b style="color:var(--accent-ink)">Red on purpose:</b> ${p.red} · <span class="mono">push → red ${p.red_time}</span></p>`;
+  });
+}
+
+function mountCanary(){
+  const svg=document.getElementById('cn_svg'); if(!svg) return;
+  let img='same', cmp=0;
+  function draw(){
+    const runs=CANARY[img];
+    const ratios=runs.map(r=>r[2]/r[cmp?1:0]);
+    const flags=runs.map(r=>r[2] > 2*r[cmp?1:0]+5);
+    const W=520,H=250,L=40,R=10,T=10,B=28, maxR=6;
+    const xs=i=>L+(W-L-R)*(i+0.5)/runs.length, ys=v=>T+(H-T-B)*(1-Math.min(v,maxR)/maxR);
+    svg.innerHTML=`<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="#F1F3F6"/>
+      <line x1="${L}" x2="${W-R}" y1="${ys(1)}" y2="${ys(1)}" stroke="#626A78" stroke-dasharray="3 4"/>
+      <text x="${W-R-4}" y="${ys(1)+15}" text-anchor="end" font-size="12" fill="#626A78" font-family="Archivo">same speed</text>
+      <line x1="${L}" x2="${W-R}" y1="${ys(2)}" y2="${ys(2)}" stroke="#1D5E5C" stroke-dasharray="6 4"/>
+      <text x="${W-R-4}" y="${ys(2)+15}" text-anchor="end" font-size="12" fill="#1D5E5C" font-family="Archivo">≈ the rule (2×, + 5 ms)</text>
+      ${[0,1,2,3,4,5,6].map(v=>`<text x="${L-6}" y="${ys(v)+4}" text-anchor="end" font-size="11" fill="#626A78" font-family="IBM Plex Mono">${v}×</text>`).join('')}
+      ${ratios.map((r,i)=>`<circle cx="${xs(i)}" cy="${ys(r)}" r="8" fill="${flags[i]?'#AE4224':'#1D5E5C'}"/>`).join('')}
+      ${runs.map((_,i)=>`<text x="${xs(i)}" y="${H-10}" text-anchor="middle" font-size="11" fill="#626A78" font-family="IBM Plex Mono">${i+1}</text>`).join('')}`;
+    const n=flags.filter(Boolean).length, sr=[...ratios].sort((a,b)=>a-b);
+    document.getElementById('cn_n').textContent=`${n} / 12`;
+    document.getElementById('cn_r').textContent=`${sr[0].toFixed(2)} – ${sr[11].toFixed(2)}`;
+    const good = (img==='same' && n===0) || (img==='slow' && n>=10);
+    document.getElementById('cn_v').textContent = img==='same'
+      ? (cmp ? 'Identical releases pass. The rule sits outside the noise.' : 'Identical, yet the canary looks twice as fast: stable queues eight times the traffic.')
+      : (cmp ? 'The slow image is caught. Every test and all of CI had passed it.' : 'The slow image mostly passes: compared with a loaded pool, slow looks normal.');
+    document.getElementById('cn_n').style.color = good ? '#8FD3C8' : '';
+  }
+  document.querySelectorAll('#cn_img .chip').forEach(ch=>ch.onclick=()=>{ document.querySelectorAll('#cn_img .chip').forEach(c=>c.classList.remove('active')); ch.classList.add('active'); img=ch.dataset.v; draw(); });
+  document.querySelectorAll('#cn_cmp .chip').forEach(ch=>ch.onclick=()=>{ document.querySelectorAll('#cn_cmp .chip').forEach(c=>c.classList.remove('active')); ch.classList.add('active'); cmp=+ch.dataset.v; draw(); });
+  draw();
+}
+
+function mountYear(){
+  const s=document.getElementById('y_s'); if(!s) return;
+  const g=id=>document.getElementById(id), svg=g('y_svg');
+  const by=Object.fromEntries(YEAR.map(r=>[r.m,r]));
+  const base=(by[12].z_ten+by[13].z_ten)/2, baseC=(by[12].z_cat+by[13].z_cat)/2;
+  const W=520,H=230,L=20,R=52,T=10,B=26;
+  const xs=m=>L+(W-L-R)*(m-12)/11;
+  const yp=v=>T+(H-T-B)*(1-v/0.8);              // PSI and ratio, 0..0.8
+  const yz=z=>T+(H-T-B)*(Math.min(12,Math.max(0,-z))/12);   // z, 0..-12 downward, clamped
+  function line(key, ys, upto, col, label){
+    const pts=YEAR.filter(r=>r.m<=upto); if(!pts.length) return '';
+    const last=pts[pts.length-1];
+    return `<path d="${pts.map((r,i)=>`${i?'L':'M'}${xs(r.m).toFixed(1)},${ys(r[key]).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="2.5"/>
+      <text x="${xs(last.m)+5}" y="${ys(last[key])+4}" font-size="11" fill="${col}" font-family="Archivo">${label}</text>`; }
+  function show(M){
+    g('y_m').textContent=M;
+    const r=by[M], lab=M-1;
+    const inFire=r.psi>0.25;
+    let perfFire=false, perfTxt='no outcomes yet';
+    if(lab>=12){
+      const c3=COST3M[String(M)], moved=[];
+      if(lab>=13 || lab===12){
+        const dz=by[lab].z_ten-base, dc=by[lab].z_cat-baseC;
+        if(Math.abs(dz)>4) moved.push(`tenure 12–24 ${dz.toFixed(1)}`);
+        if(Math.abs(dc)>4) moved.push(`cataract ${dc.toFixed(1)}`);
+      }
+      perfFire=(c3!==undefined && c3>500) || moved.length>0;
+      perfTxt=(c3!==undefined?`₹${Math.round(c3)}`:'—')+(moved.length?` · ${moved.join(', ')}`:'');
+    }
+    const subFire=r.ratio<0.8;
+    const lamp=(on,txt)=>`<span style="color:${on?'#FF9C7A':'#8FD3C8'}">${on?'● ':'○ '}${txt}</span>`;
+    g('y_in').innerHTML=lamp(inFire, r.psi.toFixed(2));
+    g('y_lab').textContent= lab>=12 ? lab : '—';
+    g('y_perf').innerHTML=lamp(perfFire, perfTxt);
+    g('y_sub').innerHTML=lamp(subFire, r.ratio.toFixed(2));
+    g('y_v').textContent = M===12 ? 'Day one: the subgroup screen fires. Nothing has changed, so no drift monitor ever will.'
+      : M===14 ? 'The rule changes this month. No monitor can know yet: the inputs look the same, and outcomes arrive next month.'
+      : M===15 ? 'First outcomes for month 14: calibration of tenure 12–24 and cataract collapses, and the 3-month cost crosses ₹500.'
+      : M===16 ? 'The input monitor fires at last: on channel, the one change that does not matter.'
+      : M>16 ? 'All three firing. Which one pages someone, which gets an owner and a date, which gets a better bound?'
+      : 'Quiet so far, except the subgroup screen.';
+    svg.innerHTML=`<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="#F1F3F6"/>
+      <line x1="${xs(14)}" x2="${xs(14)}" y1="${T}" y2="${H-B}" stroke="#AE4224" stroke-dasharray="4 4"/>
+      <text x="${xs(14)+4}" y="${T+14}" font-size="11" fill="#AE4224" font-family="Archivo">rule change</text>
+      <line x1="${L}" x2="${W-R}" y1="${yp(0.25)}" y2="${yp(0.25)}" stroke="#626A78" stroke-dasharray="2 4"/>
+      ${line('psi', yp, M, '#626A78', 'PSI')}
+      ${line('ratio', yp, M, '#1D5E5C', 'hi/en')}
+      ${line('z_ten', yz, M-1, '#AE4224', 'z')}
+      ${[12,14,16,18,20,22].map(m=>`<text x="${xs(m)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#626A78" font-family="IBM Plex Mono">${m}</text>`).join('')}
+      <line x1="${xs(M)}" x2="${xs(M)}" y1="${T}" y2="${H-B}" stroke="#14161B" stroke-width="1.5"/>`;
+  }
+  s.oninput=()=>show(+s.value);
+  show(12);
+}
+
+/* ===================== engine ======================================= */
+const stage=document.getElementById('stage'), bar=document.getElementById('bar'),
+      pos=document.getElementById('pos'), notes=document.getElementById('notes'),
+      notesBody=document.getElementById('notesbody'), grid=document.getElementById('grid');
+let i=0, frag=0, fragEls=[];
+
+function fit(){
+  const s=Math.min(innerWidth/1280, innerHeight/720)*0.94;
+  stage.style.transform=`translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize',fit);
+
+function build(){
+  stage.innerHTML = SLIDES.map((s,n)=>
+    `<section class="slide ${s.cls||''}" data-n="${n}">${s.html}</section>`).join('');
+  grid.innerHTML = SLIDES.map((s,n)=>
+    `<div class="thumb" data-go="${n}"><div class="tn">${String(n+1).padStart(2,'0')}</div>
+     <div class="tt">${s.t}</div></div>`).join('');
+  grid.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>{go(+el.dataset.go);toggleGrid(false);});
+  mountReveals(); if (typeof mountAll === 'function') mountAll();
+}
+
+function go(n,f){
+  i=Math.max(0,Math.min(SLIDES.length-1,n));
+  stage.querySelectorAll('.slide').forEach(el=>el.classList.toggle('on',+el.dataset.n===i));
+  const cur=stage.querySelector('.slide.on');
+  fragEls=[...cur.querySelectorAll('.frag')];
+  frag = f==='end' ? fragEls.length : 0;
+  paint();
+  notesBody.innerHTML = SLIDES[i].notes || '<i style="color:#66738a">No notes for this slide.</i>';
+  pos.textContent=`${i+1} / ${SLIDES.length}`;
+  bar.style.width=`${((i+1)/SLIDES.length)*100}%`;
+  grid.querySelectorAll('.thumb').forEach((t,n)=>t.classList.toggle('cur',n===i));
+  location.hash=i+1;
+}
+function paint(){ fragEls.forEach((el,n)=>el.classList.toggle('show',n<frag)); }
+function next(){ if(frag<fragEls.length){frag++;paint();} else if(i<SLIDES.length-1) go(i+1); }
+function prev(){ if(frag>0){frag--;paint();} else if(i>0) go(i-1,'end'); }
+function toggleGrid(on){ grid.classList.toggle('on', on===undefined?!grid.classList.contains('on'):on); }
+
+addEventListener('keydown',e=>{
+  if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const k=e.key.toLowerCase();
+  if(k==='arrowright'||k===' '||k==='pagedown'){e.preventDefault();next();}
+  else if(k==='arrowleft'||k==='pageup'){e.preventDefault();prev();}
+  else if(k==='home')go(0); else if(k==='end')go(SLIDES.length-1);
+  else if(k==='s'){notes.classList.toggle('on');}
+  else if(k==='o'){toggleGrid();}
+  else if(k==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  else if(k==='escape'){toggleGrid(false);notes.classList.remove('on');}
+});
+
+
+/* Generic: any <button data-reveal="id"> toggles <div id="id" class="reveal-body">. */
+function mountReveals(){
+  document.querySelectorAll('[data-reveal]').forEach(btn=>btn.onclick=()=>{
+    const body=document.getElementById(btn.dataset.reveal);
+    body.classList.toggle('open');
+    btn.textContent = body.classList.contains('open') ? 'Hide the answer' : 'Reveal the answer';
+  });
+}
+
+/* Generic: expandable rows. Each item {n,t,s,d,fix}. */
+function expList(items){
+  return items.map(f=>`
+    <div class="exp"><details><summary>
+      <span class="idx">${f.n}</span><span class="ttl">${f.t}</span>
+      <span class="hint">${f.s}</span></summary>
+      <div class="detail">${f.d}${f.fix?`<div class="fix"><b>${f.fixLabel||'Response'}:</b> ${f.fix}</div>`:''}</div>
+    </details></div>`).join('');
+}
+
+/* Generic: hidden-answer question list. Each item {q,a}. */
+function quizList(items){
+  return items.map((q,n)=>`
+    <div class="exp"><details><summary>
+      <span class="idx">${n+1}</span><span class="hint" style="color:var(--ink)">${q.q}</span>
+      </summary><div class="detail" style="padding-left:56px">${q.a}</div></details></div>`).join('');
+}
+
+/* Author helper: run overflowCheck() in the console before presenting.
+   A slide that overflows the 1280x720 stage is cropped on a projector and you
+   will not notice until you are standing in front of the room. */
+window.overflowCheck=()=>{
+  const bad=[];
+  document.querySelectorAll('.slide').forEach((el,n)=>{
+    const was=el.classList.contains('on'); el.classList.add('on');
+    const over=el.scrollHeight-el.clientHeight;
+    if(over>2) bad.push(`slide ${n+1} "${SLIDES[n].t}" overflows by ${over}px`);
+    if(!was) el.classList.remove('on');
+  });
+  console.log(bad.length?bad.join('\n'):'All slides fit the stage.');
+  return bad;
+};
+
+build(); fit();
+go(location.hash ? Math.max(0,parseInt(location.hash.slice(1),10)-1) : 0);
+</script>
+</body>
+</html>
