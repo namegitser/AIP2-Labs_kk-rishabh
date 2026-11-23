@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Subrat Panda">
+<meta name="description" content="AI in Practice 2, Theory 8 -- why data stays in the building, open-weights licences, quantisation and memory measured, serving stacks, hidden costs, and when local wins.">
+<title>T8 · Sovereign AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#FCFCFD; --surface:#F1F3F6; --sunk:#E7EAEF;
+  --ink:#14161B; --body:#2B303A; --muted:#626A78; --faint:#8A929F;
+  --rule:#DCE0E7; --rule-strong:#BFC5D0;
+  --slate:#16212E; --slate-2:#1E2C3D; --slate-ink:#E9EDF3; --slate-muted:#8FA3BC;
+  --accent:#AE4224; --accent-ink:#8E3520; --accent-soft:#F7E7E1;
+  --teal:#1D5E5C; --teal-soft:#DCEBE8;
+  --gold:#8A6A16; --gold-soft:#F6EEDA;
+  --ok:#1F6B45; --ok-soft:#DFF0E6;
+  --shadow:0 1px 2px rgba(20,22,27,.06), 0 18px 44px -28px rgba(20,22,27,.4);
+  --stage-w:1280px; --stage-h:720px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0B0F14}
+body{font-family:"Source Serif 4",Georgia,serif;color:var(--body);-webkit-font-smoothing:antialiased}
+.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- stage ---------- */
+#stage{position:absolute;top:50%;left:50%;width:var(--stage-w);height:var(--stage-h);
+  transform-origin:center center;background:var(--paper);overflow:hidden;
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.slide{position:absolute;inset:0;padding:56px 72px;display:none;flex-direction:column;
+  background:var(--paper);animation:in .28s ease both}
+.slide.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}}
+
+/* ---------- typography ---------- */
+h1{font-family:Archivo,sans-serif;font-size:56px;font-weight:700;line-height:1.03;
+  letter-spacing:-.025em;margin:0 0 16px;color:#fff;text-wrap:balance}
+h2{font-family:Archivo,sans-serif;font-size:38px;font-weight:600;letter-spacing:-.018em;
+  margin:0 0 6px;color:var(--ink);line-height:1.12;text-wrap:balance}
+h3{font-family:Archivo,sans-serif;font-size:15px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+p{margin:0 0 15px;font-size:22px;line-height:1.5;max-width:64ch}
+.sub{font-size:19px;color:var(--accent-ink);font-weight:600;font-family:Archivo,sans-serif;
+  margin:-2px 0 20px}
+.rule{height:2px;background:var(--ink);margin:14px 0 26px;flex:none}
+.small{font-size:17px;line-height:1.45;color:var(--muted)}
+.tiny{font-size:14.5px;line-height:1.45;color:var(--faint)}
+b,strong{font-weight:600;color:var(--ink)}
+em{font-style:italic}
+.body-scroll{overflow-y:auto;flex:1;min-height:0;padding-right:6px}
+
+/* ---------- title & section slides ---------- */
+.dark{background:var(--slate);color:var(--slate-ink)}
+.dark h2{color:#fff}.dark p{color:#C3D0E0}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--slate-muted);margin:0 0 26px}
+.tick{width:74px;height:5px;background:var(--accent);margin:0 0 30px;border-radius:2px}
+.byline{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;
+  border-top:1px solid rgba(255,255,255,.14);padding-top:18px;
+  font-family:Archivo,sans-serif;font-size:15px;color:var(--slate-muted)}
+.byline b{color:#fff;font-weight:600;display:block;font-size:17px}
+.secnum{font-family:"IBM Plex Mono",monospace;font-size:80px;font-weight:600;
+  color:rgba(255,255,255,.16);line-height:1;margin-bottom:4px}
+
+/* ---------- statement ---------- */
+.statement{font-family:Archivo,sans-serif;font-size:40px;font-weight:600;line-height:1.24;
+  letter-spacing:-.016em;color:#fff;max-width:24ch;margin:0}
+.attrib{margin-top:26px;font-size:18px;line-height:1.5;color:#A9BBD0;max-width:62ch;
+  font-family:"Source Serif 4",serif}
+
+/* ---------- generic blocks ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:9px;padding:18px 20px}
+.card h4{font-family:Archivo,sans-serif;font-size:13px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;margin:0 0 10px;color:var(--muted)}
+.card.good h4{color:var(--ok)} .card.bad h4{color:var(--accent-ink)}
+.card ul{margin:0;padding-left:18px} .card li{font-size:17px;line-height:1.42;margin-bottom:8px}
+.card li:last-child{margin-bottom:0}
+
+.pull{border-left:4px solid var(--accent);background:var(--accent-soft);
+  padding:16px 22px;border-radius:0 7px 7px 0;margin:6px 0 18px}
+.pull p{margin:0;font-size:20px;color:var(--ink)}
+
+table{border-collapse:collapse;width:100%;font-size:17px}
+th{font-family:Archivo,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);text-align:left;padding:0 14px 8px 0;
+  border-bottom:2px solid var(--rule-strong)}
+td{padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.38}
+tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:right;padding-right:0;font-family:"IBM Plex Mono",monospace}
+
+pre{font-family:"IBM Plex Mono",monospace;font-size:15.5px;line-height:1.5;
+  background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:16px 20px;margin:0;overflow:auto;color:var(--ink)}
+code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--sunk);
+  padding:1px 5px;border-radius:4px}
+
+/* ---------- fragments ---------- */
+.frag{opacity:.12;filter:blur(.4px);transition:opacity .3s,filter .3s,transform .3s}
+.frag.show{opacity:1;filter:none}
+@media (prefers-reduced-motion:reduce){.frag{transition:none}}
+
+/* ---------- interactive: reveal ---------- */
+.reveal-btn{font-family:Archivo,sans-serif;font-size:14px;font-weight:600;
+  background:var(--ink);color:#fff;border:0;border-radius:6px;padding:9px 16px;
+  cursor:pointer;letter-spacing:.02em}
+.reveal-btn:hover{background:var(--accent)}
+.reveal-body{display:none;margin-top:14px}
+.reveal-body.open{display:block;animation:in .25s ease both}
+
+/* ---------- interactive: clickable rows ---------- */
+.exp{border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-bottom:7px;
+  background:var(--paper)}
+.exp summary{list-style:none;cursor:pointer;padding:11px 16px;display:flex;gap:14px;
+  align-items:center;font-size:17px;background:var(--surface)}
+.exp summary::-webkit-details-marker{display:none}
+.exp summary:hover{background:var(--sunk)}
+.exp[open] summary{background:var(--ink);color:#fff}
+.exp[open] summary .idx{background:var(--accent);color:#fff}
+.exp .idx{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+  background:var(--sunk);color:var(--muted);width:26px;height:26px;border-radius:5px;
+  display:grid;place-items:center;flex:none}
+.exp .ttl{font-family:Archivo,sans-serif;font-weight:600;flex:none;min-width:210px}
+.exp .hint{color:var(--muted);font-size:15.5px}
+.exp[open] summary .hint{color:#B9C4D2}
+.exp .detail{padding:14px 16px 16px 56px;font-size:17px;line-height:1.5}
+.exp .detail .fix{margin-top:9px;padding-left:12px;border-left:3px solid var(--ok);
+  color:var(--ink)}
+
+/* ---------- interactive: boundary chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.chip{font-family:Archivo,sans-serif;font-size:16px;font-weight:600;padding:9px 15px;
+  border-radius:7px;border:1.5px solid var(--rule-strong);background:var(--paper);
+  cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--ink)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.done{border-color:var(--rule);color:var(--faint)}
+#bslot{min-height:132px;background:var(--surface);border:1px solid var(--rule);
+  border-radius:9px;padding:18px 22px}
+#bslot .who{font-family:Archivo,sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:8px}
+#bslot .who.code{color:var(--ok)} #bslot .who.model{color:var(--accent-ink)}
+#bslot .why{font-size:19px;line-height:1.45;margin:0}
+
+/* ---------- interactive: cost calculator ---------- */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.ctl{margin-bottom:15px}
+.ctl label{display:flex;justify-content:space-between;font-family:Archivo,sans-serif;
+  font-size:14px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.ctl label b{font-family:"IBM Plex Mono",monospace;color:var(--ink);font-size:15px}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.readout{background:var(--slate);border-radius:10px;padding:20px 22px;color:var(--slate-ink)}
+.readout .row{display:flex;justify-content:space-between;align-items:baseline;
+  padding:9px 0;border-bottom:1px solid rgba(255,255,255,.11)}
+.readout .row:last-child{border-bottom:none}
+.readout .lbl{font-family:Archivo,sans-serif;font-size:14px;color:var(--slate-muted)}
+.readout .val{font-family:"IBM Plex Mono",monospace;font-size:23px;font-weight:600;color:#fff}
+.readout .val.big{font-size:31px}
+.readout .val.accent{color:#F0A18A}
+.verdict{margin-top:12px;font-size:16px;line-height:1.45;color:#C3D0E0;font-family:"Source Serif 4",serif}
+
+/* ---------- interactive: layer stack ---------- */
+.stack{display:flex;flex-direction:column-reverse;gap:5px}
+.layer{display:flex;align-items:center;gap:14px;padding:9px 16px;border-radius:7px;
+  background:var(--surface);border:1px solid var(--rule);cursor:pointer;transition:.15s}
+.layer:hover{border-color:var(--rule-strong);transform:translateX(3px)}
+.layer.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layer.hl{border-color:var(--accent);border-width:2px}
+.layer .no{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--faint);width:16px}
+.layer.active .no{color:#8FA3BC}
+.layer .nm{font-family:Archivo,sans-serif;font-weight:600;font-size:16px;min-width:150px}
+.layer .ds{font-size:15.5px;color:var(--muted)}
+.layer.active .ds{color:#B9C4D2}
+#lslot{margin-top:14px;background:var(--accent-soft);border-left:4px solid var(--accent);
+  border-radius:0 7px 7px 0;padding:14px 18px;font-size:17px;line-height:1.45;min-height:74px}
+#lslot .mod{font-family:"IBM Plex Mono",monospace;font-size:15px;color:var(--accent-ink);
+  font-weight:600;display:block;margin-bottom:5px}
+
+/* ---------- references ---------- */
+.refs{display:grid;gap:9px}
+.ref{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:11px 0;
+  border-bottom:1px solid var(--rule);font-size:16.5px;line-height:1.42}
+.ref:last-child{border-bottom:none}
+.ref .tag{font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:#fff;background:var(--muted);border-radius:4px;
+  padding:3px 8px;height:fit-content;text-align:center}
+.ref .tag.paper{background:var(--teal)} .ref .tag.doc{background:var(--gold)}
+.ref .tag.repo{background:var(--accent)} .ref .tag.book{background:var(--slate-2)}
+.ref a{color:var(--accent-ink);word-break:break-word}
+.ref .why{display:block;color:var(--muted);font-size:15px;margin-top:3px}
+
+/* ---------- chrome ---------- */
+#bar{position:fixed;left:0;bottom:0;height:3px;background:var(--accent);z-index:40;
+  transition:width .25s}
+#hud{position:fixed;right:16px;bottom:14px;z-index:40;font-family:Archivo,sans-serif;
+  font-size:13px;color:#8895A6;display:flex;gap:14px;align-items:center}
+#hud kbd{font-family:"IBM Plex Mono",monospace;background:#1A222C;color:#B9C4D2;
+  border-radius:4px;padding:2px 6px;font-size:11.5px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;z-index:50;
+  background:#0E141B;color:#C7D2E0;border-top:2px solid var(--accent);padding:18px 26px;
+  display:none;font-size:15.5px;line-height:1.55}
+#notes.on{display:block}
+#notes h5{font-family:Archivo,sans-serif;font-size:11.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:#7A8899;margin:0 0 8px}
+#notes b{color:#fff}
+#grid{position:fixed;inset:0;z-index:60;background:#0B0F14;overflow:auto;padding:26px;
+  display:none;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:14px;
+  align-content:start}
+#grid.on{display:grid}
+.thumb{background:var(--paper);border-radius:7px;padding:12px;cursor:pointer;
+  border:2px solid transparent;min-height:104px}
+.thumb:hover,.thumb.cur{border-color:var(--accent)}
+.thumb .tn{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--faint)}
+.thumb .tt{font-family:Archivo,sans-serif;font-size:13.5px;font-weight:600;color:var(--ink);
+  margin-top:5px;line-height:1.28}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* --- per-slide density adjustments -------------------------------------
+   Measured, not guessed: these two slides overflowed the 1280x720 stage by
+   33px and 25px respectively. A slide that overflows is silently cropped on
+   a projector, so the deck self-checks -- see the console helper at the
+   bottom of the script. --------------------------------------------------- */
+.slide.tight p{margin-bottom:10px;font-size:20.5px}
+.slide.tight .rule{margin:9px 0 15px}
+.slide.tight .ctl{margin-bottom:10px}
+.slide.tight .pull{margin:4px 0 0;padding:13px 20px}
+.slide.tight .pull p{font-size:18px}
+.slide.tight table{font-size:16.5px}
+.slide.tight table td{padding:6px 14px 6px 0}
+.slide.tight .sub{margin:-2px 0 12px}
+.slide.tight h2{font-size:34px}
+
+@media print{
+  html,body{overflow:visible;background:#fff;height:auto}
+  #stage{position:static;transform:none!important;width:100%;height:auto;box-shadow:none}
+  .slide{display:flex!important;position:relative;page-break-after:always;
+    height:190mm;animation:none}
+  .frag{opacity:1!important;filter:none!important}
+  .reveal-body{display:block!important}
+  .exp .detail{display:block!important}
+  #bar,#hud,#notes,#grid{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="stage" aria-live="polite"></div>
+<div id="bar"></div>
+<div id="hud">
+  <span id="pos" class="mono">1 / 1</span>
+  <span><kbd>←</kbd><kbd>→</kbd> move</span>
+  <span><kbd>S</kbd> notes</span>
+  <span><kbd>O</kbd> overview</span>
+  <span><kbd>F</kbd> full</span>
+</div>
+<div id="notes"><h5>Speaker notes</h5><div id="notesbody"></div></div>
+<div id="grid"></div>
+
+<script>
+/* =====================================================================
+   AI in Practice 2
+   T8 · Sovereign AI
+   Author: Subrat Panda · Plaksha University
+
+   Self-contained. Open in a browser and press F.
+     arrows / space  move      S  speaker notes
+     O  overview grid          F  full screen
+   Run overflowCheck() in the console before presenting.
+
+   Source: instructor/decks/src/T8.js  ·  Rebuild: python instructor/decks/build_html_decks.py
+   ===================================================================== */
+
+const AUTHOR = "Subrat Panda";
+
+/* Measured: Lab 14 and Lab 15 reference runs (instructor/MEASURED_RESULTS.md §7, §8). */
+const MODELS = [{"name": "Gemini 3.5 flash-lite (API)", "field": 0.93, "record": 0.625, "hi": 0.904, "p50": 1.3, "decode": null, "mem": null, "api": true}, {"name": "Gemma 4 E4B · NVFP4 · MLX", "field": 0.923, "record": 0.567, "hi": 0.875, "p50": 0.64, "decode": 187, "mem": 8.84}, {"name": "Qwen 3.5 4B · Q8_0", "field": 0.907, "record": 0.492, "hi": 0.846, "p50": 2.7, "decode": 30, "mem": 5.25}, {"name": "Qwen 3.5 9B · Q4_K_M", "field": 0.905, "record": 0.467, "hi": 0.853, "p50": 5.8, "decode": 27, "mem": 5.77}, {"name": "Qwen 3.5 4B · Q4_K_M", "field": 0.894, "record": 0.458, "hi": 0.86, "p50": 3.9, "decode": 46, "mem": 3.41}, {"name": "Qwen 2.5 14B · Q4_K_M", "field": 0.892, "record": 0.417, "hi": 0.89, "p50": 5.1, "decode": 13, "mem": 10.38}, {"name": "Llama 3.1 8B · Q4_K_M", "field": 0.845, "record": 0.292, "hi": 0.846, "p50": 3.2, "decode": 37, "mem": 5.92}, {"name": "Granite 4 3.4B · Q4_K_M", "field": 0.805, "record": 0.183, "hi": 0.706, "p50": 0.85, "decode": 118, "mem": 2.91}, {"name": "Gemma 4 E4B · GGUF · LM Studio", "field": 0.895, "record": 0.45, "hi": 0.831, "p50": 16.2, "decode": 37, "mem": null}];
+const CTX = [[4096, 3.18], [32768, 4.35], [131072, 8.54]];
+const PROOFS = [{"test": "DNS for an outside name", "result": "Temporary failure in name resolution", "verdict": "held"}, {"test": "A raw IP (8.8.8.8:53)", "result": "Network is unreachable", "verdict": "held"}, {"test": "import litellm, switch unset", "result": "logged: CONNECT raw.githubusercontent.com:443 — refused", "verdict": "caught"}, {"test": "Aurora pointed at Gemini, no key", "result": "503, and NO log line: it never tried. A proof that failed for the wrong reason", "verdict": "misleading"}, {"test": "Same, with a dummy key", "result": "logged: CONNECT generativelanguage.googleapis.com:443 — 403 in 0.0 s", "verdict": "caught"}, {"test": "A :cloud model through the gateway", "result": "LEFT THE MACHINE via Ollama: 'minimax-m2.5 was retired at 2026-07-31'. Nothing in the egress log", "verdict": "leaked"}];
+const KINDS = [{"kind": "single-hop", "n": 18, "api": 0.889, "local": 0.889}, {"kind": "archived-rule trap", "n": 3, "api": 0.833, "local": 0.833}, {"kind": "paraphrase", "n": 5, "api": 0.6, "local": 0.7}, {"kind": "aggregation", "n": 4, "api": 0.75, "local": 0.625}, {"kind": "multi-hop", "n": 10, "api": 0.65, "local": 0.3}];
+
+const SLIDES = [
+
+/* 1 */
+{ t:"Title", cls:"dark", html:`
+  <p class="eyebrow">AI in Practice 2 · Theory 8 · Week 4</p>
+  <div class="tick"></div>
+  <h1>Sovereign AI</h1>
+  <p style="font-size:24px;max-width:60ch;color:#B6C3D4;margin-top:6px">
+    Can it run with nothing leaving the building, and what does that cost? Measured on
+    your own Module 1 harness, not asserted.</p>
+  <div class="byline">
+    <div><b>${AUTHOR}</b>Plaksha University · MS in Artificial Intelligence</div>
+    <div style="text-align:right">90 minutes<br>
+      <span style="color:#7E94B4">Prepares you for Labs 14 and 15</span></div>
+  </div>`,
+  notes:`Every number: Module 1's Lab 1 extraction harness and Lab 4–5 RAG evaluation, unchanged, on an M4 Max
+  laptop with Ollama and LM Studio, against Module 1's Gemini baseline. Say early: a high-end laptop; theirs will differ.` },
+
+/* 2 */
+{ t:"The question", cls:"dark", html:`
+  <div class="tick" style="margin-top:56px"></div>
+  <p class="statement" style="font-size:40px">"Our customers' data may not leave India.<br>What can you run on our machines?"</p>
+  <p class="attrib">The sentence most Immersion partners will say to you in January, in some form. It is an
+    engineering question with a measured answer: what quality, what speed, what hardware, what proof.</p>`,
+  notes:`Ask: how many of you have been told this by a partner already?` },
+
+/* 3 */
+{ t:"Map", html:`
+  <h2>Where we are going</h2>
+  <div class="rule"></div>
+  <div class="grid3">
+    <div class="card"><h4>1 · Why</h4><p class="small" style="margin:0">DPDP, regulators, NDAs.</p></div>
+    <div class="card"><h4>2 · What is open</h4><p class="small" style="margin:0">Weights and licences.</p></div>
+    <div class="card"><h4>3–4 · The machine</h4><p class="small" style="margin:0">Quantisation; memory; context.</p></div>
+    <div class="card"><h4>5 · Serving</h4><p class="small" style="margin:0">Runtimes and the one endpoint.</p></div>
+    <div class="card"><h4>6 · Hidden costs</h4><p class="small" style="margin:0">Invisible reasoning; leaks.</p></div>
+    <div class="card"><h4>7 · Wins and losses</h4><p class="small" style="margin:0">Two tasks, measured.</p></div>
+  </div>
+  <p class="tiny" style="margin-top:14px">Full prose: <code>theory/T8-sovereign-ai.md</code></p>`,
+  notes:`60 seconds.` },
+
+/* 4 */
+{ t:"§1 Why", html:`
+  <p class="secnum mono" style="color:var(--accent)">01</p>
+  <h2>Why it matters here</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>Source</th><th>What it says, in short</th></tr>
+    <tr><td><b>DPDP Act 2023</b> (Rules notified Nov 2025, phased over 18 months)</td><td>transfer abroad allowed except to restricted countries; <b>stricter sectoral rules prevail</b>; up to ₹250 crore for failed safeguards</td></tr>
+    <tr><td><b>Sector regulators</b></td><td>RBI: payment data stored only in India (2018). IRDAI's 2023 cyber-security guidelines for insurers</td></tr>
+    <tr><td><b>NDAs</b></td><td>often: no third party at all, whatever the law allows</td></tr>
+  </table>
+  <p class="frag" style="margin-top:16px">Read the current text for the partner's sector. Not a summary, including this one.</p>`,
+  notes:`0–12 min. The point is not to become lawyers; it is to know which questions to ask the partner's lawyer.` },
+
+/* 5 */
+{ t:"§2 Licences", html:`
+  <p class="secnum mono" style="color:var(--accent)">02</p>
+  <h2>Open is not one thing</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>Model</th><th>Licence, read from the model (<code>ollama show --license</code>)</th></tr>
+    <tr><td>Granite 4 · Qwen 3.5 · Gemma 4 · Qwen 2.5</td><td><b>Apache 2.0</b>: use, modify, redistribute, commercially</td></tr>
+    <tr><td>Llama 3.1</td><td>Community Licence: over <b>700 million monthly active users</b> needs Meta's permission; "Built with Llama"; an acceptable-use policy</td></tr>
+  </table>
+  <p style="margin-top:16px">Indian-language models (AI4Bharat, Sarvam, BharatGen, …): check the licence, then <b>measure on the partner's own text</b>.</p>`,
+  notes:`12–22 min. Weights open, training data almost never. Ask: what would you tell a client building on the Llama licence?` },
+
+/* 6 */
+{ t:"§3 Quantisation", html:`
+  <p class="secnum mono" style="color:var(--accent)">03</p>
+  <h2>What 4-bit costs, measured</h2>
+  <p class="sub">Qwen 3.5 4B · same runtime · Module 1's 120-ticket test split</p>
+  <div class="rule"></div>
+  <table>
+    <tr><th></th><th class="n">Q4_K_M</th><th class="n">Q8_0</th></tr>
+    <tr><td>field / record accuracy</td><td class="n">0.894 / 0.458</td><td class="n">0.907 / 0.492</td></tr>
+    <tr><td>decode</td><td class="n">46 tok/s</td><td class="n">30 tok/s</td></tr>
+    <tr><td>resident memory</td><td class="n">3.41 GB</td><td class="n">5.25 GB</td></tr>
+  </table>
+  <div class="pull frag" style="margin-top:16px"><p>About a point, for 54% more memory and a third less speed. And record accuracy
+    on 120 tickets has a standard error of ~0.045: one run does not establish a 3-point difference.</p></div>`,
+  notes:`22–37 min. "4-bit costs nothing" is sometimes true. Measure it on your task.` },
+
+/* 7 */
+{ t:"§4 Arithmetic", html:`
+  <p class="secnum mono" style="color:var(--accent)">04</p>
+  <h2>The arithmetic, checked against the machine</h2>
+  <div class="rule"></div>
+  <pre>memory ≈ weights + KV cache
+weights  ≈ parameters × bits-per-weight / 8
+KV cache ≈ 2 × layers × kv_heads × head_dim × context × 2 bytes</pre>
+  <table style="margin-top:12px">
+    <tr><th>Model</th><th class="n">estimate</th><th class="n">resident</th></tr>
+    <tr><td>Llama 3.1 8B Q4_K_M</td><td class="n">5.94 GB</td><td class="n"><b>5.92 GB</b></td></tr>
+    <tr><td>Qwen 2.5 14B Q4_K_M</td><td class="n">10.56 GB</td><td class="n"><b>10.38 GB</b></td></tr>
+    <tr class="frag"><td>Qwen 3.5 9B Q4_K_M (hybrid attention)</td><td class="n">6.92 GB</td><td class="n"><b>5.77 GB</b></td></tr>
+  </table>`,
+  notes:`Within 2% for classic transformers. Qwen 3.5 keeps a KV cache in only some layers: the formula is a model of the machine; check it.` },
+
+/* 8 */
+{ t:"Context is memory", html:`
+  <h2>Context is memory</h2>
+  <p class="sub">Qwen 3.5 4B, resident memory by the context the runtime reserves. Click.</p>
+  <div class="rule"></div>
+  <div class="chips" id="ctx"></div>
+  <div class="readout" style="margin-top:14px;max-width:760px">
+    <div class="row"><span class="lbl">Resident memory</span><span class="val big accent" id="ctx_m">–</span></div>
+    <div class="row"><span class="lbl">vs the 4K load</span><span class="val" id="ctx_x">–</span></div>
+    <p class="verdict" id="ctx_v">–</p>
+  </div>`,
+  notes:`The reference laptop's Ollama had been set to 131K. A "3.4 GB model" took 8.5 GB. On an 8 GB laptop, that decides whether it runs.` },
+
+/* 9 */
+{ t:"§5 Serving", html:`
+  <p class="secnum mono" style="color:var(--accent)">05</p>
+  <h2>Serving stacks, and the one endpoint</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>Stack</th><th>For</th></tr>
+    <tr><td>Ollama</td><td>a laptop, a small server; a model library</td></tr>
+    <tr><td>LM Studio</td><td>a laptop, with a GUI</td></tr>
+    <tr><td>llama.cpp</td><td>the engine under much of it; maximum control</td></tr>
+    <tr><td>vLLM</td><td>a GPU server, many users: continuous batching</td></tr>
+  </table>
+  <div class="pull frag" style="margin-top:16px"><p>All speak <b>OpenAI's chat-completions shape</b>. Module 1's harness moved
+    between runtimes with one string changed. That is the portability layer.</p></div>`,
+  notes:`52–62 min.` },
+
+/* 10 */
+{ t:"Same name", html:`
+  <h2>Same name, different artefact</h2>
+  <p class="sub">"Gemma 4 E4B", the same harness, two runtimes</p>
+  <div class="rule"></div>
+  <table>
+    <tr><th></th><th class="n">Ollama · NVFP4 · MLX</th><th class="n">LM Studio · GGUF</th></tr>
+    <tr><td>field / record</td><td class="n">0.923 / 0.567</td><td class="n">0.895 / 0.450</td></tr>
+    <tr><td>per ticket (p50)</td><td class="n"><b>0.64 s</b></td><td class="n"><b>16 s</b></td></tr>
+    <tr><td>decode</td><td class="n">187 tok/s</td><td class="n">37 tok/s</td></tr>
+  </table>
+  <p class="frag" style="margin-top:16px">The endpoint is portable. The numbers are not. Report weights, format, runtime and machine: always.</p>`,
+  notes:`LM Studio's build also wrote its reasoning into the visible answer, ~370 tokens per extraction.` },
+
+/* 11 */
+{ t:"The table", cls:"tight", html:`
+  <h2>Quality against speed, on one laptop</h2>
+  <p class="sub">Module 1 Lab 1, 120 tickets · bubble area = resident memory · click a model</p>
+  <div class="rule"></div>
+  <div class="calc">
+    <svg id="mchart" viewBox="0 0 520 280" style="width:100%;height:280px"></svg>
+    <div class="readout">
+      <div class="row"><span class="lbl">Model</span><span class="val" id="m_n" style="font-size:15px">click one</span></div>
+      <div class="row"><span class="lbl">field / record</span><span class="val" id="m_f">–</span></div>
+      <div class="row"><span class="lbl">Hinglish field</span><span class="val" id="m_h">–</span></div>
+      <div class="row"><span class="lbl">per ticket · decode</span><span class="val" id="m_p">–</span></div>
+      <div class="row"><span class="lbl">resident</span><span class="val" id="m_m">–</span></div>
+    </div>
+  </div>`,
+  notes:`Point out: the best local model is also among the fastest; the 14B sits below a 4B of a newer generation;
+  the API is the dashed line. Then ask which one they would ship to an 8 GB laptop.` },
+
+/* 12 */
+{ t:"§6 Hidden costs", cls:"dark", html:`
+  <p class="secnum mono">06</p>
+  <h2 style="font-size:44px">Hidden costs</h2>
+  <p style="font-size:22px;max-width:52ch;margin-top:10px">Reasoning you cannot see. Models that are not local. Libraries that phone home.</p>`,
+  notes:`62–75 min.` },
+
+/* 13 */
+{ t:"Invisible reasoning", html:`
+  <h2>1 h 46 min, 0 errors, every answer blank</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div>
+      <p>Qwen 3.5 4B through Module 1's <b>unchanged</b> harness, reasoning left on (the runtime's default).</p>
+      <div class="readout">
+        <div class="row"><span class="lbl">errors</span><span class="val">0</span></div>
+        <div class="row"><span class="lbl">schema validity</span><span class="val">1.000</span></div>
+        <div class="row"><span class="lbl">records with any answer</span><span class="val big accent">0 of 120</span></div>
+      </div>
+    </div>
+    <div class="frag">
+      <p class="small">The model spent its 2,048-token budget thinking and returned empty text. The harness "repaired" twice,
+        then filed a blank. Only field accuracy (0.624, a blank's score) showed it.</p>
+      <p class="small">A trivial request: <b>174</b> output tokens with reasoning, <b>6</b> without. Off is spelled per runtime:
+        Ollama <code>think: false</code>; LM Studio <code>reasoning_effort: "none"</code>.</p>
+    </div>
+  </div>`,
+  notes:`Module 1's lesson about Gemini's billed-but-invisible thinking tokens, on your own laptop, and worse:
+  the whole run produced nothing, and the report said it was fine.` },
+
+/* 14 */
+{ t:"Proving the air gap", cls:"tight", html:`
+  <h2>"Nothing leaves": six attempts to prove it</h2>
+  <p class="sub">Aurora on an internal network; a gateway to the runtime; a logger that refuses every outbound attempt. Click each.</p>
+  <div class="rule"></div>
+  <div class="chips" id="proofs"></div>
+  <div id="pslot" class="card" style="min-height:120px"><p class="small" style="margin:0">Each test tries to break the seal.</p></div>`,
+  notes:`Walk them in order. The fourth is the teaching moment: a "passing" test that proved nothing. The sixth is the
+  finding: the containers were sealed; the runtime on the host was not.` },
+
+/* 15 */
+{ t:"The seal ends at the runtime", html:`
+  <h2>The seal ends at the runtime</h2>
+  <div class="rule"></div>
+  <pre>aurora (sealed) ──► gateway ──► Ollama on the host ──► ollama.com
+                    the one allowed door       ▲ your laptop's internet</pre>
+  <p style="margin-top:14px">A <code>:cloud</code> model in a local runtime is a remote API with a local name. The reference laptop had two.</p>
+  <div class="pull frag" style="margin-top:14px"><p>Closing it is the runtime's job: <code>OLLAMA_NO_CLOUD</code>. On a partner's server,
+    list <b>every process that can reach the network</b>, not only the containers you wrote.</p></div>`,
+  notes:`Also from the egress log: import litellm fetches a price list from GitHub unless LITELLM_LOCAL_MODEL_COST_MAP=True.
+  "Zero external calls" is a claim you prove with a log.` },
+
+/* 16 */
+{ t:"§7 When local", cls:"dark", html:`
+  <p class="secnum mono">07</p>
+  <h2 style="font-size:44px">When local wins, when it loses</h2>
+  <p style="font-size:22px;max-width:52ch;margin-top:10px">Two tasks, the same laptop, graded the same way.</p>`,
+  notes:`75–87 min.` },
+
+/* 17 */
+{ t:"RAG sealed vs API", html:`
+  <h2>Question answering, sealed vs API</h2>
+  <p class="sub">Module 1's RAG evaluation, 45 golden questions, one judge</p>
+  <div class="rule"></div>
+  <div class="grid2">
+    <table>
+      <tr><th></th><th class="n">API</th><th class="n">sealed</th></tr>
+      <tr><td>correctness</td><td class="n">0.775</td><td class="n"><b>0.688</b></td></tr>
+      <tr><td>faithfulness</td><td class="n">0.933</td><td class="n"><b>0.956</b></td></tr>
+      <tr><td>answerable declined</td><td class="n">3</td><td class="n"><b>7</b></td></tr>
+      <tr><td>p50 per question</td><td class="n">4.2 s</td><td class="n">4.5 s</td></tr>
+    </table>
+    <div id="kinds"></div>
+  </div>
+  <p class="tiny frag" style="margin-top:10px">Per question: local worse on 8, better on 1, tied on 31; sign test p = 0.039.
+    The API arm reproduced Module 1's published numbers exactly.</p>`,
+  notes:`More faithful and more cautious: it says less, and what it says is supported. Multi-hop is where it loses.` },
+
+/* 18 */
+{ t:"Wins and losses", html:`
+  <h2>Where local wins, and where it loses</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th></th><th>Local wins</th><th>Local loses</th></tr>
+    <tr><td><b>Quality</b></td><td>narrow tasks: extraction within a point of the API</td><td>combining facts: multi-hop 0.650 → 0.300; small models on Hinglish</td></tr>
+    <tr><td><b>Cost</b></td><td>high, steady volume (API: $19/day for 2,000 questions)</td><td>low or spiky volume: capital, power, a person</td></tr>
+    <tr><td><b>Latency</b></td><td>a small model on good hardware beat the API</td><td>under concurrency: 4 clients cut 600 → 385 questions/h</td></tr>
+    <tr><td><b>Operations</b></td><td>no vendor can retire your model</td><td>you own updates, capacity, and the proof of the seal</td></tr>
+  </table>`,
+  notes:`The partner gets a measured answer, not a slogan.` },
+
+/* 19 */
+{ t:"This week", html:`
+  <h2>This week</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div class="card"><h4>Lab 14 · Go local</h4><ul>
+      <li>Three models sized to your RAM</li>
+      <li>The speed sheet; the arithmetic checked</li>
+      <li>Module 1's harness, unchanged, on each</li>
+      <li>The thinking failure, seen once</li>
+      <li>A quantisation pair; a second runtime</li></ul></div>
+    <div class="card"><h4>Lab 15 · The air-gapped stack</h4><ul>
+      <li>Aurora in compose, one door in, one out</li>
+      <li>Four proofs, each shown failing first</li>
+      <li>The quality delta, one judge</li>
+      <li>A sizing sheet for 2,000 questions a day</li></ul></div>
+  </div>
+  <p class="frag" style="margin-top:16px"><b>At home, before Lab 14:</b> Ollama; models for <i>your</i> RAM; Lab 15's images built.</p>`,
+  notes:`87–90 min.` },
+
+/* 20 */
+{ t:"Reading", html:`
+  <h2>Reading</h2>
+  <div class="rule"></div>
+  <div class="refs">
+    <div class="ref"><span class="tag doc">law</span><div>The DPDP Act 2023 and DPDP Rules 2025<span class="why">§16 on transfers, §8 on safeguards.</span></div></div>
+    <div class="ref"><span class="tag doc">regulator</span><div>RBI's 2018 payment-data directive; IRDAI's 2023 cyber-security guidelines<span class="why">Your partner's sector.</span></div></div>
+    <div class="ref"><span class="tag paper">paper</span><div>Dettmers et al. (2023), <i>QLoRA</i><span class="why">The part on 4-bit NormalFloat.</span></div></div>
+    <div class="ref"><span class="tag paper">paper</span><div>Kwon et al. (2023), <i>PagedAttention</i> (vLLM)<span class="why">Why the KV cache is the thing to manage.</span></div></div>
+  </div>`,
+  notes:`` },
+
+/* 21 */
+{ t:"Check yourself", html:`
+  <h2>Check yourself</h2>
+  <div class="rule"></div>
+  <div class="body-scroll" id="quiz"></div>`,
+  notes:`Use two as cold calls.` },
+
+];
+
+const QUIZ = [
+  {q:"A partner says any API is fine if it is hosted in India. What must you find out first?",
+   a:"Which sectoral rules apply (they prevail over the DPDP Act's transfer rule), what the NDA says about third parties, and whether 'hosted in India' covers logs, backups and support access."},
+  {q:"8B parameters at Q4_K_M: estimate the weights. What else decides whether it fits in 16 GB?",
+   a:"8 × 4.85 / 8 ≈ 4.9 GB. Plus the KV cache, set by the context the runtime reserves (1 GB at 8K for this size, far more at 128K), and everything else running."},
+  {q:"A 3.4 GB model takes 8.5 GB. Likely cause, and fix?",
+   a:"The runtime reserved a huge context (131K on the reference laptop), so the KV cache dominates. Set the context you need."},
+  {q:"4-bit scores 0.894, 8-bit 0.907, on 120 tickets. Is 8-bit better?",
+   a:"Probably slightly, but one run on 120 items does not establish it. Compare ticket by ticket (a sign test), or run more data, before paying 54% more memory."},
+  {q:"The harness reports 0 errors, schema validity 1.000, and every answer is blank. How?",
+   a:"A reasoning model spent its token budget thinking and returned empty text; the extractor caught its own failure and filed blank records. Check field accuracy and needs_review."},
+  {q:"How would you prove a stack made no external calls?",
+   a:"Network isolation (so nothing could leave), a logging proxy (so you see who tried), each test first shown failing, and the runtime checked too: a :cloud model leaked through the allowed door."},
+];
+
+function mountAll(){ mountCtx(); mountChart(); mountProofs(); mountKinds();
+  const q=document.getElementById('quiz'); if(q) q.innerHTML=quizList(QUIZ); }
+
+function mountCtx(){
+  const box=document.getElementById('ctx'); if(!box) return;
+  box.innerHTML=CTX.map((c,n)=>`<span class="chip" data-n="${n}">${(c[0]/1024).toFixed(0)}K context</span>`).join('');
+  const show=n=>{ const [c,m]=CTX[n];
+    box.querySelectorAll('.chip').forEach((ch,i)=>ch.classList.toggle('active',i===n));
+    document.getElementById('ctx_m').textContent=m.toFixed(2)+' GB';
+    document.getElementById('ctx_x').textContent=(m/CTX[0][1]).toFixed(1)+'×';
+    document.getElementById('ctx_v').textContent= c>=131072 ? 'The reference laptop\'s default. On an 8 GB machine: swapping, or not loading at all.'
+      : c>=32768 ? 'Long documents need it; ticket extraction does not.' : 'Enough for a ticket and its instructions.'; };
+  box.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>show(+ch.dataset.n));
+  show(0);
+}
+
+function mountChart(){
+  const svg=document.getElementById('mchart'); if(!svg) return;
+  const W=520,H=280,L=48,R=12,T=12,B=34;
+  const xs=v=>L+(W-L-R)*(Math.log10(v)-Math.log10(0.4))/(Math.log10(20)-Math.log10(0.4));
+  const ys=v=>T+(H-T-B)*(1-(v-0.78)/(0.95-0.78));
+  const api=MODELS.find(m=>m.api);
+  let h=`<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}" fill="#F1F3F6"/>
+    <line x1="${L}" x2="${W-R}" y1="${ys(api.field)}" y2="${ys(api.field)}" stroke="#1D5E5C" stroke-dasharray="5 4"/>
+    <text x="${W-R-4}" y="${ys(api.field)-6}" text-anchor="end" font-size="12" fill="#1D5E5C" font-family="Archivo">API · 0.930</text>`;
+  [0.5,1,2,5,10,20].forEach(v=>h+=`<text x="${xs(v)}" y="${H-12}" text-anchor="middle" font-size="11" fill="#626A78" font-family="IBM Plex Mono">${v}s</text>`);
+  [0.8,0.85,0.9,0.95].forEach(v=>h+=`<text x="${L-6}" y="${ys(v)+4}" text-anchor="end" font-size="11" fill="#626A78" font-family="IBM Plex Mono">${v}</text>`);
+  MODELS.forEach((m,n)=>{ const r=m.mem?4+Math.sqrt(m.mem)*3:7;
+    h+=`<circle data-n="${n}" cx="${xs(m.p50)}" cy="${ys(m.field)}" r="${r}" fill="${m.api?'#1D5E5C':'#AE4224'}" fill-opacity="0.75" stroke="#14161B" stroke-width="1" style="cursor:pointer"/>`; });
+  svg.innerHTML=h;
+  svg.querySelectorAll('circle').forEach(c=>c.onclick=()=>{ const m=MODELS[+c.dataset.n];
+    svg.querySelectorAll('circle').forEach(x=>x.setAttribute('stroke-width','1')); c.setAttribute('stroke-width','3');
+    document.getElementById('m_n').textContent=m.name;
+    document.getElementById('m_f').textContent=m.field.toFixed(3)+' / '+m.record.toFixed(3);
+    document.getElementById('m_h').textContent=m.hi.toFixed(3);
+    document.getElementById('m_p').textContent=m.p50+' s · '+(m.decode?m.decode+' tok/s':'—');
+    document.getElementById('m_m').textContent=m.mem?m.mem+' GB':'—'; });
+}
+
+function mountProofs(){
+  const box=document.getElementById('proofs'), slot=document.getElementById('pslot'); if(!box) return;
+  box.innerHTML=PROOFS.map((p,n)=>`<span class="chip" data-n="${n}">${n+1} · ${p.test}</span>`).join('');
+  const col={held:'var(--ok)',caught:'var(--ok)',misleading:'var(--accent-ink)',leaked:'var(--accent-ink)'};
+  box.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{
+    box.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); ch.classList.add('active','done');
+    const p=PROOFS[+ch.dataset.n];
+    slot.innerHTML=`<h4>${p.test}</h4><p style="margin:0 0 6px;font-size:18px"><b style="color:${col[p.verdict]}">${p.verdict.toUpperCase()}</b></p>
+      <p style="margin:0;font-size:18px">${p.result}</p>`; });
+}
+
+function mountKinds(){
+  const el=document.getElementById('kinds'); if(!el) return;
+  el.innerHTML=KINDS.map(k=>`<div style="margin:6px 0"><div style="font-family:Archivo,sans-serif;font-weight:600;font-size:15px">${k.kind} <span class="tiny">n=${k.n}</span></div>
+    <div style="display:grid;grid-template-columns:52px 1fr 48px;gap:6px;align-items:center;font-size:13px">
+      <span>API</span><div style="background:var(--surface);height:12px;border-radius:3px"><div style="width:${k.api*100}%;height:100%;background:var(--teal);border-radius:3px"></div></div><span class="mono">${k.api.toFixed(2)}</span>
+      <span>sealed</span><div style="background:var(--surface);height:12px;border-radius:3px"><div style="width:${k.local*100}%;height:100%;background:var(--accent);border-radius:3px"></div></div><span class="mono">${k.local.toFixed(2)}</span>
+    </div></div>`).join('');
+}
+
+/* ===================== engine ======================================= */
+const stage=document.getElementById('stage'), bar=document.getElementById('bar'),
+      pos=document.getElementById('pos'), notes=document.getElementById('notes'),
+      notesBody=document.getElementById('notesbody'), grid=document.getElementById('grid');
+let i=0, frag=0, fragEls=[];
+
+function fit(){
+  const s=Math.min(innerWidth/1280, innerHeight/720)*0.94;
+  stage.style.transform=`translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize',fit);
+
+function build(){
+  stage.innerHTML = SLIDES.map((s,n)=>
+    `<section class="slide ${s.cls||''}" data-n="${n}">${s.html}</section>`).join('');
+  grid.innerHTML = SLIDES.map((s,n)=>
+    `<div class="thumb" data-go="${n}"><div class="tn">${String(n+1).padStart(2,'0')}</div>
+     <div class="tt">${s.t}</div></div>`).join('');
+  grid.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>{go(+el.dataset.go);toggleGrid(false);});
+  mountReveals(); if (typeof mountAll === 'function') mountAll();
+}
+
+function go(n,f){
+  i=Math.max(0,Math.min(SLIDES.length-1,n));
+  stage.querySelectorAll('.slide').forEach(el=>el.classList.toggle('on',+el.dataset.n===i));
+  const cur=stage.querySelector('.slide.on');
+  fragEls=[...cur.querySelectorAll('.frag')];
+  frag = f==='end' ? fragEls.length : 0;
+  paint();
+  notesBody.innerHTML = SLIDES[i].notes || '<i style="color:#66738a">No notes for this slide.</i>';
+  pos.textContent=`${i+1} / ${SLIDES.length}`;
+  bar.style.width=`${((i+1)/SLIDES.length)*100}%`;
+  grid.querySelectorAll('.thumb').forEach((t,n)=>t.classList.toggle('cur',n===i));
+  location.hash=i+1;
+}
+function paint(){ fragEls.forEach((el,n)=>el.classList.toggle('show',n<frag)); }
+function next(){ if(frag<fragEls.length){frag++;paint();} else if(i<SLIDES.length-1) go(i+1); }
+function prev(){ if(frag>0){frag--;paint();} else if(i>0) go(i-1,'end'); }
+function toggleGrid(on){ grid.classList.toggle('on', on===undefined?!grid.classList.contains('on'):on); }
+
+addEventListener('keydown',e=>{
+  if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const k=e.key.toLowerCase();
+  if(k==='arrowright'||k===' '||k==='pagedown'){e.preventDefault();next();}
+  else if(k==='arrowleft'||k==='pageup'){e.preventDefault();prev();}
+  else if(k==='home')go(0); else if(k==='end')go(SLIDES.length-1);
+  else if(k==='s'){notes.classList.toggle('on');}
+  else if(k==='o'){toggleGrid();}
+  else if(k==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  else if(k==='escape'){toggleGrid(false);notes.classList.remove('on');}
+});
+
+
+/* Generic: any <button data-reveal="id"> toggles <div id="id" class="reveal-body">. */
+function mountReveals(){
+  document.querySelectorAll('[data-reveal]').forEach(btn=>btn.onclick=()=>{
+    const body=document.getElementById(btn.dataset.reveal);
+    body.classList.toggle('open');
+    btn.textContent = body.classList.contains('open') ? 'Hide the answer' : 'Reveal the answer';
+  });
+}
+
+/* Generic: expandable rows. Each item {n,t,s,d,fix}. */
+function expList(items){
+  return items.map(f=>`
+    <div class="exp"><details><summary>
+      <span class="idx">${f.n}</span><span class="ttl">${f.t}</span>
+      <span class="hint">${f.s}</span></summary>
+      <div class="detail">${f.d}${f.fix?`<div class="fix"><b>${f.fixLabel||'Response'}:</b> ${f.fix}</div>`:''}</div>
+    </details></div>`).join('');
+}
+
+/* Generic: hidden-answer question list. Each item {q,a}. */
+function quizList(items){
+  return items.map((q,n)=>`
+    <div class="exp"><details><summary>
+      <span class="idx">${n+1}</span><span class="hint" style="color:var(--ink)">${q.q}</span>
+      </summary><div class="detail" style="padding-left:56px">${q.a}</div></details></div>`).join('');
+}
+
+/* Author helper: run overflowCheck() in the console before presenting.
+   A slide that overflows the 1280x720 stage is cropped on a projector and you
+   will not notice until you are standing in front of the room. */
+window.overflowCheck=()=>{
+  const bad=[];
+  document.querySelectorAll('.slide').forEach((el,n)=>{
+    const was=el.classList.contains('on'); el.classList.add('on');
+    const over=el.scrollHeight-el.clientHeight;
+    if(over>2) bad.push(`slide ${n+1} "${SLIDES[n].t}" overflows by ${over}px`);
+    if(!was) el.classList.remove('on');
+  });
+  console.log(bad.length?bad.join('\n'):'All slides fit the stage.');
+  return bad;
+};
+
+build(); fit();
+go(location.hash ? Math.max(0,parseInt(location.hash.slice(1),10)-1) : 0);
+</script>
+</body>
+</html>

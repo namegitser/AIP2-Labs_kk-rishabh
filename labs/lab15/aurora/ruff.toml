@@ -1,0 +1,9 @@
+# This folder is Module 1's reference code, vendored for Lab 15 and kept as it was
+# (only import paths changed, each marked `# Lab 15`). It predates the course's lint
+# rules, so two of them are relaxed here, and only here. Your own code is not affected.
+[lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = [
+    "E741",   # ambiguous variable name `l` -- Module 1's style
+    "F401",   # imports Module 1 kept for its other labs
+]

@@ -1,0 +1,122 @@
+# Lab 15 -- Aurora with no way out.  PROVIDED.
+#
+#   docker compose -f labs/lab15/compose.airgap.yaml up -d --build
+#   docker compose -f labs/lab15/compose.airgap.yaml down
+#
+#   you ──► gateway :18100 ──► aurora :8000            (the only way in)
+#            aurora ──► gateway :11434 ──► Ollama on the host   (the only way out)
+#            aurora ──► egress :18888 ──► nothing (every attempt logged, refused)
+#
+# aurora and egress sit on `airgap`, an INTERNAL network: no route to anything
+# outside it. The gateway is the one container on both networks, and its nginx
+# forwards exactly two things. Models are chosen here, not in code.
+name: aip2-airgap
+
+services:
+  aurora:
+    build: {context: ., dockerfile: aurora/Dockerfile}
+    image: aip2-aurora:airgap
+    networks: [airgap]
+    environment:
+      AIP_MODEL_SMALL: ${AIRGAP_SMALL:-ollama/gemma4:e4b-mlx}
+      AIP_MODEL_MAIN: ${AIRGAP_MAIN:-ollama/gemma4:e4b-mlx}
+      AIP_MODEL_LARGE: ${AIRGAP_LARGE:-ollama/gemma4:e4b-mlx}
+      AIP_MODEL_EMBED: ${AIRGAP_EMBED:-ollama/nomic-embed-text}
+      OLLAMA_API_BASE: http://gateway:11434
+      # Module 1's LLM-call cache lives in the `cache` volume and survives restarts.
+      # Keep it for service; set AIRGAP_CACHE=0 when you MEASURE (load_ask.py).
+      AIP_CACHE: ${AIRGAP_CACHE:-1}
+      # Every library that honours these asks the tattletale first.
+      HTTP_PROXY: http://egress:18888
+      HTTPS_PROXY: http://egress:18888
+      NO_PROXY: gateway,localhost,127.0.0.1
+    volumes: [cache:/cache, traces:/traces]
+    depends_on: [gateway, egress]
+
+  egress:
+    image: aip2-aurora:airgap
+    networks: [airgap]
+    command: ["python", "egress_log.py", "--port", "18888", "--log", "/traces/egress.jsonl"]
+    healthcheck: {disable: true}     # the image's check is Aurora's, not this service's
+    volumes: [traces:/traces]
+
+  # ---- evaluation (profile `eval`): run one at a time with `docker compose run --rm`.
+  eval-local:              # answers INSIDE the air gap, with the same models as aurora
+    profiles: [eval]
+    healthcheck: {disable: true}
+    build: {context: ., dockerfile: aurora/Dockerfile, target: eval}
+    image: aip2-aurora:eval
+    networks: [airgap]
+    environment:
+      AIP_MODEL_SMALL: ${AIRGAP_SMALL:-ollama/gemma4:e4b-mlx}
+      AIP_MODEL_MAIN: ${AIRGAP_MAIN:-ollama/gemma4:e4b-mlx}
+      AIP_MODEL_LARGE: ${AIRGAP_LARGE:-ollama/gemma4:e4b-mlx}
+      AIP_MODEL_EMBED: ${AIRGAP_EMBED:-ollama/nomic-embed-text}
+      OLLAMA_API_BASE: http://gateway:11434
+      HTTP_PROXY: http://egress:18888
+      HTTPS_PROXY: http://egress:18888
+      NO_PROXY: gateway,localhost,127.0.0.1
+      AIP_CACHE: "0"
+    volumes: [results:/results, traces:/traces]
+    command: ["python", "evaluate.py", "answer", "--tag", "local", "--out", "/results/answers_local.json"]
+
+  eval-api:                # the same code on Module 1's API profile, on an open network
+    profiles: [eval]
+    healthcheck: {disable: true}
+    image: aip2-aurora:eval
+    networks: [outside]
+    environment:
+      AIP_PROFILE: gemini
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AIP_CACHE: "0"
+    volumes: [results:/results]
+    command: ["python", "evaluate.py", "answer", "--tag", "api", "--out", "/results/answers_api.json"]
+
+  eval-judge:              # grading: deliberately OUTSIDE the air gap, one judge for every arm
+    profiles: [eval]
+    healthcheck: {disable: true}
+    image: aip2-aurora:eval
+    networks: [outside]
+    environment:
+      AIP_JUDGE: ${AIP_JUDGE:-gemini/gemini-3.5-flash}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AIP_CACHE: "0"
+    volumes: [results:/results]
+    command: ["python", "evaluate.py", "judge", "--in", "/results/answers_local.json", "/results/answers_api.json"]
+
+  gateway:
+    image: nginx:1.29-alpine
+    networks: [airgap, outside]
+    ports: ["18100:8000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    configs:
+      - source: gateway_conf
+        target: /etc/nginx/conf.d/default.conf
+
+networks:
+  airgap: {internal: true}
+  outside: {}
+
+volumes:
+  cache: {}
+  traces: {}
+  results: {}
+
+configs:
+  gateway_conf:
+    content: |
+      # Resolve names when a request arrives, through Docker's DNS, so the gateway
+      # starts whatever order the containers come up in.
+      resolver 127.0.0.11 valid=10s;
+      # In: the only way to reach Aurora.
+      server {
+          listen 8000;
+          set $$aurora aurora:8000;      # $$: compose would substitute a single $
+          location / { proxy_pass http://$$aurora; proxy_read_timeout 600s; }
+      }
+      # Out: the only place Aurora may go -- the model runtime on the host.
+      server {
+          listen 11434;
+          location / { proxy_pass http://host.docker.internal:11434; proxy_read_timeout 600s;
+                       proxy_buffering off; }
+      }

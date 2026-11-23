@@ -1,0 +1,9 @@
+*
+!aurora/requirements.txt
+!aurora/aip/**
+!aurora/aurora_ref/**
+!aurora/data/corpus/**
+!egress_log.py
+!aurora/evaluate.py
+!aurora/data/eval/**
+**/__pycache__
