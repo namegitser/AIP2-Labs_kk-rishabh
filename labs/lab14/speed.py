@@ -148,7 +148,7 @@ def main() -> None:
            "load_s_first": round(warm["load_s"], 2), "cold_wall_s": round(warm["wall_s"], 2),
            **med, "out_tokens": runs[-1]["out_tokens"], "runs": a.runs}
     if not a.lmstudio:
-        ps = [m for m in get(f"{OLLAMA}/api/ps").get("models", []) if m["name"] == a.model or m["model"] == a.model]
+        ps = [m for m in get(f"{OLLAMA}/api/ps").get("models", []) if m["name"] == a.model or m["model"] == a.model or m["name"].startswith(f"{a.model}:")]
         if ps:
             out["resident_gb"] = round(ps[0]["size"] / 1e9, 2)
             out["on_gpu_gb"] = round(ps[0].get("size_vram", 0) / 1e9, 2)

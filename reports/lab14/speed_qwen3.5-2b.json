@@ -1,0 +1,22 @@
+﻿{
+ "model": "qwen3.5:2b",
+ "runtime": "ollama",
+ "ctx": 8192,
+ "load_s_first": 16.79,
+ "cold_wall_s": 37.34,
+ "ttft_s": 5.8,
+ "prefill_tps": 25.77,
+ "decode_tps": 6.81,
+ "wall_s": 20.97,
+ "out_tokens": 90,
+ "runs": 5,
+ "resident_gb": 2.49,
+ "on_gpu_gb": 0.0,
+ "estimate": {
+  "params_b": 1.88,
+  "quant": "Q8_0",
+  "weights_gb_est": 2.0,
+  "kv_gb_est": 0.4,
+  "note": ""
+ }
+}

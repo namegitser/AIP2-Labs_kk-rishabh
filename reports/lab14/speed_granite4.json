@@ -1,0 +1,22 @@
+{
+ "model": "granite4",
+ "runtime": "ollama",
+ "ctx": 8192,
+ "load_s_first": 20.5,
+ "cold_wall_s": 37.76,
+ "ttft_s": 5.01,
+ "prefill_tps": 23.91,
+ "decode_tps": 7.17,
+ "wall_s": 16.95,
+ "out_tokens": 71,
+ "runs": 5,
+ "resident_gb": 2.94,
+ "on_gpu_gb": 0.0,
+ "estimate": {
+  "params_b": 3.4,
+  "quant": "Q4_K_M",
+  "weights_gb_est": 2.06,
+  "kv_gb_est": 0.67,
+  "note": ""
+ }
+}

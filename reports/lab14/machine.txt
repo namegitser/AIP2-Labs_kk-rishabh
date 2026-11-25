@@ -1,0 +1,11 @@
+Host Machine Specs:
+CPU: Intel(R) Core(TM) i5-8265U CPU @ 1.60GHz (4 cores, 8 logical processors)
+RAM: 12 GB (12,352,908 KB Total Visible Memory)
+GPU: Intel(R) UHD Graphics 620 (Integrated, CPU-bound execution)
+OS: Microsoft Windows 10 Home Single Language (64-bit)
+Inference Runtime: Ollama 0.40.17 (native Windows)
+Models pulled:
+- granite4:latest (2.1 GB)
+- qwen3.5:2b-q4_K_M (1.9 GB)
+- qwen3.5:2b (2.7 GB)
+- qwen3.5:4b (3.3 GB)

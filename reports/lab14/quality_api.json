@@ -1,0 +1,44 @@
+{
+ "options": {},
+ "model": "gemini/gemini-3.5-flash-lite",
+ "split": "test",
+ "extractor": "labs.lab1.extract",
+ "all": {
+  "n": 120,
+  "errors": 0,
+  "needs_review": 28,
+  "field_accuracy": 0.909,
+  "record_accuracy": 0.483,
+  "schema_valid": 1.0
+ },
+ "en": {
+  "n": 103,
+  "errors": 0,
+  "needs_review": 24,
+  "field_accuracy": 0.913,
+  "record_accuracy": 0.476,
+  "schema_valid": 1.0
+ },
+ "hi-en": {
+  "n": 17,
+  "errors": 0,
+  "needs_review": 4,
+  "field_accuracy": 0.89,
+  "record_accuracy": 0.529,
+  "schema_valid": 1.0
+ },
+ "per_field": {
+  "category": 0.9,
+  "contains_pii": 1.0,
+  "escalate": 0.9,
+  "language": 1.0,
+  "policy_number": 1.0,
+  "product": 1.0,
+  "sentiment": 0.858,
+  "urgency": 0.617
+ },
+ "p50_ms": 1079,
+ "p95_ms": 60523,
+ "wall_s": 449.2,
+ "workers": 4
+}
