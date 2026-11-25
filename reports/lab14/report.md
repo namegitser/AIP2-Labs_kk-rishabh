@@ -15,8 +15,10 @@ Hinglish rows are based on 4 tickets in local runs and 17 in the API run.
 | Ollama / `qwen3.5:2b` Q8 | 8192 | **0.859 / 0.854 / 0.906** | 0.375 | 1.000 | 1 | 38.609 s | 6.81 tok/s | 2.49 GB |
 | Ollama / `qwen3.5:4b` Q4 | 8192 | **0.866 / 0.875 / 0.781** | 0.425 | 1.000 | 20 | 50.843 s | 5.14 tok/s | 3.38 GB |
 
-No quality file was produced for `granite4`; its speed result remains an honest
-negative coverage gap. No LM Studio run was available on this machine.
+No quality file was produced for `granite4` on this machine. On KK's second
+machine (i5-1240P, 7.6 GiB WSL2, CPU-only, `kk_results/`) granite4 scored
+**0.775 / 0.788 / 0.656** field, 0.150 record, 4 needs_review on 40 tickets at
+9.88 tok/s decode — the weakest local model measured. No LM Studio run was available on this machine.
 
 ## Arithmetic and context
 

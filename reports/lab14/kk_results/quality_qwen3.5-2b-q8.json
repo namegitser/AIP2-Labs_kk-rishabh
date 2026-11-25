@@ -1,0 +1,47 @@
+{
+ "options": {
+  "think": false,
+  "num_ctx": 8192
+ },
+ "model": "ollama/qwen3.5:2b",
+ "split": "test",
+ "extractor": "labs.lab1.extract",
+ "all": {
+  "n": 10,
+  "errors": 0,
+  "needs_review": 6,
+  "field_accuracy": 0.762,
+  "record_accuracy": 0.1,
+  "schema_valid": 1.0
+ },
+ "en": {
+  "n": 9,
+  "errors": 0,
+  "needs_review": 5,
+  "field_accuracy": 0.792,
+  "record_accuracy": 0.111,
+  "schema_valid": 1.0
+ },
+ "hi-en": {
+  "n": 1,
+  "errors": 0,
+  "needs_review": 1,
+  "field_accuracy": 0.5,
+  "record_accuracy": 0.0,
+  "schema_valid": 1.0
+ },
+ "per_field": {
+  "category": 0.4,
+  "contains_pii": 1.0,
+  "escalate": 1.0,
+  "language": 0.9,
+  "policy_number": 1.0,
+  "product": 0.7,
+  "sentiment": 0.8,
+  "urgency": 0.3
+ },
+ "p50_ms": 79662,
+ "p95_ms": 125433,
+ "wall_s": 858.2,
+ "workers": 1
+}

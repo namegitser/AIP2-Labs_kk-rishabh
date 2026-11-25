@@ -1,0 +1,46 @@
+{
+ "options": {
+  "num_ctx": 8192
+ },
+ "model": "ollama/granite4:latest",
+ "split": "test",
+ "extractor": "labs.lab1.extract",
+ "all": {
+  "n": 40,
+  "errors": 0,
+  "needs_review": 4,
+  "field_accuracy": 0.775,
+  "record_accuracy": 0.15,
+  "schema_valid": 1.0
+ },
+ "en": {
+  "n": 36,
+  "errors": 0,
+  "needs_review": 3,
+  "field_accuracy": 0.788,
+  "record_accuracy": 0.167,
+  "schema_valid": 1.0
+ },
+ "hi-en": {
+  "n": 4,
+  "errors": 0,
+  "needs_review": 1,
+  "field_accuracy": 0.656,
+  "record_accuracy": 0.0,
+  "schema_valid": 1.0
+ },
+ "per_field": {
+  "category": 0.7,
+  "contains_pii": 1.0,
+  "escalate": 0.8,
+  "language": 0.75,
+  "policy_number": 1.0,
+  "product": 0.925,
+  "sentiment": 0.575,
+  "urgency": 0.45
+ },
+ "p50_ms": 14075,
+ "p95_ms": 59877,
+ "wall_s": 774.4,
+ "workers": 1
+}
