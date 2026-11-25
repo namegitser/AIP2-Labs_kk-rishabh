@@ -17,7 +17,7 @@ agent.
 ## This team
 
 - Team: `AIP2-Labs_kk-rishabh` · members: `Rishabh Gupta, Krishnkant`
-- Current task: `Lab 10: Build It with an Agent`
+- Current task: `Lab 14: Go Local — local model benchmark and report`
 
 ## The environment — read this first
 
