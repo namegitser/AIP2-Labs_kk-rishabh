@@ -1,4 +1,4 @@
-﻿{
+{
  "model": "qwen3.5:2b-q4_K_M",
  "runtime": "ollama",
  "ctx": 8192,
