@@ -1,0 +1,56 @@
+[
+ {
+  "rule": "LIAB-1",
+  "clause": "Limitation of liability",
+  "level": "high",
+  "rule_text": "The Supplier's liability cap is below 12 months' fees."
+ },
+ {
+  "rule": "LIAB-2",
+  "clause": "Limitation of liability",
+  "level": "high",
+  "rule_text": "The Customer's liability is unlimited."
+ },
+ {
+  "rule": "IND-1",
+  "clause": "Indemnity",
+  "level": "medium",
+  "rule_text": "Only the Customer gives an indemnity (one-sided against us)."
+ },
+ {
+  "rule": "REN-1",
+  "clause": "Term and renewal",
+  "level": "medium",
+  "rule_text": "The contract renews automatically and the non-renewal notice period is longer than 60 days."
+ },
+ {
+  "rule": "LAW-1",
+  "clause": "Governing law",
+  "level": "medium",
+  "rule_text": "Governing law is not Indian law."
+ },
+ {
+  "rule": "TRM-1",
+  "clause": "Termination",
+  "level": "medium",
+  "rule_text": "The Customer cannot terminate for convenience."
+ },
+ {
+  "rule": "PAY-1",
+  "clause": "Payment",
+  "level": "low",
+  "rule_text": "Payment is due in fewer than 30 days from invoice."
+ },
+ {
+  "rule": "CNF-1",
+  "clause": "Confidentiality",
+  "level": "low",
+  "rule_text": "Confidentiality obligations survive for less than 3 years after termination."
+ },
+ {
+  "rule": "CNF-2",
+  "clause": "Confidentiality",
+  "level": "high",
+  "rule_text": "The contract has no confidentiality clause at all."
+ }
+]

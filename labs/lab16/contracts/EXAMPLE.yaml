@@ -1,0 +1,15 @@
+# The contract format, with two cases from the finance pack. Copy this file to
+# contracts/<your pack>.yaml and write your own: every tool needs one success case,
+# and every tool that takes arguments one error case (contract_test.py check S5).
+# Take expected values from the data, by hand -- never from the tool you are testing.
+cases:
+  - tool: get_vendor
+    args: {vendor_id: V-01}
+    expect:
+      is_error: false
+      result_has: {vendor_id: V-01, name: Kaveri Office Supplies}
+  - tool: get_vendor
+    args: {vendor_id: V-99}          # no such vendor
+    expect:
+      is_error: true
+      text_contains: "no vendor"

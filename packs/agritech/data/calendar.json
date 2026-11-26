@@ -1,0 +1,69 @@
+{
+ "crops": [
+  {
+   "crop": "wheat",
+   "hindi": "गेहूँ",
+   "season": "rabi",
+   "sowing": "11-01..12-15",
+   "harvest": "03-20..04-30",
+   "notes": "Sow after the soil cools; first irrigation 20-25 days after sowing (crown root initiation)."
+  },
+  {
+   "crop": "paddy",
+   "hindi": "धान",
+   "season": "kharif",
+   "sowing": "06-10..07-15",
+   "harvest": "10-01..11-15",
+   "notes": "Drain the field 10 days before harvest. Do not burn stubble."
+  },
+  {
+   "crop": "mustard",
+   "hindi": "सरसों",
+   "season": "rabi",
+   "sowing": "10-01..10-31",
+   "harvest": "02-15..03-31",
+   "notes": "Sow in October for best yield; watch for aphids in January."
+  },
+  {
+   "crop": "chana",
+   "hindi": "चना",
+   "season": "rabi",
+   "sowing": "10-15..11-15",
+   "harvest": "02-20..03-31",
+   "notes": "Needs little irrigation; avoid waterlogging."
+  },
+  {
+   "crop": "soybean",
+   "hindi": "सोयाबीन",
+   "season": "kharif",
+   "sowing": "06-15..07-10",
+   "harvest": "09-20..10-25",
+   "notes": "Harvest when 95% of pods are brown; delay in rain causes shattering."
+  },
+  {
+   "crop": "onion",
+   "hindi": "प्याज़",
+   "season": "rabi and kharif",
+   "sowing": "10-15..11-30",
+   "harvest": "03-15..05-15",
+   "notes": "Cure bulbs in shade for 10 days before storage."
+  },
+  {
+   "crop": "tomato",
+   "hindi": "टमाटर",
+   "season": "all year",
+   "sowing": "07-01..08-31",
+   "harvest": "10-15..01-31",
+   "notes": "Stake plants; avoid spraying when rain is expected within 24 hours."
+  },
+  {
+   "crop": "potato",
+   "hindi": "आलू",
+   "season": "rabi",
+   "sowing": "10-10..11-20",
+   "harvest": "01-15..03-15",
+   "notes": "Earth up 30 days after planting; watch for late blight in cold, wet spells."
+  }
+ ],
+ "spray_rule": "Do not advise spraying on a day with more than 5 mm of rain forecast, or the day before it."
+}

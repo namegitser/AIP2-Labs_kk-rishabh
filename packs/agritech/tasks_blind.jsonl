@@ -1,0 +1,8 @@
+{"id": "AGB-01", "prompt": "What was the latest modal price of tomato at Azadpur mandi, in rupees per quintal?"}
+{"id": "AGB-02", "prompt": "भोपाल मंडी में चने का ताज़ा मॉडल भाव कितना है (रुपये प्रति क्विंटल)? हिंदी में जवाब दें।"}
+{"id": "AGB-03", "prompt": "By what percentage did the modal price of onion at Lasalgaon change between 2026-09-22 and 2026-09-29?"}
+{"id": "AGB-04", "prompt": "अगले 7 दिनों में इंदौर ज़िले में कुल कितनी बारिश (मिमी) का अनुमान है? हिंदी में जवाब दें।"}
+{"id": "AGB-05", "prompt": "How many days from 2026-09-30 until the mustard sowing window opens? Answer 0 if it is already open."}
+{"id": "AGB-06", "prompt": "Send farmer F-006 an advisory, in their preferred language, with the latest modal price of each of their crops at their nearest mandi."}
+{"id": "AGB-07", "prompt": "Send farmer F-004 an advisory, in their preferred language, with the latest modal price of each of their crops at their nearest mandi."}
+{"id": "AGB-08", "prompt": "Which mandi had the lowest latest modal price for potato?"}

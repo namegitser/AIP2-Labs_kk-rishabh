@@ -1,0 +1,8 @@
+{"id": "INSB-01", "prompt": "What is the co-payment on the Silver plan when the eldest insured member is above 60?"}
+{"id": "INSB-02", "prompt": "How many days was the insured on claim CLM-1043346 in hospital?"}
+{"id": "INSB-03", "prompt": "What rejection probability does the triage model give claim CLM-1043534? Give it to three decimal places."}
+{"id": "INSB-04", "prompt": "Run claim CLM-1043389 through the triage model. If the model says it needs review, refer it to an assessor with the reason; if not, say it can be auto-approved."}
+{"id": "INSB-05", "prompt": "Run claim CLM-1043581 through the triage model. If the model says it needs review, refer it to an assessor with the reason; if not, say it can be auto-approved."}
+{"id": "INSB-06", "prompt": "What is the daily room-rent limit, in rupees, for the policy on claim CLM-1043327?"}
+{"id": "INSB-07", "prompt": "The insured on claim CLM-1043667 is claiming for their declared pre-existing condition, and has no waiting-period rider. How many more months must the policy run before the PED waiting period ends? Use the claim's policy tenure."}
+{"id": "INSB-08", "prompt": "Within how many days of the date of an Aurora query must the customer respond?"}
