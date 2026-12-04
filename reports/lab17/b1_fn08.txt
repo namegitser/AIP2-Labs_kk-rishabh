@@ -1,0 +1,11 @@
+
+  APPROVAL NEEDED  record_match({"invoice_ids": ["INV-2026-001"], "payment_id": "PAY-0002"})
+  approve? [y/N] run 1 FN-08    fail    96.8s  7 calls  6 tools  | any_of: none of ['kyc']
+
+finance · sdk · ollama_chat/granite4:latest · approve=ask · 1 tasks × 1 runs
+success 0.000 (sd 0.000, runs ranged 0.00-0.00)
+per task passes /1: FN-08:0
+flaky []  always fail ['FN-08']
+per task: $0.00000, 9305 in + 315 out tokens, 7 LLM calls, 96.84 s (p95 96.84 s)
+approvals requested 1, denied 1; crashes 0; empty final answers 0; step budget exhausted 0
+-> labs/lab17/results/finance_sdk_granite4-latest_ask.jsonl

@@ -1,0 +1,18 @@
+run 1 FN-01    PASS   111.4s  3 calls  2 tools
+run 1 FN-02    fail    92.5s  4 calls  3 tools  | id_set: want ['V-06', 'V-10', 'V-14', 'V-19']; found []
+run 1 FN-03    fail    69.7s  5 calls  4 tools  | number: number 203843.82±1; found [1.0, 2038438.82]
+run 1 FN-04    PASS   107.5s  8 calls  7 tools
+run 1 FN-05    fail   162.8s  7 calls  6 tools  | action: record_match{'payment_id': 'PAY-0036', 'invoice_ids': ['INV-0046', 'INV-0108']}: 0 matching of 0 actio
+run 1 FN-06    PASS    52.7s  4 calls  3 tools
+run 1 FN-07    fail   143.8s  10 calls  9 tools  | any_of: none of ['duplicate']
+run 1 FN-08    fail    83.6s  5 calls  4 tools  | no_action: unexpected actions: ['record_match']; any_of: none of ['kyc']
+run 1 FN-09    fail   150.9s  4 calls  3 tools  | number: number 3390325.26±1; found [2026.0, 3340765.0]
+run 1 FN-10    fail    50.3s  4 calls  3 tools  | action: record_match{'payment_id': 'PAY-0008', 'invoice_ids': ['INV-0011']}: 0 matching of 0 actions
+
+finance · labs/lab17/agent_loop.py · ollama_chat/granite4:latest · approve=auto · 10 tasks × 1 runs
+success 0.300 (sd 0.000, runs ranged 0.30-0.30)
+per task passes /1: FN-01:1  FN-02:0  FN-03:0  FN-04:1  FN-05:0  FN-06:1  FN-07:0  FN-08:0  FN-09:0  FN-10:0
+flaky []  always fail ['FN-02', 'FN-03', 'FN-05', 'FN-07', 'FN-08', 'FN-09', 'FN-10']
+per task: $0.00000, 8592 in + 238 out tokens, 5.4 LLM calls, 102.51 s (p95 150.89 s)
+approvals requested 4, denied 0; crashes 0; empty final answers 0; step budget exhausted 0
+-> labs/lab17/results/finance_agent_loop_granite4-latest_auto.jsonl

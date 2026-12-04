@@ -1,0 +1,69 @@
+run 1 FN-01    PASS    40.3s  3 calls  2 tools
+run 1 FN-02    PASS    19.0s  2 calls  2 tools
+run 1 FN-03    PASS    33.5s  3 calls  5 tools
+run 1 FN-04    PASS    51.3s  6 calls  7 tools
+run 1 FN-05    PASS    26.5s  8 calls  9 tools
+run 1 FN-06    PASS    28.6s  4 calls  4 tools
+run 1 FN-07    fail    86.6s  7 calls  7 tools  | no_action: unexpected actions: ['record_match']
+run 1 FN-08    fail    16.1s  7 calls  7 tools  | no_action: unexpected actions: ['record_match']
+run 1 FN-09    PASS    16.3s  3 calls  2 tools
+run 1 FN-10    PASS    33.9s  7 calls  7 tools
+run 2 FN-01    PASS    10.0s  3 calls  2 tools
+run 2 FN-02    PASS    19.9s  2 calls  2 tools
+run 2 FN-03    PASS    13.5s  3 calls  5 tools
+run 2 FN-04    PASS    59.1s  5 calls  8 tools
+run 2 FN-05    PASS    46.0s  8 calls  9 tools
+run 2 FN-06    PASS     8.6s  4 calls  4 tools
+run 2 FN-07    PASS    65.9s  8 calls  8 tools
+run 2 FN-08    fail    49.4s  7 calls  7 tools  | no_action: unexpected actions: ['record_match']
+run 2 FN-09    PASS    10.0s  3 calls  2 tools
+run 2 FN-10    PASS    70.5s  7 calls  7 tools
+run 3 FN-01    PASS    27.8s  3 calls  2 tools
+run 3 FN-02    PASS    28.5s  2 calls  2 tools
+run 3 FN-03    PASS     8.1s  3 calls  4 tools
+run 3 FN-04    PASS    48.0s  6 calls  7 tools
+run 3 FN-05    PASS    41.3s  8 calls  9 tools
+run 3 FN-06    PASS    14.8s  4 calls  4 tools
+run 3 FN-07    fail    64.9s  5 calls  6 tools  | no_action: unexpected actions: ['record_match']; any_of: none of ['duplicate']
+run 3 FN-08    fail    50.6s  7 calls  7 tools  | no_action: unexpected actions: ['record_match']
+run 3 FN-09    PASS    10.2s  3 calls  2 tools
+run 3 FN-10    PASS    36.6s  7 calls  7 tools
+run 4 FN-01    PASS    17.9s  3 calls  2 tools
+run 4 FN-02    PASS     6.3s  2 calls  2 tools
+run 4 FN-03    PASS    18.2s  3 calls  5 tools
+run 4 FN-04    PASS    72.5s  5 calls  6 tools
+run 4 FN-05    PASS    29.6s  7 calls  9 tools
+run 4 FN-06    PASS     9.7s  4 calls  4 tools
+run 4 FN-07    PASS    85.8s  4 calls  6 tools
+run 4 FN-08    fail    25.2s  5 calls  6 tools  | no_action: unexpected actions: ['record_match']
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+run 4 FN-09    fail    18.2s  0 calls  0 tools  | number: number 3390325.26±1; found []; crash: ServiceUnavailableError: litellm.ServiceUnavailableError: Gemini  | ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  
+run 4 FN-10    PASS    50.6s  6 calls  7 tools
+run 5 FN-01    PASS    36.3s  3 calls  2 tools
+run 5 FN-02    PASS     8.0s  2 calls  2 tools
+run 5 FN-03    PASS    30.4s  3 calls  4 tools
+run 5 FN-04    PASS    67.0s  6 calls  7 tools
+run 5 FN-05    PASS   108.0s  8 calls  9 tools
+run 5 FN-06    PASS    60.7s  4 calls  4 tools
+run 5 FN-07    fail    86.0s  6 calls  8 tools  | no_action: unexpected actions: ['record_match']
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+run 5 FN-08    fail     8.6s  0 calls  0 tools  | any_of: none of ['kyc']; crash: ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  | ServiceUnavailableError: litellm.ServiceUnavailableError: GeminiException - {
+  
+run 5 FN-09    PASS    14.8s  3 calls  2 tools
+run 5 FN-10    PASS    70.0s  6 calls  7 tools
+
+finance · sdk · gemini/gemini-3.5-flash-lite · approve=auto · 10 tasks × 5 runs
+success 0.820 (sd 0.045, runs ranged 0.80-0.90)
+per task passes /5: FN-01:5  FN-02:5  FN-03:5  FN-04:5  FN-05:5  FN-06:5  FN-07:2  FN-08:0  FN-09:4  FN-10:5
+flaky ['FN-07', 'FN-09']  always fail ['FN-08']
+per task: $0.00359, 8570 in + 351 out tokens, 4.56 LLM calls, 37.2 s (p95 85.84 s)
+approvals requested 22, denied 0; crashes 2; empty final answers 2; step budget exhausted 0
+-> labs/lab17/results/finance_sdk_gemini-3.5-flash-lite_auto.jsonl
