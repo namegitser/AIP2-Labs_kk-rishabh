@@ -1,0 +1,9 @@
+all    n=120 field_accuracy   base 0.803  ft 0.981  diff +0.178 [+0.152, +0.205]  better 88 worse 0 tie 32  sign p=6.5e-27
+all    n=120 record_accuracy  base 0.217  ft 0.875  diff +0.658 [+0.575, +0.742]  better 79 worse 0 tie 41  sign p=3.3e-24
+en     n=103 field_accuracy   base 0.818  ft 0.981  diff +0.163 [+0.136, +0.192]  better 73 worse 0 tie 30  sign p=2.1e-22
+en     n=103 record_accuracy  base 0.233  ft 0.874  diff +0.641 [+0.553, +0.728]  better 66 worse 0 tie 37  sign p=2.7e-20
+hi-en  n= 17 field_accuracy   base 0.713  ft 0.985  diff +0.272 [+0.199, +0.346]  better 15 worse 0 tie 2  sign p=6.1e-05
+hi-en  n= 17 record_accuracy  base 0.118  ft 0.882  diff +0.765 [+0.529, +0.941]  better 13 worse 0 tie 4  sign p=0.00024
+per field (all): category 0.767->1.000, urgency 0.417->0.892, sentiment 0.542->0.975, policy_number 1.000->1.000, product 0.983->1.000, escalate 0.833->0.983, contains_pii 1.000->1.000, language 0.883->1.000
+schema_valid: base 120 ft 120 (of 120)
+needs_review: base 3 ft 0 (of 120)

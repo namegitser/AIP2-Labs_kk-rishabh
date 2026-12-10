@@ -1,0 +1,201 @@
+8.6s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.6s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.6s 3 0.00s - to python to disable frozen modules.
+8.6s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.2s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.2s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.2s 7 0.00s - to python to disable frozen modules.
+9.2s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+10.4s 9 name, memory.total [MiB], driver_version
+10.4s 10 Tesla T4, 15360 MiB, 580.178.04
+10.4s 11 Tesla T4, 15360 MiB, 580.178.04
+56.2s 12 unsloth       2026.12.6
+56.2s 13 transformers  5.18.0
+56.2s 14 trl           1.19.0
+56.2s 15 peft          0.21.2
+56.2s 16 bitsandbytes  0.50.2
+56.2s 17 torch         2.11.0+cu130
+56.4s 18 CUDA: True Tesla T4
+56.5s 19 bf16 supported: True
+57.5s 20 data from /kaggle/input/datasets/krishnkant212/lab22-train
+57.5s 21 {'train': 800, 'valid': 80}
+57.5s 22 ['user', 'assistant']
+57.5s 23 ### System:
+57.5s 24 You are a triage system for Aurora Health Insurance's customer support queue.
+57.5s 25 Your output is routed directly ...
+57.5s 26 answer: {"evidence": "How do I change teh registered mobile number and email on poilcy my Aurora Bronze policy?", "category": "policy_change", "urgency": 1, "sentiment": "neutral", "product": "bronze", "language": "hi-en"}
+67.4s 27 🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+93.1s 28 Unsloth: xformers does not load with torch 2.11.0+cu130, using PyTorch attention (UNSLOTH_ENABLE_LOGGING=1 for the fix).
+93.1s 29 🦥 Unsloth Zoo will now patch everything to make training faster!
+96.9s 30 ==((====))==  Unsloth 2026.12.6: Fast Qwen2 patching. Transformers: 5.18.0.
+96.9s 31 \\   /|    Tesla T4. Num GPUs = 2. Max memory: 14.562 GB. Platform: Linux.
+96.9s 32 O^O/ \_/ \    Torch: 2.11.0+cu130. CUDA: 7.5. CUDA Toolkit: 13.0. Triton: 3.6.0
+96.9s 33 \        /    Bfloat16 = FALSE. FA [Xformers = None. FA2 = False]
+96.9s 34 "-____-"     Free license: http://github.com/unslothai/unsloth
+96.9s 35 Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+97.5s 36 /usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+97.5s 37 warnings.warn(
+97.7s 38 /usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+97.7s 39 warnings.warn(
+97.7s 40 
+97.7s 41 /usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+97.7s 42 warnings.warn(
+97.9s 43 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+98.1s 44 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+98.1s 45 
+98.1s 46 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+114.5s 47 /usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+114.5s 48 warnings.warn(
+114.7s 49 /usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+114.7s 50 warnings.warn(
+114.7s 51 
+114.7s 52 /usr/local/lib/python3.13/dist-packages/huggingface_hub/constants.py:302: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+114.7s 53 warnings.warn(
+114.8s 54 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+115.0s 55 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+115.0s 56 
+115.0s 57 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+116.4s 58 Unsloth: Not splitting across GPUs; the model fits on cuda:0 with room to train. Pass device_map = "unsloth_balanced" to split it anyway.
+119.6s 59 <|im_start|>system
+119.6s 60 You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+119.6s 61 <|im_start|>user
+119.6s 62 ### System:
+119.6s 63 You are a triage system for Auror
+119.6s 64 ...
+119.6s 65 dence": "How do I change teh registered mobile number and email on poilcy my Aurora Bronze policy?", "category": "policy_change", "urgency": 1, "sentiment": "neutral", "product": "bronze", "language": "hi-en"}<|im_end|>
+119.6s 66 
+119.6s 67 template OK: identical layout to what Ollama will serve
+123.2s 68 Unsloth 2026.12.6 patched 36 layers with 36 QKV layers, 36 O layers and 36 MLP layers.
+123.2s 69 
+123.2s 70 Unsloth 2026.12.6 patched 36 layers with 36 QKV layers, 36 O layers and 36 MLP layers.
+125.6s 71 Unsloth: compiling each transformer block as one region (Qwen2DecoderLayer).
+126.2s 72 trainable params: 29,933,568 || all params: 3,115,872,256 || trainable%: 0.9607
+151.5s 73 🦥 Unsloth: Padding-free auto-enabled, enabling faster training.
+157.8s 74 ==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 1
+157.8s 75 \\   /|    Num examples = 800 | Num Epochs = 1 | Total steps = 100
+157.8s 76 O^O/ \_/ \    Batch size per device = 2 | Gradient accumulation steps = 4
+157.8s 77 \        /    Data Parallel GPUs = 1 | Total batch size (2 x 4 x 1) = 8
+157.8s 78 "-____-"     Trainable parameters = 29,933,568 of 3,115,872,256 (0.96% trained)
+157.8s 79 
+157.8s 80 ==((====))==  Unsloth - 2x faster free finetuning | Num GPUs used = 1
+157.8s 81 \\   /|    Num examples = 800 | Num Epochs = 1 | Total steps = 100
+157.8s 82 O^O/ \_/ \    Batch size per device = 2 | Gradient accumulation steps = 4
+157.8s 83 \        /    Data Parallel GPUs = 1 | Total batch size (2 x 4 x 1) = 8
+157.8s 84 "-____-"     Trainable parameters = 29,933,568 of 3,115,872,256 (0.96% trained)
+158.2s 85 Unsloth: Will smartly offload gradients to save VRAM!
+158.2s 86 Unsloth: packed / padding-free rows run each transformer block uncompiled; only unpacked batches use the compiled blocks. Without flash varlen (T4, V100), UNSLOTH_PACKED_BLOCK_EFFICIENT=1 compiles them too (faster on small models; can raise peak memory).
+169.4s 87 Unsloth: gradient checkpointing keeps 8 of 36 decoder layers' activations instead of recomputing them, using 6.08 GB of a 6.71 GB budget taken from free VRAM; shorter batches keep more. Cap it with UNSLOTH_GC_KEEP_MAX_GB = N (GB, or N% of the card), or recompute every layer with UNSLOTH_GC_KEEP_LAYERS = 0.
+176.3s 88 Unsloth: Double buffering enabled (parallel H2D + compute) for backward pass.
+1680.0s 89 wall time: 25.4 min
+1680.0s 90 peak GPU memory: 9.94 GiB
+1726.6s 91 {'eval_loss': 0.001948593184351921}
+1726.8s 92 Both `max_new_tokens` (=120) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+1726.8s 93 
+1726.8s 94 Both `max_new_tokens` (=120) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+1730.2s 95 Both `max_new_tokens` (=120) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+1730.2s 96 
+1730.2s 97 Both `max_new_tokens` (=120) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+1730.4s 98 model: {"evidence": "Your agent mis-sold me this policy.", "category": "complaint", "urgency": 4, "sentiment": "angry", "product": "unknown", "language": "en"}
+1730.4s 99 gold : {"evidence": "Your agent mis-sold me this policy.", "category": "complaint", "urgency": 5, "sentiment": "angry", "product": "unknown", "language": "en"}
+1730.4s 100 
+1732.4s 101 Both `max_new_tokens` (=120) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+1732.4s 102 
+1732.4s 103 Both `max_new_tokens` (=120) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+1732.6s 104 model: {"evidence": "My premium of Rs 26500 was debited twice this month from my account for policy my policy.", "category": "billing", "urgency": 3, "sentiment": "frustrated", "product": "unknown", "language": "en"}
+1732.6s 105 gold : {"evidence": "My premium of Rs 26500 was debited twice this month from my account for policy my policy.", "category": "billing", "urgency": 3, "sentiment": "frustrated", "product": "unknown", "language": "en"}
+1732.6s 106 
+1734.4s 107 model: {"evidence": "The network hospital refused cashless saying you have not settled their dues.", "category": "complaint", "urgency": 5, "sentiment": "frustrated", "product": "unknown", "language": "en"}
+1734.4s 108 gold : {"evidence": "The network hospital refused cashless saying you have not settled their dues.", "category": "complaint", "urgency": 5, "sentiment": "frustrated", "product": "unknown", "language": "en"}
+1734.4s 109 
+1735.0s 110 Unsloth: Restored added_tokens_decoder metadata in lab22_lora/tokenizer_config.json.
+1735.0s 111 
+1735.0s 112 Unsloth: Restored added_tokens_decoder metadata in lab22_lora/tokenizer_config.json.
+1735.2s 113 126M	lab22_lora
+1735.4s 114 Unsloth: Merging model weights to 16-bit format...
+1736.2s 115 Unsloth: Restored added_tokens_decoder metadata in lab22_gguf/tokenizer_config.json.
+1736.2s 116 
+1736.2s 117 Unsloth: Restored added_tokens_decoder metadata in lab22_gguf/tokenizer_config.json.
+1736.3s 118 Found HuggingFace hub cache directory: /root/.cache/huggingface/hub
+1736.4s 119 Checking cache directory for required files...
+1736.4s 120 Cache check failed: model-00001-of-00002.safetensors not found in local cache.
+1736.4s 121 Not all required files found in cache. Will proceed with downloading.
+1736.4s 122 Checking cache directory for required files...
+1736.5s 123 Cache check failed: tokenizer.model not found in local cache.
+1736.5s 124 Not all required files found in cache. Will proceed with downloading.
+1736.5s 125 
+1736.5s 126 
+1736.5s 127 
+1736.5s 128 
+1736.5s 129 
+1736.5s 130 Unsloth: Preparing safetensor model files:   0%|          | 0/2 [00:00<?, ?it/s]
+1736.5s 131 Unsloth: Preparing safetensor model files:   0%|          | 0/2 [00:00<?, ?it/s][A[A
+1743.8s 132 [A[A
+1743.8s 133 
+1743.8s 134 
+1743.8s 135 
+1743.8s 136 
+1743.8s 137 Unsloth: Preparing safetensor model files:  50%|█████     | 1/2 [00:07<00:07,  7.30s/it]
+1743.8s 138 Unsloth: Preparing safetensor model files:  50%|█████     | 1/2 [00:07<00:07,  7.30s/it][A[A
+1748.1s 139 [A[A
+1748.1s 140 
+1748.1s 141 
+1748.1s 142 
+1748.1s 143 
+1748.1s 144 Unsloth: Preparing safetensor model files: 100%|██████████| 2/2 [00:11<00:00,  5.51s/it]
+1748.1s 145 Unsloth: Preparing safetensor model files: 100%|██████████| 2/2 [00:11<00:00,  5.51s/it][A[A
+1748.1s 146 [A[AUnsloth: Preparing safetensor model files: 100%|██████████| 2/2 [00:11<00:00,  5.78s/it]
+1748.2s 147 Unsloth: Preparing safetensor model files: 100%|██████████| 2/2 [00:11<00:00,  5.78s/it]
+1748.2s 148 
+1748.2s 149 
+1748.2s 150 Note: tokenizer.model not found (this is OK for non-SentencePiece models)
+1748.2s 151 Unsloth: Merging weights into 16bit:   0%|          | 0/2 [00:00<?, ?it/s]
+1785.5s 152 Unsloth: Merging weights into 16bit:   0%|          | 0/2 [00:00<?, ?it/s]Unsloth: Merging weights into 16bit:  50%|█████     | 1/2 [00:37<00:37, 37.29s/it]
+1797.9s 153 Unsloth: Merging weights into 16bit:  50%|█████     | 1/2 [00:37<00:37, 37.29s/it]Unsloth: Merging weights into 16bit: 100%|██████████| 2/2 [00:49<00:00, 22.68s/it]
+1797.9s 154 Unsloth: Merging weights into 16bit: 100%|██████████| 2/2 [00:49<00:00, 22.68s/it]Unsloth: Merging weights into 16bit: 100%|██████████| 2/2 [00:49<00:00, 24.88s/it]
+1799.0s 155 Unsloth: Merging weights into 16bit: 100%|██████████| 2/2 [00:49<00:00, 24.88s/it]
+1799.0s 156 
+1799.0s 157 
+1799.5s 158 Unsloth: Merge process complete. Saved to `/kaggle/working/lab22_gguf`
+1799.7s 159 Unsloth: Converting to GGUF format...
+1799.7s 160 ==((====))==  Unsloth: Conversion from HF to GGUF information
+1799.7s 161 \\   /|    [0] Installing llama.cpp might take 3 minutes.
+1799.7s 162 O^O/ \_/ \    [1] Converting HF to GGUF f16 might take 3 minutes.
+1799.7s 163 \        /    [2] Converting GGUF f16 to ['q4_k_m'] might take 10 minutes each.
+1799.7s 164 "-____-"     In total, you will have to wait at least 16 minutes.
+1799.7s 165 
+1799.7s 166 Unsloth: Installing llama.cpp. This might take 3 minutes...
+1800.6s 167 Unsloth: Installing prebuilt llama.cpp b13121-mix-284758d (app-b13121-mix-284758d-linux-x64-cuda13-older.tar.gz) - skipping compilation.
+1821.1s 168 Unsloth: Preparing converter script...
+1831.2s 169 Unsloth: [1] Converting model into f16 GGUF format.
+1831.2s 170 This might take 3 minutes...
+1875.8s 171 Unsloth: Initial conversion completed! Files: ['lab22_gguf_gguf/Qwen2.5-3B-Instruct.F16.gguf']
+1875.8s 172 Unsloth: [2] Converting GGUF f16 into q4_k_m. This might take 10 minutes...
+2035.6s 173 Unsloth: Model files cleanup...
+2035.6s 174 Unsloth: All GGUF conversions completed successfully!
+2035.6s 175 Generated files: ['lab22_gguf_gguf/Qwen2.5-3B-Instruct.Q4_K_M.gguf']
+2035.6s 176 Unsloth: example usage for text only LLMs: /root/.unsloth/llama.cpp/llama-cli --model lab22_gguf_gguf/Qwen2.5-3B-Instruct.Q4_K_M.gguf -p "why is the sky blue?"
+2035.6s 177 Unsloth: Saved Ollama Modelfile to lab22_gguf_gguf/Modelfile
+2035.6s 178 Unsloth: convert model to ollama format by running - ollama create model_name -f lab22_gguf_gguf/Modelfile
+2035.6s 179 ['lab22_gguf_gguf/Qwen2.5-3B-Instruct.Q4_K_M.gguf']
+2035.6s 180 -rw-r--r-- 1 root root 1929902688 Dec 10 19:46 lab22_gguf_gguf/Qwen2.5-3B-Instruct.Q4_K_M.gguf
+2036.4s 181 GGUF ready in /kaggle/working : Qwen2.5-3B-Instruct.Q4_K_M.gguf 1.80 GiB
+2036.4s 182 FROM ./Qwen2.5-3B-Instruct.Q4_K_M.gguf
+2036.4s 183 TEMPLATE """{{- if .Messages }}
+2036.4s 184 {{- if or .System .Tools }}<|im_start|>system
+2036.4s 185 {{- if .System }}
+2036.4s 186 {{ .System }}
+2036.4s 187 {{- end }}
+2036.4s 188 {{- if .Tools }}
+2036.4s 189 
+2036.4s 190 # Tools
+2036.4s 191 
+2036.4s 192 You may call  ...
+2036.4s 193 Modelfile written to /kaggle/working/Modelfile -- download it from the Output tab with the GGUF
+2041.9s 194 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+2041.9s 195 cells[i][c] = re.sub('\\\\\|', '|', cell)
+2042.0s 196 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+2042.0s 197 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+2042.8s 198 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+2042.9s 199 [NbConvertApp] Writing 247274 bytes to __notebook__.ipynb
+2045.5s 200 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+2046.2s 201 [NbConvertApp] Writing 502909 bytes to __results__.html
