@@ -1,0 +1,735 @@
+{
+ "args": {
+  "module1": ".",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "no_think": false,
+  "ctx": 8192,
+  "optimiser": "",
+  "opt_no_think": false,
+  "opt_ctx": 16384,
+  "opt_temperature": 0.7,
+  "extractor": "solutions.lab1_extract",
+  "rounds": 5,
+  "show": 12,
+  "select": "split",
+  "mode": "append",
+  "seed": 1,
+  "workers": 4,
+  "no_test": false,
+  "save": "/workspace/reports/lab22/improve_gemini_split_s1.json"
+ },
+ "best_round": 0,
+ "rounds": [
+  {
+   "round": 0,
+   "accepted": true,
+   "words": 157,
+   "dev": {
+    "all": {
+     "n": 60,
+     "field": 0.933,
+     "record": 0.617,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.941,
+     "record": 0.66,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.904,
+     "record": 0.462,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.917,
+     "urgency": 0.733,
+     "sentiment": 0.9,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.917,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "select": {
+    "all": {
+     "n": 31,
+     "field": 0.935,
+     "record": 0.581,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 24,
+     "field": 0.932,
+     "record": 0.583,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 7,
+     "field": 0.946,
+     "record": 0.571,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.935,
+     "urgency": 0.677,
+     "sentiment": 0.903,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.968,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "feedback": {
+    "all": {
+     "n": 29,
+     "field": 0.931,
+     "record": 0.655,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 23,
+     "field": 0.951,
+     "record": 0.739,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 6,
+     "field": 0.854,
+     "record": 0.333,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.897,
+     "urgency": 0.793,
+     "sentiment": 0.897,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.862,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "wall_s": 9.2,
+   "in_tokens_per_call": 1738,
+   "infra": [
+    0,
+    0
+   ],
+   "prompt": "You are a triage system for Aurora Health Insurance's customer support queue.\nYour output is routed directly to an agent team, so a wrong category sends the\nmessage to people who cannot act on it.\n\nThe messages are raw and messy: forwarded email chains, WhatsApp text, HTML\nfragments from a web form, Hindi-English code-mixing, typos, and shouting.\nThey may contain a signature block, and a quoted reply from an earlier ticket\nbelow lines beginning with '>'.\n\nRules, in priority order:\n1. Classify the CURRENT message only. Everything below a '>' line, and anything\n   in the signature block, is history. Read it for context; never classify it.\n2. If the message contains several issues, classify the one the customer most\n   wants resolved.\n3. Never infer a value that is not present. Every field has a defined way to\n   say \"absent\"; use it.\n4. Judge the situation, not the volume. Shouting is a sentiment signal, not an\n   urgency signal.\n"
+  },
+  {
+   "round": 1,
+   "optimiser": {
+    "seconds": 1.8,
+    "in": 2967,
+    "out": 385,
+    "finish": "stop",
+    "raw_head": "### Diagnosis\nThe extractor's primary struggles stem from boundary confusion: misclassifying app navigation e-card queries as technical instead of information, failing to recognize that grievances about company failures (like unpaid hospital dues) are complaints rather than claims, and missing the u"
+   },
+   "meta_prompt_words": 1803,
+   "accepted": false,
+   "words": 352,
+   "edit_words": 184,
+   "dev": {
+    "all": {
+     "n": 60,
+     "field": 0.894,
+     "record": 0.517,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.902,
+     "record": 0.532,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.865,
+     "record": 0.462,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.9,
+     "urgency": 0.683,
+     "sentiment": 0.7,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.867,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "select": {
+    "all": {
+     "n": 31,
+     "field": 0.899,
+     "record": 0.516,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 24,
+     "field": 0.901,
+     "record": 0.5,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 7,
+     "field": 0.893,
+     "record": 0.571,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.903,
+     "urgency": 0.677,
+     "sentiment": 0.71,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.903,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "feedback": {
+    "all": {
+     "n": 29,
+     "field": 0.888,
+     "record": 0.517,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 23,
+     "field": 0.902,
+     "record": 0.565,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 6,
+     "field": 0.833,
+     "record": 0.333,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.897,
+     "urgency": 0.69,
+     "sentiment": 0.69,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.828,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "wall_s": 9.1,
+   "in_tokens_per_call": 2033,
+   "infra": [
+    0,
+    0
+   ],
+   "prompt": "1. Category boundary: If a customer cannot find a document or feature inside a functioning app/portal, it is `information`; `technical` strictly requires the app, login, OTP, or upload to be broken/crashing.\n2. Category boundary: If the core grievance is Aurora's conduct or failure (e.g., unpaid dues to a network hospital, staff unresponsiveness, mis-selling), classify as `complaint`, even if the context involves a claim.\n3. Urgency modifier: Apply the +1 urgency modifier (capped at 5) whenever a message mentions a deadline of \"tomorrow\", \"tomorrow morning\", or an imminent admission, regardless of the base issue.\n4. Urgency levels: A transaction that is stuck, delayed, or abandoned by Aurora (e.g., pending requests for weeks, failed auto-debits) starts at a baseline urgency of 3, escalating to 4 if a deadline or repeat failure is added.\n5. Sentiment boundary: Classify sentiment as `frustrated` whenever the message references a prior failure, repeat attempt, unanswered request, or delay, even if the tone is terse and polite.\n6. Product extraction: Never infer product tier from the sum insured or cost; the exact product name (`bronze`, `silver`, `gold`, `platinum`) must be explicitly stated."
+  },
+  {
+   "round": 2,
+   "optimiser": {
+    "seconds": 1.6,
+    "in": 2967,
+    "out": 337,
+    "finish": "stop",
+    "raw_head": "### Diagnosis\nThe model struggles with the boundary between urgent system failures and deadlined tasks, misclassifying level 3 issues with explicit deadlines as level 4. It also confuses service conduct complaints with claims processing, and misidentifies neutral first-time inquiries about claims as"
+   },
+   "meta_prompt_words": 1803,
+   "accepted": false,
+   "words": 335,
+   "edit_words": 167,
+   "dev": {
+    "all": {
+     "n": 60,
+     "field": 0.927,
+     "record": 0.583,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.928,
+     "record": 0.574,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.923,
+     "record": 0.615,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.933,
+     "urgency": 0.717,
+     "sentiment": 0.867,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.9,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "select": {
+    "all": {
+     "n": 31,
+     "field": 0.915,
+     "record": 0.548,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 24,
+     "field": 0.917,
+     "record": 0.542,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 7,
+     "field": 0.911,
+     "record": 0.571,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.903,
+     "urgency": 0.677,
+     "sentiment": 0.839,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.903,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "feedback": {
+    "all": {
+     "n": 29,
+     "field": 0.94,
+     "record": 0.621,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 23,
+     "field": 0.94,
+     "record": 0.609,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 6,
+     "field": 0.938,
+     "record": 0.667,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.966,
+     "urgency": 0.759,
+     "sentiment": 0.897,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.897,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "wall_s": 8.9,
+   "in_tokens_per_call": 2004,
+   "infra": [
+    0,
+    0
+   ],
+   "prompt": "1. **Urgency Modifiers:** Apply the +1 deadline modifier (capping at 5) whenever a message explicitly demands resolution by \"tomorrow morning\", \"same-day\", or before a specific imminent deadline, elevating level 3 items to level 4.\n2. **Category Boundaries:** Classify messages about network hospital refusals or unpaid dues as `complaint` (Aurora's conduct) rather than `claims`. Classify general questions about completed claims or policy features as `information` (urgency 1) unless a transaction is currently stuck.\n3. **Sentiment Triggers:** Classify any mention of prior attempts, repeated failures, unanswered requests, or delays as `frustrated`, even if the tone is otherwise matter-of-fact.\n4. **Product Extraction:** Only extract a product if it is explicitly named in the live message text; never infer plan tiers from premium amounts, sum insured, or context.\n5. **Urgency 1 vs 2:** If answering the request requires Aurora to look up the customer's account or fix a defect, it is at least urgency 2; if it can be answered from general product knowledge without opening a record, it is 1."
+  },
+  {
+   "round": 3,
+   "optimiser": {
+    "seconds": 1.5,
+    "in": 2967,
+    "out": 331,
+    "finish": "stop",
+    "raw_head": "### Diagnosis\nThe model struggles primarily with deadline modifiers for urgency, misclassifying level 3 issues with next-morning deadlines as level 3 instead of level 4. It also confuses technical upload/portal errors with information queries, and mislabels frustrated repeat attempts as neutral or a"
+   },
+   "meta_prompt_words": 1803,
+   "accepted": false,
+   "words": 327,
+   "edit_words": 159,
+   "dev": {
+    "all": {
+     "n": 60,
+     "field": 0.917,
+     "record": 0.583,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.915,
+     "record": 0.574,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.923,
+     "record": 0.615,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.95,
+     "urgency": 0.65,
+     "sentiment": 0.817,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.917,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "select": {
+    "all": {
+     "n": 31,
+     "field": 0.911,
+     "record": 0.581,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 24,
+     "field": 0.911,
+     "record": 0.583,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 7,
+     "field": 0.911,
+     "record": 0.571,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.935,
+     "urgency": 0.645,
+     "sentiment": 0.774,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.935,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "feedback": {
+    "all": {
+     "n": 29,
+     "field": 0.922,
+     "record": 0.586,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 23,
+     "field": 0.918,
+     "record": 0.565,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 6,
+     "field": 0.938,
+     "record": 0.667,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.966,
+     "urgency": 0.655,
+     "sentiment": 0.862,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.897,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "wall_s": 9.0,
+   "in_tokens_per_call": 1988,
+   "infra": [
+    0,
+    0
+   ],
+   "prompt": "1. **Urgency Modifier:** Add +1 to urgency (capped at 5) if the message states a same-day or next-morning deadline, even if the base situation otherwise maps to level 3.\n2. **Technical vs. Information:** Classify app, portal, or upload errors as `technical`, even if the text is phrased as a question about how to access a feature or document.\n3. **Frustrated Sentiment:** Classify sentiment as `frustrated` whenever the message references a prior failure, delay, repeat attempt, or broken process, regardless of how calmly it is stated.\n4. **Claims vs. Complaint Boundary:** A message about a claim issue is `claims` if the customer wants the claim processed or paid; reserve `complaint` strictly for criticisms of Aurora's conduct, staff, or service failures.\n5. **Urgency 1 vs. 2:** If Aurora must look up the customer's specific account, verify a status, or take backend action, urgency is at least 2; only classify as 1 if answerable purely via general product knowledge without checking records."
+  },
+  {
+   "round": 4,
+   "optimiser": {
+    "seconds": 1.6,
+    "in": 2967,
+    "out": 350,
+    "finish": "stop",
+    "raw_head": "### Diagnosis\nThe extractor's main failure modes stem from misinterpreting app/portal issues as information requests rather than technical faults, missing the deadline modifier (+1 urgency) due to implicit phrasing, and misclassifying complaints where hospital network failures or third-party blocks "
+   },
+   "meta_prompt_words": 1803,
+   "accepted": false,
+   "words": 331,
+   "edit_words": 163,
+   "dev": {
+    "all": {
+     "n": 60,
+     "field": 0.925,
+     "record": 0.583,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.928,
+     "record": 0.596,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.913,
+     "record": 0.538,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.967,
+     "urgency": 0.7,
+     "sentiment": 0.833,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.9,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "select": {
+    "all": {
+     "n": 31,
+     "field": 0.907,
+     "record": 0.484,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 24,
+     "field": 0.911,
+     "record": 0.5,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 7,
+     "field": 0.893,
+     "record": 0.429,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.935,
+     "urgency": 0.613,
+     "sentiment": 0.806,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.903,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "feedback": {
+    "all": {
+     "n": 29,
+     "field": 0.944,
+     "record": 0.69,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 23,
+     "field": 0.946,
+     "record": 0.696,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 6,
+     "field": 0.938,
+     "record": 0.667,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 1.0,
+     "urgency": 0.793,
+     "sentiment": 0.862,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.897,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "wall_s": 8.7,
+   "in_tokens_per_call": 2012,
+   "infra": [
+    0,
+    0
+   ],
+   "prompt": "1. **Technical vs. Information boundary:** Any message mentioning an inability to access documents, e-cards, or services *via the app or portal* must be classified as `technical`, not `information`.\n2. **Claims vs. Complaint boundary:** If a network hospital refuses cashless due to unsettled dues or administrative blocks, classify as `complaint` (Aurora's conduct/service failure), not `claims`.\n3. **Urgency 4 deadline modifier:** Apply the +1 urgency modifier (capped at 5) whenever a message specifies a strict time constraint like \"before tomorrow morning\" or a same-day/next-morning deadline.\n4. **Urgency 3 vs. 4 boundary:** A request pending with no action after a prolonged delay combined with a strict deadline or repeated unresponsiveness warrants urgency 4.\n5. **Sentiment (Frustrated):** Classify sentiment as `frustrated` if the customer mentions a prior failure, repeat attempt, unanswered request, or a system crash/error, even in the absence of explicit anger.\n6. **Product extraction:** Only extract the plan (`bronze`, `silver`, `gold`, `platinum`) if explicitly named in the current message body; never infer it from context."
+  },
+  {
+   "round": 5,
+   "optimiser": {
+    "seconds": 1.7,
+    "in": 2967,
+    "out": 397,
+    "finish": "stop",
+    "raw_head": "### Diagnosis\nThe model's errors stem from misapplying boundary definitions, particularly confusing urgency level 3 (stuck/waiting) with level 4 (same-day deadlines via the deadline modifier), and missing the sentiment threshold for \"frustrated\" (which requires a reference to a prior failure). Addit"
+   },
+   "meta_prompt_words": 1803,
+   "accepted": false,
+   "words": 362,
+   "edit_words": 194,
+   "dev": {
+    "all": {
+     "n": 60,
+     "field": 0.912,
+     "record": 0.567,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.92,
+     "record": 0.574,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.885,
+     "record": 0.538,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.933,
+     "urgency": 0.667,
+     "sentiment": 0.8,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.9,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "select": {
+    "all": {
+     "n": 31,
+     "field": 0.899,
+     "record": 0.484,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 24,
+     "field": 0.911,
+     "record": 0.5,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 7,
+     "field": 0.857,
+     "record": 0.429,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.935,
+     "urgency": 0.581,
+     "sentiment": 0.774,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.903,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "feedback": {
+    "all": {
+     "n": 29,
+     "field": 0.927,
+     "record": 0.655,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 23,
+     "field": 0.929,
+     "record": 0.652,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 6,
+     "field": 0.917,
+     "record": 0.667,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.931,
+     "urgency": 0.759,
+     "sentiment": 0.828,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.897,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "wall_s": 8.8,
+   "in_tokens_per_call": 2048,
+   "infra": [
+    0,
+    0
+   ],
+   "prompt": "1. **Urgency Deadline Modifier:** Apply the +1 urgency modifier (capped at 5) whenever a message explicitly states a same-day or next-morning deadline (e.g., \"before tomorrow morning\", \"admission is tomorrow\"), pushing level 3 situations to level 4.\n2. **Sentiment / Frustrated Boundary:** Classify sentiment as `frustrated` if the message references any prior failure, repeat attempt, delay, or broken functionality\u2014even if the tone is otherwise polite. First-time requests remain `neutral`.\n3. **Category / Technical Boundary:** Any issue involving the app, portal, login, OTP, or document upload failure must be classified as `technical`, regardless of what transaction the user is trying to complete.\n4. **Category / Complaint Boundary:** If the core grievance concerns Aurora's operational failure or conduct (such as hospital network refusal due to unpaid insurer dues or mis-selling), classify it as `complaint` rather than `claims`.\n5. **Category / Information Boundary:** A message about a transaction or benefit verification (\"Can you confirm...\") requires checking policy status or account state; classify as `claims` or `policy_change` rather than `information`.\n6. **Urgency / Actionability Boundary:** If Aurora must look up the customer's account, fix a defect, or process an in-flight transaction, the urgency is at least 2, never 1."
+  }
+ ]
+}

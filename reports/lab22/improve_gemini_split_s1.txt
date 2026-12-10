@@ -1,0 +1,11 @@
+extractor gemini/gemini-3.5-flash-lite {}   optimiser gemini/gemini-3.5-flash-lite {}  select=split  seed=1  rounds=5
+round 0  dev field 0.933 record 0.617  select 0.935  (9.2 s)
+round 1  dev field 0.894 record 0.517  select 0.899 vs best 0.935  reject  (352 words; opt 1.8 s, eval 9.1 s)
+round 2  dev field 0.927 record 0.583  select 0.915 vs best 0.935  reject  (335 words; opt 1.6 s, eval 8.9 s)
+round 3  dev field 0.917 record 0.583  select 0.911 vs best 0.935  reject  (327 words; opt 1.5 s, eval 9.0 s)
+round 4  dev field 0.925 record 0.583  select 0.907 vs best 0.935  reject  (331 words; opt 1.6 s, eval 8.7 s)
+round 5  dev field 0.912 record 0.567  select 0.899 vs best 0.935  reject  (362 words; opt 1.7 s, eval 8.8 s)
+
+best round 0:  dev field 0.933 -> 0.933  record 0.617 -> 0.617
+calls: extractor 360, optimiser 5;  tokens in/out: extractor 709368/24885, optimiser 14835/1800;  1.0 min
+saved -> /workspace/reports/lab22/improve_gemini_split_s1.json

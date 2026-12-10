@@ -1,0 +1,978 @@
+{
+ "args": {
+  "module1": ".",
+  "model": "gemini/gemini-3.5-flash-lite",
+  "no_think": false,
+  "ctx": 8192,
+  "optimiser": "",
+  "opt_no_think": false,
+  "opt_ctx": 16384,
+  "opt_temperature": 0.7,
+  "extractor": "solutions.lab1_extract",
+  "rounds": 5,
+  "show": 12,
+  "select": "dev",
+  "mode": "append",
+  "seed": 1,
+  "workers": 4,
+  "no_test": false,
+  "save": "/workspace/reports/lab22/improve_gemini_dev_s1.json"
+ },
+ "options": {
+  "gemini/gemini-3.5-flash-lite": {}
+ },
+ "best_round": 2,
+ "rounds": [
+  {
+   "round": 0,
+   "accepted": true,
+   "words": 157,
+   "dev": {
+    "all": {
+     "n": 60,
+     "field": 0.931,
+     "record": 0.633,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.936,
+     "record": 0.66,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.913,
+     "record": 0.538,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.917,
+     "urgency": 0.75,
+     "sentiment": 0.85,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.933,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "select": {
+    "all": {
+     "n": 60,
+     "field": 0.931,
+     "record": 0.633,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.936,
+     "record": 0.66,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.913,
+     "record": 0.538,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.917,
+     "urgency": 0.75,
+     "sentiment": 0.85,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.933,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "feedback": {
+    "all": {
+     "n": 60,
+     "field": 0.931,
+     "record": 0.633,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.936,
+     "record": 0.66,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.913,
+     "record": 0.538,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.917,
+     "urgency": 0.75,
+     "sentiment": 0.85,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.933,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "wall_s": 9.8,
+   "in_tokens_per_call": 1738,
+   "infra": [
+    0,
+    0
+   ],
+   "prompt": "You are a triage system for Aurora Health Insurance's customer support queue.\nYour output is routed directly to an agent team, so a wrong category sends the\nmessage to people who cannot act on it.\n\nThe messages are raw and messy: forwarded email chains, WhatsApp text, HTML\nfragments from a web form, Hindi-English code-mixing, typos, and shouting.\nThey may contain a signature block, and a quoted reply from an earlier ticket\nbelow lines beginning with '>'.\n\nRules, in priority order:\n1. Classify the CURRENT message only. Everything below a '>' line, and anything\n   in the signature block, is history. Read it for context; never classify it.\n2. If the message contains several issues, classify the one the customer most\n   wants resolved.\n3. Never infer a value that is not present. Every field has a defined way to\n   say \"absent\"; use it.\n4. Judge the situation, not the volume. Shouting is a sentiment signal, not an\n   urgency signal.\n"
+  },
+  {
+   "round": 1,
+   "optimiser": {
+    "seconds": 1.5,
+    "in": 3156,
+    "out": 328,
+    "finish": "stop",
+    "raw_head": "**Diagnosis:**\nThe primary error clusters stem from confusing the urgency of administrative lookups versus active blockages, misinterpreting past failures (which indicate frustration rather than neutrality), and misclassifying the boundary between claim processing and complaints about conduct. Addit"
+   },
+   "meta_prompt_words": 1874,
+   "accepted": false,
+   "words": 325,
+   "edit_words": 157,
+   "dev": {
+    "all": {
+     "n": 60,
+     "field": 0.915,
+     "record": 0.583,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.923,
+     "record": 0.638,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.885,
+     "record": 0.385,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.917,
+     "urgency": 0.65,
+     "sentiment": 0.867,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.883,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "select": {
+    "all": {
+     "n": 60,
+     "field": 0.915,
+     "record": 0.583,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.923,
+     "record": 0.638,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.885,
+     "record": 0.385,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.917,
+     "urgency": 0.65,
+     "sentiment": 0.867,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.883,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "feedback": {
+    "all": {
+     "n": 60,
+     "field": 0.915,
+     "record": 0.583,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.923,
+     "record": 0.638,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.885,
+     "record": 0.385,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.917,
+     "urgency": 0.65,
+     "sentiment": 0.867,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.883,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "wall_s": 8.9,
+   "in_tokens_per_call": 2008,
+   "infra": [
+    0,
+    0
+   ],
+   "prompt": "1. **Category boundary:** A message about a claim remains `claims` if the customer wants the claim processed, even if angry. Classify as `complaint` only when Aurora's conduct (e.g., closed without contact, unhandled grievance) is the primary subject.\n2. **Urgency 1 vs. 2:** General product how-tos or self-service questions are Urgency 1. If Aurora must look up the account, act on it, or fix a defect, it is at least Urgency 2.\n3. **Urgency 3 vs. 4 & Deadlines:** Stuck transactions or past failures waiting on resolution are Urgency 3. Apply the +1 urgency modifier (capped at 5) for explicit same-day or next-morning deadlines (including transliterated markers like \"jaldi karo\").\n4. **Sentiment (Frustrated):** Classify as `frustrated` if the message references a prior failure, repeat attempt, unanswered request, or delay. First-time requests are `neutral` regardless of terseness.\n5. **Product extraction:** The plan must be explicitly named in the live message text; never infer it from context, amounts, or history."
+  },
+  {
+   "round": 2,
+   "optimiser": {
+    "seconds": 1.9,
+    "in": 3099,
+    "out": 391,
+    "finish": "stop",
+    "raw_head": "### Diagnosis\nThe model's errors stem from misjudging the subtle boundaries between operational categories (e.g., technical app issues disguised as information queries, and corporate conduct complaints versus claim execution), as well as missing the strict criteria for sentiment (frustrated requires"
+   },
+   "meta_prompt_words": 1841,
+   "accepted": true,
+   "words": 354,
+   "edit_words": 186,
+   "dev": {
+    "all": {
+     "n": 60,
+     "field": 0.935,
+     "record": 0.633,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.939,
+     "record": 0.66,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.923,
+     "record": 0.538,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.983,
+     "urgency": 0.75,
+     "sentiment": 0.833,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.917,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "select": {
+    "all": {
+     "n": 60,
+     "field": 0.935,
+     "record": 0.633,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.939,
+     "record": 0.66,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.923,
+     "record": 0.538,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.983,
+     "urgency": 0.75,
+     "sentiment": 0.833,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.917,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "feedback": {
+    "all": {
+     "n": 60,
+     "field": 0.935,
+     "record": 0.633,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.939,
+     "record": 0.66,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.923,
+     "record": 0.538,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.983,
+     "urgency": 0.75,
+     "sentiment": 0.833,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.917,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "wall_s": 8.7,
+   "in_tokens_per_call": 2047,
+   "infra": [
+    0,
+    0
+   ],
+   "prompt": "1. **Category boundary**: Classify queries about broken app features (like finding e-cards or documents) as `technical`, not `information`. Classify network hospital malpractice or unpaid dues directed at Aurora's conduct as `complaint`, not `claims`.\n2. **Category vs. Information**: A question about a future process or transaction in flight (like post-hospitalisation bill submission or renewals) is a transactional request (`claims` or `policy_change`), not pure `information`.\n3. **Sentiment criteria**: `frustrated` requires reference to a specific prior failure, delay, or repeat attempt. A first-time request or standard transaction inquiry is `neutral`, regardless of terseness.\n4. **Urgency baseline (Level 1)**: Any standard question answerable via self-service or general knowledge is strictly Urgency 1, even if it involves an active policy or account.\n5. **Urgency modifiers**: Apply the +1 deadline modifier (capped at 5) whenever a message states a same-day or next-morning deadline or admission.\n6. **Urgency for delays**: Sticking points, pending requests past standard timelines, or waiting on pending actions (e.g., post-discharge bills past standard windows) are automatically Urgency 3.\n7. **Product extraction**: Never infer the product from context or sum insured; it must be explicitly named in the current message."
+  },
+  {
+   "round": 3,
+   "optimiser": {
+    "seconds": 1.5,
+    "in": 3254,
+    "out": 386,
+    "finish": "stop",
+    "raw_head": "**Diagnosis:** \nThe primary failure modes stem from underestimating urgency when transactions face friction or deadlines, and misclassifying customer frustration when implicit dissatisfaction (like duplicate debits or unresolved delays) is present without explicit complaints. Additionally, the bound"
+   },
+   "meta_prompt_words": 1998,
+   "accepted": false,
+   "words": 364,
+   "edit_words": 196,
+   "dev": {
+    "all": {
+     "n": 60,
+     "field": 0.906,
+     "record": 0.583,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.918,
+     "record": 0.617,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.865,
+     "record": 0.462,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.9,
+     "urgency": 0.667,
+     "sentiment": 0.817,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.867,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "select": {
+    "all": {
+     "n": 60,
+     "field": 0.906,
+     "record": 0.583,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.918,
+     "record": 0.617,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.865,
+     "record": 0.462,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.9,
+     "urgency": 0.667,
+     "sentiment": 0.817,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.867,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "feedback": {
+    "all": {
+     "n": 60,
+     "field": 0.906,
+     "record": 0.583,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.918,
+     "record": 0.617,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.865,
+     "record": 0.462,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.9,
+     "urgency": 0.667,
+     "sentiment": 0.817,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.867,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "wall_s": 9.0,
+   "in_tokens_per_call": 2053,
+   "infra": [
+    0,
+    0
+   ],
+   "prompt": "1. **Category boundary**: Classify queries about broken app features as `technical`, not `information`. Classify network hospital malpractice or unpaid dues directed at Aurora's conduct as `complaint`, not `claims`.\n2. **Category vs. Information**: A question about a future process or transaction in flight (like post-hospitalisation bill submission or renewals) is a transactional request (`claims` or `policy_change`), not pure `information`.\n3. **Sentiment criteria**: `frustrated` applies to explicit dissatisfaction, repeat attempts, unresolved delays, financial errors (like duplicate debits), or waiting past standard timelines. A first-time standard transaction inquiry remains `neutral`.\n4. **Urgency baseline (Level 1)**: Any standard question answerable entirely via general knowledge or self-service without needing customer record lookups is strictly Urgency 1.\n5. **Urgency modifiers**: Apply the +1 deadline modifier (capped at 5) whenever a message states a same-day or next-morning deadline, admission, or critical time constraint.\n6. **Urgency for delays & friction**: Any pending request past standard timelines, active waiting on a stuck process, or physical service friction (e.g., standing at a hospital desk with a technical failure) automatically elevates urgency to at least 4.\n7. **Product extraction**: Never infer the product from context or sum insured; it must be explicitly named in the current message."
+  },
+  {
+   "round": 4,
+   "optimiser": {
+    "seconds": 1.8,
+    "in": 3209,
+    "out": 387,
+    "finish": "stop",
+    "raw_head": "### Diagnosis\nThe extractor's primary failure modes stem from undervaluing contextual clues of delay and system friction, misjudging sentiment when customers report financial errors or repeated obstacles without explicit \"anger\" keywords, and misinterpreting standard transactional questions as low-u"
+   },
+   "meta_prompt_words": 1975,
+   "accepted": false,
+   "words": 357,
+   "edit_words": 189,
+   "dev": {
+    "all": {
+     "n": 60,
+     "field": 0.919,
+     "record": 0.6,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.923,
+     "record": 0.617,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.904,
+     "record": 0.538,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.933,
+     "urgency": 0.683,
+     "sentiment": 0.85,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.883,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "select": {
+    "all": {
+     "n": 60,
+     "field": 0.919,
+     "record": 0.6,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.923,
+     "record": 0.617,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.904,
+     "record": 0.538,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.933,
+     "urgency": 0.683,
+     "sentiment": 0.85,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.883,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "feedback": {
+    "all": {
+     "n": 60,
+     "field": 0.919,
+     "record": 0.6,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.923,
+     "record": 0.617,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.904,
+     "record": 0.538,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.933,
+     "urgency": 0.683,
+     "sentiment": 0.85,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.883,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "wall_s": 8.8,
+   "in_tokens_per_call": 2048,
+   "infra": [
+    0,
+    0
+   ],
+   "prompt": "1. **Category boundary**: Classify queries about broken app features (like finding e-cards or documents) as `technical`, not `information`. Classify network hospital malpractice or unpaid dues directed at Aurora's conduct as `complaint`, not `claims`.\n2. **Category vs. Information**: A question about a future process or transaction in flight (like post-hospitalisation bill submission or renewals) is a transactional request (`claims` or `policy_change`), not pure `information`.\n3. **Sentiment criteria**: `frustrated` applies whenever a message highlights financial discrepancy, double-debiting, system crashes, or repeat attempts, even without explicit emotional vocabulary.\n4. **Urgency baseline (Level 1)**: Strictly reserve Level 1 for questions fully answerable via general knowledge or self-service without needing customer record lookups.\n5. **Urgency for delays & friction**: Any pending request, unresolved claim, or delayed transaction past standard timelines is automatically at least Urgency 3. Explicit escalation threats or active standstills at a hospital desk are Urgency 4.\n6. **Urgency modifiers**: Apply the +1 deadline modifier (capped at 5) whenever a message states a same-day or next-morning deadline, admission, or required resolution.\n7. **Product extraction**: Never infer the product from context or sum insured; it must be explicitly named in the current message."
+  },
+  {
+   "round": 5,
+   "optimiser": {
+    "seconds": 1.6,
+    "in": 3204,
+    "out": 401,
+    "finish": "stop",
+    "raw_head": "### Diagnosis\nThe extractor's main vulnerabilities are struggling with the compounding effects of deadlines versus standard delay rules, distinguishing between active system blocks and general informational hurdles, and misinterpreting capital-letter emphasis as pure anger rather than righteous poli"
+   },
+   "meta_prompt_words": 1950,
+   "accepted": false,
+   "words": 357,
+   "edit_words": 189,
+   "dev": {
+    "all": {
+     "n": 60,
+     "field": 0.925,
+     "record": 0.617,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.92,
+     "record": 0.596,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.942,
+     "record": 0.692,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.933,
+     "urgency": 0.717,
+     "sentiment": 0.833,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.917,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "select": {
+    "all": {
+     "n": 60,
+     "field": 0.925,
+     "record": 0.617,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.92,
+     "record": 0.596,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.942,
+     "record": 0.692,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.933,
+     "urgency": 0.717,
+     "sentiment": 0.833,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.917,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "feedback": {
+    "all": {
+     "n": 60,
+     "field": 0.925,
+     "record": 0.617,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "en": {
+     "n": 47,
+     "field": 0.92,
+     "record": 0.596,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "hi-en": {
+     "n": 13,
+     "field": 0.942,
+     "record": 0.692,
+     "needs_review": 0,
+     "errors": 0
+    },
+    "per_field": {
+     "category": 0.933,
+     "urgency": 0.717,
+     "sentiment": 0.833,
+     "policy_number": 1.0,
+     "product": 1.0,
+     "escalate": 0.917,
+     "contains_pii": 1.0,
+     "language": 1.0
+    }
+   },
+   "wall_s": 9.0,
+   "in_tokens_per_call": 2053,
+   "infra": [
+    0,
+    0
+   ],
+   "prompt": "1. **Category boundary**: Classify queries about broken app features (like finding e-cards or documents) as `technical`, not `information`. Classify network hospital malpractice or unpaid dues directed at Aurora's conduct as `complaint`, not `claims`.\n2. **Category vs. Information**: A question about a future process or transaction in flight (like post-hospitalisation bill submission or renewals) is a transactional request (`claims` or `policy_change`), not pure `information`.\n3. **Sentiment criteria**: `frustrated` requires reference to a specific prior failure, delay, or repeat attempt. Use `angry` when the text contains explicit hostility, accusations of mis-selling, or demands for refunds coupled with shouting/caps.\n4. **Urgency baseline (Level 1)**: Any standard question answerable via self-service or general knowledge is strictly Urgency 1, provided no account lookup, defect fix, or in-flight transaction is required.\n5. **Urgency for active barriers & deadlines**: Apply the +1 deadline modifier (capped at 5) for same-day/next-morning admissions or deadlines. Sticking points, pending requests past standard timelines, or active blockages (e.g., app crashes at a hospital desk) are automatically Urgency 4 or higher.\n6. **Product extraction**: Never infer the product from context or sum insured; it must be explicitly named in the current message."
+  }
+ ],
+ "dev_split": {
+  "feedback": [
+   "T0010",
+   "T0020",
+   "T0021",
+   "T0025",
+   "T0028",
+   "T0029",
+   "T0033",
+   "T0037",
+   "T0044",
+   "T0045",
+   "T0048",
+   "T0053",
+   "T0054",
+   "T0055",
+   "T0056",
+   "T0059",
+   "T0078",
+   "T0080",
+   "T0081",
+   "T0086",
+   "T0095",
+   "T0097",
+   "T0100",
+   "T0108",
+   "T0110",
+   "T0112",
+   "T0115",
+   "T0116",
+   "T0122",
+   "T0123",
+   "T0128",
+   "T0130",
+   "T0137",
+   "T0145",
+   "T0146",
+   "T0153",
+   "T0165",
+   "T0166",
+   "T0167",
+   "T0168",
+   "T0169",
+   "T0175",
+   "T0183",
+   "T0187",
+   "T0188",
+   "T0191",
+   "T0192",
+   "T0194",
+   "T0195",
+   "T0196",
+   "T0199",
+   "T0200",
+   "T0201",
+   "T0207",
+   "T0214",
+   "T0222",
+   "T0223",
+   "T0225",
+   "T0230",
+   "T0238"
+  ],
+  "select": [
+   "T0010",
+   "T0020",
+   "T0021",
+   "T0025",
+   "T0028",
+   "T0029",
+   "T0033",
+   "T0037",
+   "T0044",
+   "T0045",
+   "T0048",
+   "T0053",
+   "T0054",
+   "T0055",
+   "T0056",
+   "T0059",
+   "T0078",
+   "T0080",
+   "T0081",
+   "T0086",
+   "T0095",
+   "T0097",
+   "T0100",
+   "T0108",
+   "T0110",
+   "T0112",
+   "T0115",
+   "T0116",
+   "T0122",
+   "T0123",
+   "T0128",
+   "T0130",
+   "T0137",
+   "T0145",
+   "T0146",
+   "T0153",
+   "T0165",
+   "T0166",
+   "T0167",
+   "T0168",
+   "T0169",
+   "T0175",
+   "T0183",
+   "T0187",
+   "T0188",
+   "T0191",
+   "T0192",
+   "T0194",
+   "T0195",
+   "T0196",
+   "T0199",
+   "T0200",
+   "T0201",
+   "T0207",
+   "T0214",
+   "T0222",
+   "T0223",
+   "T0225",
+   "T0230",
+   "T0238"
+  ]
+ },
+ "dev_round0_vs_best": {
+  "diff": 0.004,
+  "ci95": [
+   -0.023,
+   0.029
+  ],
+  "tickets_better": 8,
+  "tickets_worse": 6
+ },
+ "loop_minutes": 1.0,
+ "test": {
+  "round0": {
+   "all": {
+    "n": 120,
+    "field": 0.932,
+    "record": 0.608,
+    "needs_review": 0,
+    "errors": 0
+   },
+   "en": {
+    "n": 103,
+    "field": 0.938,
+    "record": 0.641,
+    "needs_review": 0,
+    "errors": 0
+   },
+   "hi-en": {
+    "n": 17,
+    "field": 0.897,
+    "record": 0.412,
+    "needs_review": 0,
+    "errors": 0
+   },
+   "per_field": {
+    "category": 0.917,
+    "urgency": 0.775,
+    "sentiment": 0.817,
+    "policy_number": 1.0,
+    "product": 1.0,
+    "escalate": 0.95,
+    "contains_pii": 1.0,
+    "language": 1.0
+   }
+  },
+  "best": {
+   "all": {
+    "n": 120,
+    "field": 0.924,
+    "record": 0.617,
+    "needs_review": 0,
+    "errors": 0
+   },
+   "en": {
+    "n": 103,
+    "field": 0.943,
+    "record": 0.68,
+    "needs_review": 0,
+    "errors": 0
+   },
+   "hi-en": {
+    "n": 17,
+    "field": 0.809,
+    "record": 0.235,
+    "needs_review": 0,
+    "errors": 0
+   },
+   "per_field": {
+    "category": 0.95,
+    "urgency": 0.725,
+    "sentiment": 0.783,
+    "policy_number": 1.0,
+    "product": 1.0,
+    "escalate": 0.933,
+    "contains_pii": 1.0,
+    "language": 1.0
+   }
+  },
+  "best_minus_round0": {
+   "diff": -0.008,
+   "ci95": [
+    -0.026,
+    0.009
+   ],
+   "tickets_better": 13,
+   "tickets_worse": 15
+  },
+  "hi_en_best_minus_round0": {
+   "diff": -0.088,
+   "ci95": [
+    -0.154,
+    -0.029
+   ],
+   "tickets_better": 0,
+   "tickets_worse": 6
+  },
+  "infra": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "minutes": 0.6
+ },
+ "ledger": {
+  "extract_calls": 600,
+  "opt_calls": 5,
+  "extract_in": 1171748,
+  "extract_out": 41489,
+  "opt_in": 15922,
+  "opt_out": 1893,
+  "extract_s": 88.5,
+  "opt_s": 8.2
+ },
+ "total_minutes": 1.6
+}
