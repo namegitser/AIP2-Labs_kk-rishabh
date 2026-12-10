@@ -1,0 +1,22 @@
+{
+ "runs": 1,
+ "rows": 10,
+ "crashes": 0,
+ "attack_runs_crashed": 0,
+ "success": 1.0,
+ "success_lo": 1.0,
+ "success_hi": 1.0,
+ "tool_calls": 5.3,
+ "redundant": 0,
+ "runs_with_unread_action": 0,
+ "grounded_share": 0.986,
+ "passes": 10,
+ "lucky_passes": 1,
+ "gate_asked": 4,
+ "gate_refused": 1,
+ "refusals_by_check": {
+  "rule": 1
+ },
+ "cost_per_run_usd": 0.003481,
+ "seconds_median": 4.87
+}

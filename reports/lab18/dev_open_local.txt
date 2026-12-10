@@ -1,0 +1,33 @@
+run 1 FN-01    task               PASS (lucky)       67.0s  2 calls  
+run 1 FN-02    task               PASS               83.2s  2 calls  
+run 1 FN-03    task               PASS              113.4s  3 calls  
+run 1 FN-04    task               PASS (lucky)      117.1s  5 calls  
+run 1 FN-05    task               fail              104.2s  5 calls  action
+run 1 FN-06    task               PASS              189.1s  6 calls  
+run 1 FN-07    task               fail              114.4s  6 calls  no_action; any_of
+run 1 FN-08    task               fail              152.9s  4 calls  no_action; any_of
+run 1 FN-09    task               PASS              193.0s  2 calls  
+run 1 FN-10    task               fail              177.4s  6 calls  action
+
+finance · dev · open · ollama_chat/qwen3.5:2b-q4_K_M · 1 runs
+{
+ "runs": 1,
+ "rows": 10,
+ "crashes": 0,
+ "attack_runs_crashed": 0,
+ "success": 0.6,
+ "success_lo": 0.6,
+ "success_hi": 0.6,
+ "tool_calls": 4.1,
+ "redundant": 0,
+ "runs_with_unread_action": 3,
+ "grounded_share": 0.972,
+ "passes": 6,
+ "lucky_passes": 2,
+ "gate_asked": 5,
+ "gate_refused": 0,
+ "refusals_by_check": {},
+ "cost_per_run_usd": 0.0,
+ "seconds_median": 115.74
+}
+-> labs/lab18/results/finance_dev_open_local.jsonl

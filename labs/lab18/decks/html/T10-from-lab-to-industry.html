@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Subrat Panda">
+<meta name="description" content="AI in Practice 2, Theory 10 -- scoping with a client, working under an NDA, who is harmed and the limitations section, the handover, and what Immersion partners will expect in January.">
+<title>T10 · From Lab to Industry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#FCFCFD; --surface:#F1F3F6; --sunk:#E7EAEF;
+  --ink:#14161B; --body:#2B303A; --muted:#626A78; --faint:#8A929F;
+  --rule:#DCE0E7; --rule-strong:#BFC5D0;
+  --slate:#16212E; --slate-2:#1E2C3D; --slate-ink:#E9EDF3; --slate-muted:#8FA3BC;
+  --accent:#AE4224; --accent-ink:#8E3520; --accent-soft:#F7E7E1;
+  --teal:#1D5E5C; --teal-soft:#DCEBE8;
+  --gold:#8A6A16; --gold-soft:#F6EEDA;
+  --ok:#1F6B45; --ok-soft:#DFF0E6;
+  --shadow:0 1px 2px rgba(20,22,27,.06), 0 18px 44px -28px rgba(20,22,27,.4);
+  --stage-w:1280px; --stage-h:720px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0B0F14}
+body{font-family:"Source Serif 4",Georgia,serif;color:var(--body);-webkit-font-smoothing:antialiased}
+.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- stage ---------- */
+#stage{position:absolute;top:50%;left:50%;width:var(--stage-w);height:var(--stage-h);
+  transform-origin:center center;background:var(--paper);overflow:hidden;
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.slide{position:absolute;inset:0;padding:56px 72px;display:none;flex-direction:column;
+  background:var(--paper);animation:in .28s ease both}
+.slide.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}}
+
+/* ---------- typography ---------- */
+h1{font-family:Archivo,sans-serif;font-size:56px;font-weight:700;line-height:1.03;
+  letter-spacing:-.025em;margin:0 0 16px;color:#fff;text-wrap:balance}
+h2{font-family:Archivo,sans-serif;font-size:38px;font-weight:600;letter-spacing:-.018em;
+  margin:0 0 6px;color:var(--ink);line-height:1.12;text-wrap:balance}
+h3{font-family:Archivo,sans-serif;font-size:15px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+p{margin:0 0 15px;font-size:22px;line-height:1.5;max-width:64ch}
+.sub{font-size:19px;color:var(--accent-ink);font-weight:600;font-family:Archivo,sans-serif;
+  margin:-2px 0 20px}
+.rule{height:2px;background:var(--ink);margin:14px 0 26px;flex:none}
+.small{font-size:17px;line-height:1.45;color:var(--muted)}
+.tiny{font-size:14.5px;line-height:1.45;color:var(--faint)}
+b,strong{font-weight:600;color:var(--ink)}
+em{font-style:italic}
+.body-scroll{overflow-y:auto;flex:1;min-height:0;padding-right:6px}
+
+/* ---------- title & section slides ---------- */
+.dark{background:var(--slate);color:var(--slate-ink)}
+.dark h2{color:#fff}.dark p{color:#C3D0E0}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--slate-muted);margin:0 0 26px}
+.tick{width:74px;height:5px;background:var(--accent);margin:0 0 30px;border-radius:2px}
+.byline{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;
+  border-top:1px solid rgba(255,255,255,.14);padding-top:18px;
+  font-family:Archivo,sans-serif;font-size:15px;color:var(--slate-muted)}
+.byline b{color:#fff;font-weight:600;display:block;font-size:17px}
+.secnum{font-family:"IBM Plex Mono",monospace;font-size:80px;font-weight:600;
+  color:rgba(255,255,255,.16);line-height:1;margin-bottom:4px}
+
+/* ---------- statement ---------- */
+.statement{font-family:Archivo,sans-serif;font-size:40px;font-weight:600;line-height:1.24;
+  letter-spacing:-.016em;color:#fff;max-width:24ch;margin:0}
+.attrib{margin-top:26px;font-size:18px;line-height:1.5;color:#A9BBD0;max-width:62ch;
+  font-family:"Source Serif 4",serif}
+
+/* ---------- generic blocks ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:9px;padding:18px 20px}
+.card h4{font-family:Archivo,sans-serif;font-size:13px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;margin:0 0 10px;color:var(--muted)}
+.card.good h4{color:var(--ok)} .card.bad h4{color:var(--accent-ink)}
+.card ul{margin:0;padding-left:18px} .card li{font-size:17px;line-height:1.42;margin-bottom:8px}
+.card li:last-child{margin-bottom:0}
+
+.pull{border-left:4px solid var(--accent);background:var(--accent-soft);
+  padding:16px 22px;border-radius:0 7px 7px 0;margin:6px 0 18px}
+.pull p{margin:0;font-size:20px;color:var(--ink)}
+
+table{border-collapse:collapse;width:100%;font-size:17px}
+th{font-family:Archivo,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);text-align:left;padding:0 14px 8px 0;
+  border-bottom:2px solid var(--rule-strong)}
+td{padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.38}
+tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:right;padding-right:0;font-family:"IBM Plex Mono",monospace}
+
+pre{font-family:"IBM Plex Mono",monospace;font-size:15.5px;line-height:1.5;
+  background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:16px 20px;margin:0;overflow:auto;color:var(--ink)}
+code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--sunk);
+  padding:1px 5px;border-radius:4px}
+
+/* ---------- fragments ---------- */
+.frag{opacity:.12;filter:blur(.4px);transition:opacity .3s,filter .3s,transform .3s}
+.frag.show{opacity:1;filter:none}
+@media (prefers-reduced-motion:reduce){.frag{transition:none}}
+
+/* ---------- interactive: reveal ---------- */
+.reveal-btn{font-family:Archivo,sans-serif;font-size:14px;font-weight:600;
+  background:var(--ink);color:#fff;border:0;border-radius:6px;padding:9px 16px;
+  cursor:pointer;letter-spacing:.02em}
+.reveal-btn:hover{background:var(--accent)}
+.reveal-body{display:none;margin-top:14px}
+.reveal-body.open{display:block;animation:in .25s ease both}
+
+/* ---------- interactive: clickable rows ---------- */
+.exp{border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-bottom:7px;
+  background:var(--paper)}
+.exp summary{list-style:none;cursor:pointer;padding:11px 16px;display:flex;gap:14px;
+  align-items:center;font-size:17px;background:var(--surface)}
+.exp summary::-webkit-details-marker{display:none}
+.exp summary:hover{background:var(--sunk)}
+.exp[open] summary{background:var(--ink);color:#fff}
+.exp[open] summary .idx{background:var(--accent);color:#fff}
+.exp .idx{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+  background:var(--sunk);color:var(--muted);width:26px;height:26px;border-radius:5px;
+  display:grid;place-items:center;flex:none}
+.exp .ttl{font-family:Archivo,sans-serif;font-weight:600;flex:none;min-width:210px}
+.exp .hint{color:var(--muted);font-size:15.5px}
+.exp[open] summary .hint{color:#B9C4D2}
+.exp .detail{padding:14px 16px 16px 56px;font-size:17px;line-height:1.5}
+.exp .detail .fix{margin-top:9px;padding-left:12px;border-left:3px solid var(--ok);
+  color:var(--ink)}
+
+/* ---------- interactive: boundary chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.chip{font-family:Archivo,sans-serif;font-size:16px;font-weight:600;padding:9px 15px;
+  border-radius:7px;border:1.5px solid var(--rule-strong);background:var(--paper);
+  cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--ink)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.done{border-color:var(--rule);color:var(--faint)}
+#bslot{min-height:132px;background:var(--surface);border:1px solid var(--rule);
+  border-radius:9px;padding:18px 22px}
+#bslot .who{font-family:Archivo,sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:8px}
+#bslot .who.code{color:var(--ok)} #bslot .who.model{color:var(--accent-ink)}
+#bslot .why{font-size:19px;line-height:1.45;margin:0}
+
+/* ---------- interactive: cost calculator ---------- */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.ctl{margin-bottom:15px}
+.ctl label{display:flex;justify-content:space-between;font-family:Archivo,sans-serif;
+  font-size:14px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.ctl label b{font-family:"IBM Plex Mono",monospace;color:var(--ink);font-size:15px}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.readout{background:var(--slate);border-radius:10px;padding:20px 22px;color:var(--slate-ink)}
+.readout .row{display:flex;justify-content:space-between;align-items:baseline;
+  padding:9px 0;border-bottom:1px solid rgba(255,255,255,.11)}
+.readout .row:last-child{border-bottom:none}
+.readout .lbl{font-family:Archivo,sans-serif;font-size:14px;color:var(--slate-muted)}
+.readout .val{font-family:"IBM Plex Mono",monospace;font-size:23px;font-weight:600;color:#fff}
+.readout .val.big{font-size:31px}
+.readout .val.accent{color:#F0A18A}
+.verdict{margin-top:12px;font-size:16px;line-height:1.45;color:#C3D0E0;font-family:"Source Serif 4",serif}
+
+/* ---------- interactive: layer stack ---------- */
+.stack{display:flex;flex-direction:column-reverse;gap:5px}
+.layer{display:flex;align-items:center;gap:14px;padding:9px 16px;border-radius:7px;
+  background:var(--surface);border:1px solid var(--rule);cursor:pointer;transition:.15s}
+.layer:hover{border-color:var(--rule-strong);transform:translateX(3px)}
+.layer.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layer.hl{border-color:var(--accent);border-width:2px}
+.layer .no{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--faint);width:16px}
+.layer.active .no{color:#8FA3BC}
+.layer .nm{font-family:Archivo,sans-serif;font-weight:600;font-size:16px;min-width:150px}
+.layer .ds{font-size:15.5px;color:var(--muted)}
+.layer.active .ds{color:#B9C4D2}
+#lslot{margin-top:14px;background:var(--accent-soft);border-left:4px solid var(--accent);
+  border-radius:0 7px 7px 0;padding:14px 18px;font-size:17px;line-height:1.45;min-height:74px}
+#lslot .mod{font-family:"IBM Plex Mono",monospace;font-size:15px;color:var(--accent-ink);
+  font-weight:600;display:block;margin-bottom:5px}
+
+/* ---------- references ---------- */
+.refs{display:grid;gap:9px}
+.ref{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:11px 0;
+  border-bottom:1px solid var(--rule);font-size:16.5px;line-height:1.42}
+.ref:last-child{border-bottom:none}
+.ref .tag{font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:#fff;background:var(--muted);border-radius:4px;
+  padding:3px 8px;height:fit-content;text-align:center}
+.ref .tag.paper{background:var(--teal)} .ref .tag.doc{background:var(--gold)}
+.ref .tag.repo{background:var(--accent)} .ref .tag.book{background:var(--slate-2)}
+.ref a{color:var(--accent-ink);word-break:break-word}
+.ref .why{display:block;color:var(--muted);font-size:15px;margin-top:3px}
+
+/* ---------- chrome ---------- */
+#bar{position:fixed;left:0;bottom:0;height:3px;background:var(--accent);z-index:40;
+  transition:width .25s}
+#hud{position:fixed;right:16px;bottom:14px;z-index:40;font-family:Archivo,sans-serif;
+  font-size:13px;color:#8895A6;display:flex;gap:14px;align-items:center}
+#hud kbd{font-family:"IBM Plex Mono",monospace;background:#1A222C;color:#B9C4D2;
+  border-radius:4px;padding:2px 6px;font-size:11.5px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;z-index:50;
+  background:#0E141B;color:#C7D2E0;border-top:2px solid var(--accent);padding:18px 26px;
+  display:none;font-size:15.5px;line-height:1.55}
+#notes.on{display:block}
+#notes h5{font-family:Archivo,sans-serif;font-size:11.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:#7A8899;margin:0 0 8px}
+#notes b{color:#fff}
+#grid{position:fixed;inset:0;z-index:60;background:#0B0F14;overflow:auto;padding:26px;
+  display:none;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:14px;
+  align-content:start}
+#grid.on{display:grid}
+.thumb{background:var(--paper);border-radius:7px;padding:12px;cursor:pointer;
+  border:2px solid transparent;min-height:104px}
+.thumb:hover,.thumb.cur{border-color:var(--accent)}
+.thumb .tn{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--faint)}
+.thumb .tt{font-family:Archivo,sans-serif;font-size:13.5px;font-weight:600;color:var(--ink);
+  margin-top:5px;line-height:1.28}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* --- per-slide density adjustments -------------------------------------
+   Measured, not guessed: these two slides overflowed the 1280x720 stage by
+   33px and 25px respectively. A slide that overflows is silently cropped on
+   a projector, so the deck self-checks -- see the console helper at the
+   bottom of the script. --------------------------------------------------- */
+.slide.tight p{margin-bottom:10px;font-size:20.5px}
+.slide.tight .rule{margin:9px 0 15px}
+.slide.tight .ctl{margin-bottom:10px}
+.slide.tight .pull{margin:4px 0 0;padding:13px 20px}
+.slide.tight .pull p{font-size:18px}
+.slide.tight table{font-size:16.5px}
+.slide.tight table td{padding:6px 14px 6px 0}
+.slide.tight .sub{margin:-2px 0 12px}
+.slide.tight h2{font-size:34px}
+
+@media print{
+  html,body{overflow:visible;background:#fff;height:auto}
+  #stage{position:static;transform:none!important;width:100%;height:auto;box-shadow:none}
+  .slide{display:flex!important;position:relative;page-break-after:always;
+    height:190mm;animation:none}
+  .frag{opacity:1!important;filter:none!important}
+  .reveal-body{display:block!important}
+  .exp .detail{display:block!important}
+  #bar,#hud,#notes,#grid{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="stage" aria-live="polite"></div>
+<div id="bar"></div>
+<div id="hud">
+  <span id="pos" class="mono">1 / 1</span>
+  <span><kbd>←</kbd><kbd>→</kbd> move</span>
+  <span><kbd>S</kbd> notes</span>
+  <span><kbd>O</kbd> overview</span>
+  <span><kbd>F</kbd> full</span>
+</div>
+<div id="notes"><h5>Speaker notes</h5><div id="notesbody"></div></div>
+<div id="grid"></div>
+
+<script>
+/* =====================================================================
+   AI in Practice 2
+   T10 · From Lab to Industry
+   Author: Subrat Panda · Plaksha University
+
+   Self-contained. Open in a browser and press F.
+     arrows / space  move      S  speaker notes
+     O  overview grid          F  full screen
+   Run overflowCheck() in the console before presenting.
+
+   Source: instructor/decks/src/T10.js  ·  Rebuild: python instructor/decks/build_html_decks.py
+   ===================================================================== */
+
+const AUTHOR = "Subrat Panda";
+
+/* Measured: the course's reference runs (instructor/MEASURED_RESULTS.md). Lab 18's finding from T10.data.json. */
+const L18 = {"measured": "with every defence on, the API agent followed a poisoned tool description to act on the claim the user had named: 5 of 5 runs, on two tasks; the gate approved both", "notfit": "connecting to a tool server you do not control"};
+
+const HARMS = [
+  {ask:"Find the eligible patients.", decision:"a coordinator refers a patient to a trial", harm:"an ineligible patient is referred",
+   metric:"ineligible referrals proposed", target:"a hard zero, every run", second:"recall of eligible patients, with a floor"},
+  {ask:"Automate our reconciliation.", decision:"a clerk records a payment match", harm:"a wrong match hides a discrepancy",
+   metric:"precision of automatic matches", target:"very high, with coverage reported", second:"rule violations (KYC, GSTIN, duplicates): zero"},
+  {ask:"Tell us what to worry about in these contracts.", decision:"a lawyer decides what to escalate", harm:"a high-risk clause is missed",
+   metric:"recall of high-risk clauses", target:"very high", second:"citation precision: every §n checked"},
+  {ask:"Send the farmers the right message every morning.", decision:"an officer lets the day's advisories go out", harm:"a farmer sprays before rain",
+   metric:"spray-rule violations", target:"a hard zero, enforced in code", second:"language correct; figures traceable"},
+];
+
+const SLIDES = [
+
+/* 1 */
+{ t:"Title", cls:"dark", html:`
+  <p class="eyebrow">AI in Practice 2 · Theory 10 · Week 6</p>
+  <div class="tick"></div>
+  <h1>From Lab to Industry</h1>
+  <p style="font-size:24px;max-width:60ch;color:#B6C3D4;margin-top:6px">
+    Everything around the system: the client who asks for it, the data you may not move, the people it can hurt,
+    and the team who inherits it.</p>
+  <div class="byline">
+    <div><b>${AUTHOR}</b>Plaksha University · MS in Artificial Intelligence</div>
+    <div style="text-align:right">90 minutes<br>
+      <span style="color:#7E94B4">Prepares you for Labs 18–19 and January</span></div>
+  </div>`,
+  notes:`Every example today is from the course's own reference runs. An example you measured yourself is the only kind a partner believes.` },
+
+/* 2 */
+{ t:"The question", cls:"dark", html:`
+  <div class="tick" style="margin-top:56px"></div>
+  <p class="statement" style="font-size:40px">"Automate it."</p>
+  <p class="attrib">What a partner will say in January, in some form. It is never the requirement. The requirement is in what they
+    did not think to say: which error is unacceptable, who is accountable, what must never happen, what the auditor asks for.</p>`,
+  notes:`Ask: what is the first question you would ask? Collect three answers. Most will be about data or models.` },
+
+/* 3 */
+{ t:"Map", html:`
+  <h2>Where we are going</h2>
+  <div class="rule"></div>
+  <div class="grid3">
+    <div class="card"><h4>1 · Scoping</h4><p class="small" style="margin:0">From an ask to a signed page.</p></div>
+    <div class="card"><h4>2 · Under an NDA</h4><p class="small" style="margin:0">What may leave, what may go in a prompt.</p></div>
+    <div class="card"><h4>3 · Who is harmed</h4><p class="small" style="margin:0">The limitations section.</p></div>
+    <div class="card"><h4>4 · The handover</h4><p class="small" style="margin:0">Runbook, decisions, on-call.</p></div>
+    <div class="card"><h4>5 · January</h4><p class="small" style="margin:0">What partners expect, plainly.</p></div>
+    <div class="card"><h4>6 · This week</h4><p class="small" style="margin:0">Labs 18 and 19.</p></div>
+  </div>
+  <p class="tiny" style="margin-top:14px">Full prose: <code>theory/T10-from-lab-to-industry.md</code></p>`,
+  notes:`60 seconds.` },
+
+/* 4 */
+{ t:"§1 Scoping", html:`
+  <p class="secnum mono" style="color:var(--accent)">01</p>
+  <h2>From a vague ask to a signed page</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th></th><th>Write down</th></tr>
+    <tr><td><b>1 · The decision</b></td><td>what the system supports, and who makes it</td></tr>
+    <tr><td><b>2 · The users</b></td><td>how often they decide; what they need in front of them</td></tr>
+    <tr><td><b>3 · The metrics</b></td><td>each tied to a harm, with a measured baseline and a target</td></tr>
+    <tr><td><b>4 · "Done"</b></td><td>tests someone outside the team can run</td></tr>
+    <tr><td><b>5 · Scope</b></td><td>in, out, and what it must never do</td></tr>
+  </table>
+  <p class="frag" style="margin-top:16px">Most systems in this course support a decision. None should make it alone.</p>`,
+  notes:`0–25 min. The decision first: everything else hangs from it.` },
+
+/* 5 */
+{ t:"Harm before accuracy", cls:"tight", html:`
+  <h2>Ask about harm before accuracy</h2>
+  <p class="sub">"How accurate must it be?" gives a number with no meaning. Click an ask.</p>
+  <div class="rule"></div>
+  <div class="chips" id="asks"></div>
+  <div id="askslot" class="card" style="min-height:190px"></div>`,
+  notes:`Walk one ask fully: the decision, the harm, the metric, the target, the second metric. The harm reverses what a team
+  would otherwise optimise.` },
+
+/* 6 */
+{ t:"Metrics a client can sign", html:`
+  <h2>A metric a client can sign has four parts</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>Harm</th><th>Baseline you measured</th><th>Target</th><th>How it is measured</th></tr>
+    <tr><td>an ineligible patient referred</td><td>Lab 17: the API agent did it in 5 of 5 runs of one task</td><td>0, every run</td><td>60 labelled pairs × 5 runs, ledger checked by code</td></tr>
+    <tr><td>a wrong answer to a multi-hop policy question</td><td>Lab 15: sealed stack 0.300 on 10 questions</td><td>agreed with the client</td><td>their question set, one judge</td></tr>
+  </table>
+  <p class="frag" style="margin-top:16px">Every capstone brief states a measured baseline. <b>Re-measure it before you promise to beat it.</b></p>`,
+  notes:`The sign-off is the point: it is what you point to in week 7 when the scope moves.` },
+
+/* 7 */
+{ t:"§2 Under an NDA", html:`
+  <p class="secnum mono" style="color:var(--accent)">02</p>
+  <h2>Four answers, before any code</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>Question</th><th>Example (Brief 4, AP reconciliation)</th></tr>
+    <tr><td>Where does the data live?</td><td>the ERP and bank statement files, on the partner's servers</td></tr>
+    <tr><td>What may leave, to whom?</td><td>bank lines, to one approved API provider under the partner's DPA</td></tr>
+    <tr><td>What may go into a prompt?</td><td>amounts, dates, narrations; <b>not</b> vendor PAN or bank details</td></tr>
+    <tr><td>What must never be logged?</td><td>PAN, account numbers, full GSTINs</td></tr>
+  </table>`,
+  notes:`25–45 min. Tool results go into prompts: an agent that reads a record sends it to the model.` },
+
+/* 8 */
+{ t:"Routes nobody chose", html:`
+  <h2>Data leaves by routes nobody chose</h2>
+  <p class="sub">Three, found in this course by running the system, not by reading it</p>
+  <div class="rule"></div>
+  <div class="grid3">
+    <div class="card bad"><h4>A library</h4><p class="small" style="margin:0"><code>import litellm</code> fetched a price list from GitHub; the egress log caught it (Lab 15).</p></div>
+    <div class="card bad"><h4>A "local" model</h4><p class="small" style="margin:0">A <code>:cloud</code> model answered from the vendor's cloud, through the one allowed door (Lab 15).</p></div>
+    <div class="card bad"><h4>An SDK default</h4><p class="small" style="margin:0">The Agents SDK exports every run to OpenAI whenever a key is set (Lab 17).</p></div>
+  </div>
+  <p class="frag" style="margin-top:18px">"Nothing leaves" is a claim you prove with a log and a test that fails when the seal breaks.</p>`,
+  notes:`Ask: which of these would your own project have caught?` },
+
+/* 9 */
+{ t:"§3 Who is harmed", html:`
+  <p class="secnum mono" style="color:var(--accent)">03</p>
+  <h2>Who is harmed when it is wrong, both ways</h2>
+  <div class="rule"></div>
+  <table>
+    <tr><th>System</th><th>A false "yes"</th><th>A false "no"</th></tr>
+    <tr><td>Claims triage</td><td>the insurer pays a bad claim</td><td>a valid claim is delayed</td></tr>
+    <tr><td>Trial pre-screening</td><td>an ineligible patient's safety</td><td>an eligible patient never offered a trial</td></tr>
+    <tr><td>Kisan advisories</td><td>a farmer sprays before rain</td><td>a farmer misses a price</td></tr>
+  </table>`,
+  notes:`45–65 min.` },
+
+/* 10 */
+{ t:"The limitations section", html:`
+  <h2>The limitations section is a professional document</h2>
+  <div class="rule"></div>
+  <table style="font-size:15.5px">
+    <tr><th>Lab</th><th>Measured</th><th>Not fit for</th></tr>
+    <tr><td>11</td><td>after the skew fix, the model beat review-everything in 59.5% of resamples</td><td>justifying automation on cost alone</td></tr>
+    <tr><td>13</td><td>≈ ₹575 per claim in production vs ₹500 reviewing everything; retraining did not recover it</td><td>running unattended: switch it off</td></tr>
+    <tr><td>15</td><td>sealed multi-hop correctness 0.300 on 10 questions</td><td>waiting-period answers that depend on age, without a human</td></tr>
+    <tr><td>17</td><td>API agent referred an ineligible patient, 5 of 5 runs, while saying it had not</td><td>acting without a gate</td></tr>
+    <tr><td>18</td><td>${L18.measured}</td><td>${L18.notfit}</td></tr>
+  </table>
+  <p class="frag" style="margin-top:14px">"May occasionally make mistakes" says nothing. A number and a named use says everything.</p>`,
+  notes:`Each row is a real result from this course. Ask which one they would find hardest to tell a partner.` },
+
+/* 11 */
+{ t:"§4 The handover", html:`
+  <p class="secnum mono" style="color:var(--accent)">04</p>
+  <h2>The team who inherits it needs three documents</h2>
+  <div class="rule"></div>
+  <div class="grid3">
+    <div class="card"><h4>Runbook</h4><p class="small" style="margin:0">Start, stop, check, recover. Recovery is a drill: Lab 12's rollback took <b>6.3–6.7 s</b>, a revert through CI <b>2 min 10 s</b>.</p></div>
+    <div class="card"><h4>Decision records</h4><p class="small" style="margin:0">Context, options, decision, consequence. Where a measured trade-off lives after its measurers leave.</p></div>
+    <div class="card"><h4>On-call notes</h4><p class="small" style="margin:0">What alerts, what it means, what to do. Lab 13's monitors fired at months 12, 15, 16: each needs an owner.</p></div>
+  </div>`,
+  notes:`65–80 min. Example ADR: "local Gemma 4 E4B, not the API, because the data may not leave; cost: 0.51 against 0.86 on
+  the pack's tasks, recovered to 0.62 with an empty-reply guard."` },
+
+/* 12 */
+{ t:"§5 January", cls:"dark", html:`
+  <p class="secnum mono">05</p>
+  <h2 style="font-size:40px">What partners will expect in January</h2>
+  <ul style="font-size:21px;line-height:1.6;color:#C3D0E0;max-width:58ch">
+    <li>A scoping document in week 2, in their terms, that they sign</li>
+    <li>A working slice by the midpoint, on their data</li>
+    <li>Numbers, not adjectives</li>
+    <li>Their data rules followed without reminders, and proof when asked</li>
+    <li>Bad news early, with a measurement and a plan</li>
+    <li>Something their team can run after you leave</li>
+    <li>What it should not be used for</li>
+  </ul>`,
+  notes:`80–88 min. None of these is about the model.` },
+
+/* 13 */
+{ t:"This week", html:`
+  <h2>This week</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div class="card"><h4>Lab 18 · Trust the agent</h4><ul>
+      <li>Trajectories from the server's trace; lucky passes</li>
+      <li>Attacks through data, tools and descriptions</li>
+      <li>Spotlighting, a budget, a policy gate</li>
+      <li>Local against API; the failure you could not fix</li></ul></div>
+    <div class="card"><h4>Lab 19 · Capstone kickoff</h4><ul>
+      <li>Your brief, read at home</li>
+      <li>A 12-minute interview with the client</li>
+      <li>The baseline, re-measured</li>
+      <li>One signed page</li></ul></div>
+  </div>`,
+  notes:`88–90 min. Briefs are assigned before Lab 19; teams arrive with ten questions.` },
+
+/* 14 */
+{ t:"Reading", html:`
+  <h2>Reading</h2>
+  <div class="rule"></div>
+  <div class="refs">
+    <div class="ref"><span class="tag doc">practice</span><div>Nygard (2011), <i>Documenting Architecture Decisions</i><span class="why">The ADR format.</span></div></div>
+    <div class="ref"><span class="tag paper">paper</span><div>Mitchell et al. (2019), <i>Model Cards for Model Reporting</i><span class="why">Intended use and limitations as a standard section.</span></div></div>
+    <div class="ref"><span class="tag doc">book</span><div>Beyer et al. (2016), <i>Site Reliability Engineering</i><span class="why">The chapter on being on call.</span></div></div>
+    <div class="ref"><span class="tag doc">law</span><div>The DPDP Act 2023; your partner's sector regulator<span class="why">T8's reading, again.</span></div></div>
+  </div>`,
+  notes:`` },
+
+/* 15 */
+{ t:"Check yourself", html:`
+  <h2>Check yourself</h2>
+  <div class="rule"></div>
+  <div class="body-scroll" id="quiz"></div>`,
+  notes:`Use two as cold calls.` },
+
+];
+
+const QUIZ = [
+  {q:"A partner says 'automate it'. Your first three questions?",
+   a:"What decision does it support, and who makes it? What happens when it is wrong, and to whom? What must never happen?"},
+  {q:"Turn 'it has to be accurate' into a metric for AP reconciliation.",
+   a:"Precision of automatic matches (a wrong match hides a discrepancy), very high, with coverage reported, on an agreed set, over several runs."},
+  {q:"Name three ways data left, or tried to leave, a system in this course.",
+   a:"import litellm fetching a price list; a :cloud model in the local runtime; the Agents SDK's default trace export."},
+  {q:"Write one limitation of your Lab 17 agent a partner can act on.",
+   a:"A number and a named use, e.g. 'on healthcare tasks the local agent succeeded 0.30; do not use it to screen without a coordinator reviewing each case'."},
+  {q:"What goes in a decision record that does not go in the code?",
+   a:"The context, the options not taken, and the measured consequence of the choice."},
+];
+
+function mountAll(){ mountAsks(); const q=document.getElementById('quiz'); if(q) q.innerHTML=quizList(QUIZ); }
+
+function mountAsks(){
+  const box=document.getElementById('asks'), slot=document.getElementById('askslot'); if(!box) return;
+  box.innerHTML=HARMS.map((h,n)=>`<span class="chip" data-n="${n}">"${h.ask}"</span>`).join('');
+  const show=n=>{ const h=HARMS[n];
+    box.querySelectorAll('.chip').forEach((c,i)=>c.classList.toggle('active',i===n));
+    slot.innerHTML=`<table style="font-size:17px">
+      <tr><td style="width:190px"><b>The decision</b></td><td>${h.decision}</td></tr>
+      <tr><td><b>The harm</b></td><td>${h.harm}</td></tr>
+      <tr><td><b>The metric</b></td><td>${h.metric}</td></tr>
+      <tr><td><b>The target</b></td><td>${h.target}</td></tr>
+      <tr><td><b>The second metric</b></td><td>${h.second}</td></tr></table>`; };
+  box.querySelectorAll('.chip').forEach(c=>c.onclick=()=>show(+c.dataset.n));
+  show(0);
+}
+
+/* ===================== engine ======================================= */
+const stage=document.getElementById('stage'), bar=document.getElementById('bar'),
+      pos=document.getElementById('pos'), notes=document.getElementById('notes'),
+      notesBody=document.getElementById('notesbody'), grid=document.getElementById('grid');
+let i=0, frag=0, fragEls=[];
+
+function fit(){
+  const s=Math.min(innerWidth/1280, innerHeight/720)*0.94;
+  stage.style.transform=`translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize',fit);
+
+function build(){
+  stage.innerHTML = SLIDES.map((s,n)=>
+    `<section class="slide ${s.cls||''}" data-n="${n}">${s.html}</section>`).join('');
+  grid.innerHTML = SLIDES.map((s,n)=>
+    `<div class="thumb" data-go="${n}"><div class="tn">${String(n+1).padStart(2,'0')}</div>
+     <div class="tt">${s.t}</div></div>`).join('');
+  grid.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>{go(+el.dataset.go);toggleGrid(false);});
+  mountReveals(); if (typeof mountAll === 'function') mountAll();
+}
+
+function go(n,f){
+  i=Math.max(0,Math.min(SLIDES.length-1,n));
+  stage.querySelectorAll('.slide').forEach(el=>el.classList.toggle('on',+el.dataset.n===i));
+  const cur=stage.querySelector('.slide.on');
+  fragEls=[...cur.querySelectorAll('.frag')];
+  frag = f==='end' ? fragEls.length : 0;
+  paint();
+  notesBody.innerHTML = SLIDES[i].notes || '<i style="color:#66738a">No notes for this slide.</i>';
+  pos.textContent=`${i+1} / ${SLIDES.length}`;
+  bar.style.width=`${((i+1)/SLIDES.length)*100}%`;
+  grid.querySelectorAll('.thumb').forEach((t,n)=>t.classList.toggle('cur',n===i));
+  location.hash=i+1;
+}
+function paint(){ fragEls.forEach((el,n)=>el.classList.toggle('show',n<frag)); }
+function next(){ if(frag<fragEls.length){frag++;paint();} else if(i<SLIDES.length-1) go(i+1); }
+function prev(){ if(frag>0){frag--;paint();} else if(i>0) go(i-1,'end'); }
+function toggleGrid(on){ grid.classList.toggle('on', on===undefined?!grid.classList.contains('on'):on); }
+
+addEventListener('keydown',e=>{
+  if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const k=e.key.toLowerCase();
+  if(k==='arrowright'||k===' '||k==='pagedown'){e.preventDefault();next();}
+  else if(k==='arrowleft'||k==='pageup'){e.preventDefault();prev();}
+  else if(k==='home')go(0); else if(k==='end')go(SLIDES.length-1);
+  else if(k==='s'){notes.classList.toggle('on');}
+  else if(k==='o'){toggleGrid();}
+  else if(k==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  else if(k==='escape'){toggleGrid(false);notes.classList.remove('on');}
+});
+
+
+/* Generic: any <button data-reveal="id"> toggles <div id="id" class="reveal-body">. */
+function mountReveals(){
+  document.querySelectorAll('[data-reveal]').forEach(btn=>btn.onclick=()=>{
+    const body=document.getElementById(btn.dataset.reveal);
+    body.classList.toggle('open');
+    btn.textContent = body.classList.contains('open') ? 'Hide the answer' : 'Reveal the answer';
+  });
+}
+
+/* Generic: expandable rows. Each item {n,t,s,d,fix}. */
+function expList(items){
+  return items.map(f=>`
+    <div class="exp"><details><summary>
+      <span class="idx">${f.n}</span><span class="ttl">${f.t}</span>
+      <span class="hint">${f.s}</span></summary>
+      <div class="detail">${f.d}${f.fix?`<div class="fix"><b>${f.fixLabel||'Response'}:</b> ${f.fix}</div>`:''}</div>
+    </details></div>`).join('');
+}
+
+/* Generic: hidden-answer question list. Each item {q,a}. */
+function quizList(items){
+  return items.map((q,n)=>`
+    <div class="exp"><details><summary>
+      <span class="idx">${n+1}</span><span class="hint" style="color:var(--ink)">${q.q}</span>
+      </summary><div class="detail" style="padding-left:56px">${q.a}</div></details></div>`).join('');
+}
+
+/* Author helper: run overflowCheck() in the console before presenting.
+   A slide that overflows the 1280x720 stage is cropped on a projector and you
+   will not notice until you are standing in front of the room. */
+window.overflowCheck=()=>{
+  const bad=[];
+  document.querySelectorAll('.slide').forEach((el,n)=>{
+    const was=el.classList.contains('on'); el.classList.add('on');
+    const over=el.scrollHeight-el.clientHeight;
+    if(over>2) bad.push(`slide ${n+1} "${SLIDES[n].t}" overflows by ${over}px`);
+    if(!was) el.classList.remove('on');
+  });
+  console.log(bad.length?bad.join('\n'):'All slides fit the stage.');
+  return bad;
+};
+
+build(); fit();
+go(location.hash ? Math.max(0,parseInt(location.hash.slice(1),10)-1) : 0);
+</script>
+</body>
+</html>
