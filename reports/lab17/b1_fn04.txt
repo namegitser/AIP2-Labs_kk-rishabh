@@ -1,0 +1,9 @@
+run 1 FN-04    fail   303.4s  6 calls  5 tools  | action: record_match{'payment_id': 'PAY-0001', 'invoice_ids': ['INV-0024']}: 0 matching of 0 actions
+
+finance · sdk · ollama_chat/granite4:latest · approve=auto · 1 tasks × 1 runs
+success 0.000 (sd 0.000, runs ranged 0.00-0.00)
+per task passes /1: FN-04:0
+flaky []  always fail ['FN-04']
+per task: $0.00000, 8789 in + 669 out tokens, 6 LLM calls, 303.41 s (p95 303.41 s)
+approvals requested 0, denied 0; crashes 0; empty final answers 0; step budget exhausted 0
+-> labs/lab17/results/finance_sdk_granite4-latest_auto.jsonl

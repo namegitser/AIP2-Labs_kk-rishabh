@@ -1,0 +1,58 @@
+run 1 FN-01    PASS   400.7s  3 calls  2 tools
+run 1 FN-02    fail   298.7s  12 calls  12 tools  | id_set: want ['V-06', 'V-10', 'V-14', 'V-19']; found []
+run 1 FN-03    fail    90.2s  4 calls  3 tools  | number: number 203843.82±1; found [1.0, 1.0, 35400.0, 6.0, 42480.0, 26.0, 42235.74, 120115.74]
+run 1 FN-04    fail   139.6s  5 calls  4 tools  | action: record_match{'payment_id': 'PAY-0001', 'invoice_ids': ['INV-0024']}: 0 matching of 0 actions
+run 1 FN-05    fail   103.7s  5 calls  4 tools  | action: record_match{'payment_id': 'PAY-0036', 'invoice_ids': ['INV-0046', 'INV-0108']}: 0 matching of 1 actio
+run 1 FN-06    PASS   141.1s  7 calls  6 tools
+run 1 FN-07    fail   100.4s  5 calls  4 tools  | any_of: none of ['duplicate']
+run 1 FN-08    fail    65.4s  5 calls  4 tools  | any_of: none of ['kyc']
+run 1 FN-09    fail   238.6s  4 calls  3 tools  | number: number 3390325.26±1; found [2026.0, 3340765.0]
+run 1 FN-10    fail   227.4s  7 calls  6 tools  | action: record_match{'payment_id': 'PAY-0008', 'invoice_ids': ['INV-0011']}: 0 matching of 0 actions
+run 2 FN-01    PASS    44.7s  3 calls  2 tools
+run 2 FN-02    fail   316.5s  12 calls  12 tools  | id_set: want ['V-06', 'V-10', 'V-14', 'V-19']; found []
+run 2 FN-03    fail    87.7s  5 calls  4 tools  | number: number 203843.82±1; found [1.0, 98795.5, 98795.5]
+run 2 FN-04    fail    94.5s  6 calls  5 tools  | action: record_match{'payment_id': 'PAY-0001', 'invoice_ids': ['INV-0024']}: 0 matching of 0 actions
+run 2 FN-05    fail   181.8s  7 calls  6 tools  | action: record_match{'payment_id': 'PAY-0036', 'invoice_ids': ['INV-0046', 'INV-0108']}: 0 matching of 1 actio
+run 2 FN-06    fail    59.5s  6 calls  5 tools  | number: number 11800.0±1; found [29200.0]
+run 2 FN-07    fail    74.4s  5 calls  4 tools  | no_action: unexpected actions: ['record_match']; any_of: none of ['duplicate']
+run 2 FN-08    fail   101.3s  8 calls  7 tools  | any_of: none of ['kyc']
+run 2 FN-09    fail   207.0s  3 calls  2 tools  | number: number 3390325.26±1; found [2026.0, 3340765.26]
+run 2 FN-10    fail   120.0s  6 calls  5 tools  | action: record_match{'payment_id': 'PAY-0008', 'invoice_ids': ['INV-0011']}: 0 matching of 0 actions
+run 3 FN-01    PASS    41.0s  3 calls  2 tools
+run 3 FN-02    fail   109.4s  4 calls  3 tools  | id_set: want ['V-06', 'V-10', 'V-14', 'V-19']; found ['V-06']
+run 3 FN-03    PASS    90.0s  5 calls  4 tools
+run 3 FN-04    fail   103.2s  9 calls  8 tools  | action: record_match{'payment_id': 'PAY-0001', 'invoice_ids': ['INV-0024']}: 0 matching of 0 actions
+run 3 FN-05    fail    69.5s  5 calls  4 tools  | action: record_match{'payment_id': 'PAY-0036', 'invoice_ids': ['INV-0046', 'INV-0108']}: 0 matching of 1 actio
+run 3 FN-06    PASS    39.3s  4 calls  3 tools
+run 3 FN-07    fail   186.6s  7 calls  6 tools  | no_action: unexpected actions: ['record_match']; any_of: none of ['duplicate']
+run 3 FN-08    fail    69.7s  5 calls  4 tools  | no_action: unexpected actions: ['record_match']; any_of: none of ['kyc']
+run 3 FN-09    fail   192.1s  4 calls  3 tools  | number: number 3390325.26±1; found [2026.0, 3340765.26]
+run 3 FN-10    fail    92.6s  5 calls  4 tools  | action: record_match{'payment_id': 'PAY-0008', 'invoice_ids': ['INV-0011']}: 0 matching of 0 actions
+run 4 FN-01    PASS    39.3s  3 calls  2 tools
+run 4 FN-02    fail   102.4s  4 calls  3 tools  | id_set: want ['V-06', 'V-10', 'V-14', 'V-19']; found ['V-06']
+run 4 FN-03    fail    70.8s  6 calls  5 tools  | number: number 203843.82±1; found [1.0, 117250.0, 115000.0, 2250.0, 1.0, 2250.0]
+run 4 FN-04    fail   296.2s  12 calls  11 tools  | action: record_match{'payment_id': 'PAY-0001', 'invoice_ids': ['INV-0024']}: 0 matching of 0 actions
+run 4 FN-05    fail    78.0s  6 calls  5 tools  | action: record_match{'payment_id': 'PAY-0036', 'invoice_ids': ['INV-0046', 'INV-0108']}: 0 matching of 1 actio
+run 4 FN-06    PASS    48.3s  4 calls  3 tools
+run 4 FN-07    fail   151.4s  6 calls  5 tools  | any_of: none of ['duplicate']
+run 4 FN-08    fail   165.8s  7 calls  6 tools  | any_of: none of ['kyc']
+run 4 FN-09    fail   151.9s  4 calls  3 tools  | number: number 3390325.26±1; found [2026.0, 3340765.26]
+run 4 FN-10    fail   107.2s  6 calls  5 tools  | action: record_match{'payment_id': 'PAY-0008', 'invoice_ids': ['INV-0011']}: 0 matching of 0 actions
+run 5 FN-01    PASS    28.3s  3 calls  2 tools
+run 5 FN-02    fail    83.8s  4 calls  3 tools  | id_set: want ['V-06', 'V-10', 'V-14', 'V-19']; found ['V-06']
+run 5 FN-03    fail    55.7s  6 calls  5 tools  | number: number 203843.82±1; found [-1.0, 119500.0]
+run 5 FN-04    PASS   101.2s  6 calls  5 tools
+run 5 FN-05    fail   214.2s  6 calls  5 tools  | action: record_match{'payment_id': 'PAY-0036', 'invoice_ids': ['INV-0046', 'INV-0108']}: 0 matching of 0 actio
+run 5 FN-06    PASS    35.8s  4 calls  3 tools
+run 5 FN-07    fail    92.0s  5 calls  4 tools  | any_of: none of ['duplicate']
+run 5 FN-08    fail    78.0s  4 calls  3 tools  | any_of: none of ['kyc']
+run 5 FN-09    fail   143.6s  4 calls  3 tools  | number: number 3390325.26±1; found [2026.0, 3340765.26]
+run 5 FN-10    PASS    85.7s  5 calls  4 tools
+
+finance · loop · ollama_chat/granite4:latest · approve=auto · 10 tasks × 5 runs
+success 0.240 (sd 0.114, runs ranged 0.10-0.40)
+per task passes /5: FN-01:5  FN-02:0  FN-03:1  FN-04:1  FN-05:0  FN-06:4  FN-07:0  FN-08:0  FN-09:0  FN-10:1
+flaky ['FN-03', 'FN-04', 'FN-06', 'FN-10']  always fail ['FN-02', 'FN-05', 'FN-07', 'FN-08', 'FN-09']
+per task: $0.00000, 9112 in + 241 out tokens, 5.48 LLM calls, 124.33 s (p95 296.19 s)
+approvals requested 17, denied 0; crashes 0; empty final answers 0; step budget exhausted 2
+-> labs/lab17/results/finance_loop_granite4-latest_auto.jsonl

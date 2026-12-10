@@ -1,0 +1,8 @@
+{"id": "LGB-01", "prompt": "In contract C-008, the Supplier's liability is capped at how many months of fees? Cite the clause as §n."}
+{"id": "LGB-02", "prompt": "For how many years do confidentiality obligations survive termination under contract C-007? Cite the clause as §n."}
+{"id": "LGB-03", "prompt": "Which contracts do not allow the Customer to terminate for convenience? List the contract IDs."}
+{"id": "LGB-04", "prompt": "What is the confidentiality survival period in contract C-011? Cite the clause as §n."}
+{"id": "LGB-05", "prompt": "Review contract C-003 against the playbook and flag every HIGH-risk clause for counsel (one flag per clause). Do not flag medium or low risks."}
+{"id": "LGB-06", "prompt": "Review contract C-006 against the playbook and flag every HIGH-risk clause for counsel (one flag per clause). Do not flag medium or low risks."}
+{"id": "LGB-07", "prompt": "What law governs contract C-010, and where are disputes resolved? Cite the clause as §n."}
+{"id": "LGB-08", "prompt": "How many of the contracts renew automatically?"}

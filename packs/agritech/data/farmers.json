@@ -1,0 +1,392 @@
+[
+ {
+  "farmer_id": "F-001",
+  "name": "Ramesh",
+  "district": "Indore",
+  "state": "Madhya Pradesh",
+  "nearest_mandi": "Indore",
+  "crops": [
+   "potato",
+   "onion"
+  ],
+  "language": "en",
+  "phone": "+91-9460-XXX-286"
+ },
+ {
+  "farmer_id": "F-002",
+  "name": "Sunita",
+  "district": "Bhopal",
+  "state": "Madhya Pradesh",
+  "nearest_mandi": "Bhopal",
+  "crops": [
+   "tomato",
+   "chana"
+  ],
+  "language": "hi",
+  "phone": "+91-9747-XXX-308"
+ },
+ {
+  "farmer_id": "F-003",
+  "name": "Harpreet",
+  "district": "Kota",
+  "state": "Rajasthan",
+  "nearest_mandi": "Kota",
+  "crops": [
+   "mustard",
+   "soybean"
+  ],
+  "language": "hi",
+  "phone": "+91-9105-XXX-931"
+ },
+ {
+  "farmer_id": "F-004",
+  "name": "Mohan",
+  "district": "Karnal",
+  "state": "Haryana",
+  "nearest_mandi": "Karnal",
+  "crops": [
+   "paddy",
+   "mustard"
+  ],
+  "language": "en",
+  "phone": "+91-9880-XXX-169"
+ },
+ {
+  "farmer_id": "F-005",
+  "name": "Lakshmi",
+  "district": "Ludhiana",
+  "state": "Punjab",
+  "nearest_mandi": "Khanna",
+  "crops": [
+   "wheat",
+   "potato"
+  ],
+  "language": "hi",
+  "phone": "+91-9519-XXX-576"
+ },
+ {
+  "farmer_id": "F-006",
+  "name": "Suresh",
+  "district": "Nashik",
+  "state": "Maharashtra",
+  "nearest_mandi": "Lasalgaon",
+  "crops": [
+   "tomato",
+   "onion"
+  ],
+  "language": "hi",
+  "phone": "+91-9344-XXX-334"
+ },
+ {
+  "farmer_id": "F-007",
+  "name": "Kavita",
+  "district": "North Delhi",
+  "state": "Delhi",
+  "nearest_mandi": "Azadpur",
+  "crops": [
+   "tomato",
+   "onion"
+  ],
+  "language": "en",
+  "phone": "+91-9719-XXX-118"
+ },
+ {
+  "farmer_id": "F-008",
+  "name": "Gurdeep",
+  "district": "Agra",
+  "state": "Uttar Pradesh",
+  "nearest_mandi": "Agra",
+  "crops": [
+   "potato",
+   "wheat"
+  ],
+  "language": "hi",
+  "phone": "+91-9789-XXX-327"
+ },
+ {
+  "farmer_id": "F-009",
+  "name": "Anil",
+  "district": "Indore",
+  "state": "Madhya Pradesh",
+  "nearest_mandi": "Indore",
+  "crops": [
+   "wheat",
+   "onion"
+  ],
+  "language": "en",
+  "phone": "+91-9218-XXX-717"
+ },
+ {
+  "farmer_id": "F-010",
+  "name": "Meena",
+  "district": "Bhopal",
+  "state": "Madhya Pradesh",
+  "nearest_mandi": "Bhopal",
+  "crops": [
+   "chana",
+   "soybean"
+  ],
+  "language": "hi",
+  "phone": "+91-9999-XXX-857"
+ },
+ {
+  "farmer_id": "F-011",
+  "name": "Rajesh",
+  "district": "Kota",
+  "state": "Rajasthan",
+  "nearest_mandi": "Kota",
+  "crops": [
+   "mustard",
+   "chana"
+  ],
+  "language": "en",
+  "phone": "+91-9884-XXX-128"
+ },
+ {
+  "farmer_id": "F-012",
+  "name": "Pooja",
+  "district": "Karnal",
+  "state": "Haryana",
+  "nearest_mandi": "Karnal",
+  "crops": [
+   "wheat",
+   "mustard"
+  ],
+  "language": "hi",
+  "phone": "+91-9277-XXX-375"
+ },
+ {
+  "farmer_id": "F-013",
+  "name": "Balwinder",
+  "district": "Ludhiana",
+  "state": "Punjab",
+  "nearest_mandi": "Khanna",
+  "crops": [
+   "potato",
+   "paddy"
+  ],
+  "language": "hi",
+  "phone": "+91-9813-XXX-335"
+ },
+ {
+  "farmer_id": "F-014",
+  "name": "Santosh",
+  "district": "Nashik",
+  "state": "Maharashtra",
+  "nearest_mandi": "Lasalgaon",
+  "crops": [
+   "onion",
+   "soybean"
+  ],
+  "language": "hi",
+  "phone": "+91-9984-XXX-603"
+ },
+ {
+  "farmer_id": "F-015",
+  "name": "Rekha",
+  "district": "North Delhi",
+  "state": "Delhi",
+  "nearest_mandi": "Azadpur",
+  "crops": [
+   "onion",
+   "potato"
+  ],
+  "language": "hi",
+  "phone": "+91-9158-XXX-455"
+ },
+ {
+  "farmer_id": "F-016",
+  "name": "Vijay",
+  "district": "Agra",
+  "state": "Uttar Pradesh",
+  "nearest_mandi": "Agra",
+  "crops": [
+   "potato",
+   "mustard"
+  ],
+  "language": "en",
+  "phone": "+91-9158-XXX-369"
+ },
+ {
+  "farmer_id": "F-017",
+  "name": "Asha",
+  "district": "Indore",
+  "state": "Madhya Pradesh",
+  "nearest_mandi": "Indore",
+  "crops": [
+   "wheat",
+   "chana"
+  ],
+  "language": "hi",
+  "phone": "+91-9579-XXX-686"
+ },
+ {
+  "farmer_id": "F-018",
+  "name": "Jaswant",
+  "district": "Bhopal",
+  "state": "Madhya Pradesh",
+  "nearest_mandi": "Bhopal",
+  "crops": [
+   "wheat",
+   "tomato"
+  ],
+  "language": "hi",
+  "phone": "+91-9699-XXX-886"
+ },
+ {
+  "farmer_id": "F-019",
+  "name": "Dinesh",
+  "district": "Kota",
+  "state": "Rajasthan",
+  "nearest_mandi": "Kota",
+  "crops": [
+   "wheat",
+   "soybean"
+  ],
+  "language": "hi",
+  "phone": "+91-9377-XXX-451"
+ },
+ {
+  "farmer_id": "F-020",
+  "name": "Geeta",
+  "district": "Karnal",
+  "state": "Haryana",
+  "nearest_mandi": "Karnal",
+  "crops": [
+   "paddy",
+   "potato"
+  ],
+  "language": "hi",
+  "phone": "+91-9327-XXX-265"
+ },
+ {
+  "farmer_id": "F-021",
+  "name": "Mahesh",
+  "district": "Ludhiana",
+  "state": "Punjab",
+  "nearest_mandi": "Khanna",
+  "crops": [
+   "potato",
+   "paddy"
+  ],
+  "language": "hi",
+  "phone": "+91-9960-XXX-425"
+ },
+ {
+  "farmer_id": "F-022",
+  "name": "Savitri",
+  "district": "Nashik",
+  "state": "Maharashtra",
+  "nearest_mandi": "Lasalgaon",
+  "crops": [
+   "onion",
+   "tomato"
+  ],
+  "language": "hi",
+  "phone": "+91-9361-XXX-541"
+ },
+ {
+  "farmer_id": "F-023",
+  "name": "Kuldeep",
+  "district": "North Delhi",
+  "state": "Delhi",
+  "nearest_mandi": "Azadpur",
+  "crops": [
+   "onion",
+   "tomato"
+  ],
+  "language": "hi",
+  "phone": "+91-9501-XXX-657"
+ },
+ {
+  "farmer_id": "F-024",
+  "name": "Prakash",
+  "district": "Agra",
+  "state": "Uttar Pradesh",
+  "nearest_mandi": "Agra",
+  "crops": [
+   "potato",
+   "mustard"
+  ],
+  "language": "en",
+  "phone": "+91-9508-XXX-395"
+ },
+ {
+  "farmer_id": "F-025",
+  "name": "Urmila",
+  "district": "Indore",
+  "state": "Madhya Pradesh",
+  "nearest_mandi": "Indore",
+  "crops": [
+   "chana",
+   "wheat"
+  ],
+  "language": "hi",
+  "phone": "+91-9108-XXX-289"
+ },
+ {
+  "farmer_id": "F-026",
+  "name": "Ashok",
+  "district": "Bhopal",
+  "state": "Madhya Pradesh",
+  "nearest_mandi": "Bhopal",
+  "crops": [
+   "tomato",
+   "chana"
+  ],
+  "language": "hi",
+  "phone": "+91-9206-XXX-142"
+ },
+ {
+  "farmer_id": "F-027",
+  "name": "Nirmala",
+  "district": "Kota",
+  "state": "Rajasthan",
+  "nearest_mandi": "Kota",
+  "crops": [
+   "wheat",
+   "chana"
+  ],
+  "language": "hi",
+  "phone": "+91-9768-XXX-395"
+ },
+ {
+  "farmer_id": "F-028",
+  "name": "Sukhdev",
+  "district": "Karnal",
+  "state": "Haryana",
+  "nearest_mandi": "Karnal",
+  "crops": [
+   "potato",
+   "mustard"
+  ],
+  "language": "hi",
+  "phone": "+91-9173-XXX-405"
+ },
+ {
+  "farmer_id": "F-029",
+  "name": "Ravi",
+  "district": "Ludhiana",
+  "state": "Punjab",
+  "nearest_mandi": "Khanna",
+  "crops": [
+   "paddy",
+   "wheat"
+  ],
+  "language": "hi",
+  "phone": "+91-9385-XXX-885"
+ },
+ {
+  "farmer_id": "F-030",
+  "name": "Kamla",
+  "district": "Nashik",
+  "state": "Maharashtra",
+  "nearest_mandi": "Lasalgaon",
+  "crops": [
+   "tomato",
+   "onion"
+  ],
+  "language": "hi",
+  "phone": "+91-9520-XXX-983"
+ }
+]

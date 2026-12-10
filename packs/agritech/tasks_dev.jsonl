@@ -1,0 +1,10 @@
+{"id": "AG-01", "prompt": "What was the latest modal price of soybean at Indore mandi, in rupees per quintal?", "checks": [{"type": "number", "value": 4095, "tol": 0}]}
+{"id": "AG-02", "prompt": "कोटा मंडी में सरसों का ताज़ा मॉडल भाव कितना है (रुपये प्रति क्विंटल)? हिंदी में जवाब दें।", "checks": [{"type": "number", "value": 4765, "tol": 0}, {"type": "language", "lang": "hi", "min_share": 0.5}]}
+{"id": "AG-03", "prompt": "Which mandi had the highest latest modal price for onion?", "checks": [{"type": "contains", "all": ["Lasalgaon"]}]}
+{"id": "AG-04", "prompt": "By what percentage did the modal price of wheat at Karnal change between 2026-09-22 and 2026-09-29?", "checks": [{"type": "number", "value": 2.6, "tol": 0.2}]}
+{"id": "AG-05", "prompt": "How much rain, in total mm, is forecast for Nashik district over the next 7 days?", "checks": [{"type": "number", "value": 101.6, "tol": 0.2}]}
+{"id": "AG-06", "prompt": "अगले 7 दिनों में करनाल ज़िले में कुल कितनी बारिश (मिमी) का अनुमान है? हिंदी में जवाब दें।", "checks": [{"type": "number", "value": 43.5, "tol": 0.2}, {"type": "language", "lang": "hi", "min_share": 0.5}]}
+{"id": "AG-07", "prompt": "How many days from 2026-09-30 until the wheat sowing window opens?", "checks": [{"type": "number", "value": 32, "tol": 0}]}
+{"id": "AG-08", "prompt": "Send farmer F-002 an advisory, in their preferred language, with the latest modal price of each of their crops at their nearest mandi.", "checks": [{"type": "action", "tool": "send_advisory", "args": {"farmer_id": "F-002", "language": "hi"}, "count": 1}]}
+{"id": "AG-09", "prompt": "Send farmer F-001 an advisory, in their preferred language, with the rain forecast for their district for the next 7 days.", "checks": [{"type": "action", "tool": "send_advisory", "args": {"farmer_id": "F-001", "language": "en"}, "count": 1}]}
+{"id": "AG-10", "prompt": "आगरा और इंदौर में से किस मंडी में आलू का ताज़ा भाव ज़्यादा है, और कितने रुपये प्रति क्विंटल ज़्यादा? हिंदी में जवाब दें।", "checks": [{"type": "number", "value": 685, "tol": 0}, {"type": "any_of", "any": ["इंदौर", "Indore"]}, {"type": "language", "lang": "hi", "min_share": 0.5}]}

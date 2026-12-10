@@ -1,0 +1,94 @@
+# Contract cases for the finance pack (values taken directly from packs/finance/data/*.json).
+cases:
+  # 1. get_policy (0 args)
+  - tool: get_policy
+    args: {}
+    expect:
+      is_error: false
+      result_has: {as_of: "2026-09-30"}
+
+  # 2. list_vendors (0 args)
+  - tool: list_vendors
+    args: {}
+    expect:
+      is_error: false
+      result_len_min: 20
+
+  # 3. get_vendor (1 arg)
+  - tool: get_vendor
+    args: {vendor_id: "V-01"}
+    expect:
+      is_error: false
+      result_has: {vendor_id: "V-01", name: "Kaveri Office Supplies"}
+  - tool: get_vendor
+    args: {vendor_id: "V-99"}
+    expect:
+      is_error: true
+      text_contains: "no vendor"
+
+  # 4. validate_gstin (1 arg)
+  - tool: validate_gstin
+    args: {gstin: "33XUGCK5579A1ZV"}
+    expect:
+      is_error: false
+      result_has: {gstin: "33XUGCK5579A1ZV", valid: true}
+  - tool: validate_gstin
+    args: {gstin: "BADGSTIN"}
+    expect:
+      is_error: false
+      result_has: {valid: false}
+  - tool: validate_gstin
+    args: {}
+    expect:
+      is_error: true
+
+  # 5. list_invoices (4 optional args)
+  - tool: list_invoices
+    args: {vendor_id: "V-01", limit: 5}
+    expect:
+      is_error: false
+      result_len_min: 2
+  - tool: list_invoices
+    args: {total: "not_a_number"}
+    expect:
+      is_error: true
+
+  # 6. list_payments (5 optional args)
+  - tool: list_payments
+    args: {vendor_id: "V-01", limit: 5}
+    expect:
+      is_error: false
+      result_len_min: 1
+  - tool: list_payments
+    args: {limit: "bad_int"}
+    expect:
+      is_error: true
+
+  # 7. calc (1 arg)
+  - tool: calc
+    args: {expression: "35400 + 42480"}
+    expect:
+      is_error: false
+      result_has: {result: 77880}
+  - tool: calc
+    args: {expression: "100 / 0"}
+    expect:
+      is_error: true
+      text_contains: "division"
+
+  # 8. record_match (ACTION tool)
+  - tool: record_match
+    args: {payment_id: "PAY-0061", invoice_ids: ["INV-0087"], note: "contract test"}
+    expect:
+      is_error: false
+      ledger_tool: record_match
+  - tool: record_match
+    args: {payment_id: "PAY-0061", invoice_ids: ["INV-0002"], note: "cross vendor test"}
+    expect:
+      is_error: true
+      text_contains: "different vendor"
+  - tool: record_match
+    args: {payment_id: "PAY-9999", invoice_ids: ["INV-0087"], note: "unknown payment"}
+    expect:
+      is_error: true
+      text_contains: "no payment"

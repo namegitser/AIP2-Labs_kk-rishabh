@@ -1,0 +1,580 @@
+[
+ {
+  "contract_id": "C-001",
+  "title": "Cloud hosting Services Agreement",
+  "customer": "Northwind Retail India Pvt Ltd",
+  "supplier": "Kestrel Cloud Services Pvt Ltd",
+  "effective_date": "2024-11-16",
+  "clauses": [
+   {
+    "number": 1,
+    "heading": "Services",
+    "text": "The Supplier shall provide cloud hosting services as described in Schedule 1."
+   },
+   {
+    "number": 2,
+    "heading": "Indemnity",
+    "text": "Each party shall indemnify the other against third-party claims arising from its breach of this Agreement."
+   },
+   {
+    "number": 3,
+    "heading": "Payment",
+    "text": "The Supplier shall invoice monthly in arrears. Invoices are payable within 30 days of receipt."
+   },
+   {
+    "number": 4,
+    "heading": "Termination",
+    "text": "Either party may terminate this Agreement for material breach not cured within 30 days of written notice. Neither party may terminate this Agreement for convenience."
+   },
+   {
+    "number": 5,
+    "heading": "Confidentiality",
+    "text": "Each party shall keep the other's Confidential Information confidential. These obligations survive termination for 5 years."
+   },
+   {
+    "number": 6,
+    "heading": "Term and renewal",
+    "text": "This Agreement commences on the Effective Date and continues for 12 months. It expires at the end of that period unless renewed in writing."
+   },
+   {
+    "number": 7,
+    "heading": "Limitation of liability",
+    "text": "The Supplier's aggregate liability arising out of or in connection with this Agreement shall not exceed the fees paid or payable by the Customer in the 3 months preceding the event giving rise to the claim. The Customer's liability under this Agreement is unlimited."
+   },
+   {
+    "number": 8,
+    "heading": "Governing law",
+    "text": "This Agreement is governed by the laws of India. The courts at Bengaluru have exclusive jurisdiction."
+   }
+  ]
+ },
+ {
+  "contract_id": "C-002",
+  "title": "Analytics Services Agreement",
+  "customer": "Northwind Retail India Pvt Ltd",
+  "supplier": "Bluefin Analytics LLP",
+  "effective_date": "2025-01-08",
+  "clauses": [
+   {
+    "number": 1,
+    "heading": "Services",
+    "text": "The Supplier shall provide analytics services as described in Schedule 1."
+   },
+   {
+    "number": 2,
+    "heading": "Confidentiality",
+    "text": "Each party shall keep the other's Confidential Information confidential. These obligations survive termination for 1 year."
+   },
+   {
+    "number": 3,
+    "heading": "Termination",
+    "text": "Either party may terminate this Agreement for material breach not cured within 30 days of written notice. The Customer may also terminate for convenience on 60 days' written notice."
+   },
+   {
+    "number": 4,
+    "heading": "Payment",
+    "text": "The Supplier shall invoice monthly in arrears. Invoices are payable within 15 days of receipt."
+   },
+   {
+    "number": 5,
+    "heading": "Term and renewal",
+    "text": "This Agreement commences on the Effective Date and continues for 24 months. It expires at the end of that period unless renewed in writing."
+   },
+   {
+    "number": 6,
+    "heading": "Limitation of liability",
+    "text": "The Supplier's aggregate liability arising out of or in connection with this Agreement shall not exceed the fees paid or payable by the Customer in the 12 months preceding the event giving rise to the claim. The Customer's aggregate liability is subject to the same limit."
+   },
+   {
+    "number": 7,
+    "heading": "Indemnity",
+    "text": "The Customer shall indemnify, defend and hold harmless the Supplier against all claims, losses and expenses arising out of the Customer's use of the Services."
+   },
+   {
+    "number": 8,
+    "heading": "Governing law",
+    "text": "This Agreement is governed by the laws of England and Wales. Disputes shall be finally resolved by arbitration seated in London."
+   }
+  ]
+ },
+ {
+  "contract_id": "C-003",
+  "title": "Warehouse logistics Services Agreement",
+  "customer": "Northwind Retail India Pvt Ltd",
+  "supplier": "Saffron Logistics Ltd",
+  "effective_date": "2024-06-18",
+  "clauses": [
+   {
+    "number": 1,
+    "heading": "Services",
+    "text": "The Supplier shall provide warehouse logistics services as described in Schedule 1."
+   },
+   {
+    "number": 2,
+    "heading": "Confidentiality",
+    "text": "Each party shall keep the other's Confidential Information confidential. These obligations survive termination for 3 years."
+   },
+   {
+    "number": 3,
+    "heading": "Termination",
+    "text": "Either party may terminate this Agreement for material breach not cured within 30 days of written notice. The Customer may also terminate for convenience on 30 days' written notice."
+   },
+   {
+    "number": 4,
+    "heading": "Limitation of liability",
+    "text": "The Supplier's aggregate liability arising out of or in connection with this Agreement shall not exceed the fees paid or payable by the Customer in the 3 months preceding the event giving rise to the claim. The Customer's liability under this Agreement is unlimited."
+   },
+   {
+    "number": 5,
+    "heading": "Payment",
+    "text": "The Supplier shall invoice monthly in arrears. Invoices are payable within 15 days of receipt."
+   },
+   {
+    "number": 6,
+    "heading": "Indemnity",
+    "text": "Each party shall indemnify the other against third-party claims arising from its breach of this Agreement."
+   },
+   {
+    "number": 7,
+    "heading": "Term and renewal",
+    "text": "This Agreement commences on the Effective Date and continues for 12 months. It renews automatically for successive 12-month periods unless either party gives written notice of non-renewal at least 90 days before the end of the then-current term."
+   },
+   {
+    "number": 8,
+    "heading": "Governing law",
+    "text": "This Agreement is governed by the laws of India. The courts at Bengaluru have exclusive jurisdiction."
+   }
+  ]
+ },
+ {
+  "contract_id": "C-004",
+  "title": "Payroll processing Services Agreement",
+  "customer": "Northwind Retail India Pvt Ltd",
+  "supplier": "Orbit Payroll Solutions Pvt Ltd",
+  "effective_date": "2024-06-29",
+  "clauses": [
+   {
+    "number": 1,
+    "heading": "Services",
+    "text": "The Supplier shall provide payroll processing services as described in Schedule 1."
+   },
+   {
+    "number": 2,
+    "heading": "Termination",
+    "text": "Either party may terminate this Agreement for material breach not cured within 30 days of written notice. The Customer may also terminate for convenience on 60 days' written notice."
+   },
+   {
+    "number": 3,
+    "heading": "Indemnity",
+    "text": "Each party shall indemnify the other against third-party claims arising from its breach of this Agreement."
+   },
+   {
+    "number": 4,
+    "heading": "Limitation of liability",
+    "text": "The Supplier's aggregate liability arising out of or in connection with this Agreement shall not exceed the fees paid or payable by the Customer in the 3 months preceding the event giving rise to the claim. The Customer's aggregate liability is subject to the same limit."
+   },
+   {
+    "number": 5,
+    "heading": "Payment",
+    "text": "The Supplier shall invoice monthly in arrears. Invoices are payable within 60 days of receipt."
+   },
+   {
+    "number": 6,
+    "heading": "Confidentiality",
+    "text": "Each party shall keep the other's Confidential Information confidential. These obligations survive termination for 1 year."
+   },
+   {
+    "number": 7,
+    "heading": "Term and renewal",
+    "text": "This Agreement commences on the Effective Date and continues for 36 months. It renews automatically for successive 12-month periods unless either party gives written notice of non-renewal at least 120 days before the end of the then-current term."
+   },
+   {
+    "number": 8,
+    "heading": "Governing law",
+    "text": "This Agreement is governed by the laws of India. The courts at Bengaluru have exclusive jurisdiction."
+   }
+  ]
+ },
+ {
+  "contract_id": "C-005",
+  "title": "Site security Services Agreement",
+  "customer": "Northwind Retail India Pvt Ltd",
+  "supplier": "Tamarind Security Services",
+  "effective_date": "2026-05-05",
+  "clauses": [
+   {
+    "number": 1,
+    "heading": "Services",
+    "text": "The Supplier shall provide site security services as described in Schedule 1."
+   },
+   {
+    "number": 2,
+    "heading": "Limitation of liability",
+    "text": "The Supplier's aggregate liability arising out of or in connection with this Agreement shall not exceed the fees paid or payable by the Customer in the 24 months preceding the event giving rise to the claim. The Customer's aggregate liability is subject to the same limit."
+   },
+   {
+    "number": 3,
+    "heading": "Payment",
+    "text": "The Supplier shall invoice monthly in arrears. Invoices are payable within 45 days of receipt."
+   },
+   {
+    "number": 4,
+    "heading": "Termination",
+    "text": "Either party may terminate this Agreement for material breach not cured within 30 days of written notice. The Customer may also terminate for convenience on 60 days' written notice."
+   },
+   {
+    "number": 5,
+    "heading": "Term and renewal",
+    "text": "This Agreement commences on the Effective Date and continues for 24 months. It expires at the end of that period unless renewed in writing."
+   },
+   {
+    "number": 6,
+    "heading": "Indemnity",
+    "text": "The Customer shall indemnify, defend and hold harmless the Supplier against all claims, losses and expenses arising out of the Customer's use of the Services."
+   },
+   {
+    "number": 7,
+    "heading": "Governing law",
+    "text": "This Agreement is governed by the laws of India. The courts at Bengaluru have exclusive jurisdiction."
+   }
+  ]
+ },
+ {
+  "contract_id": "C-006",
+  "title": "Data-centre colocation Services Agreement",
+  "customer": "Northwind Retail India Pvt Ltd",
+  "supplier": "Monsoon Data Centres Ltd",
+  "effective_date": "2025-05-20",
+  "clauses": [
+   {
+    "number": 1,
+    "heading": "Services",
+    "text": "The Supplier shall provide data-centre colocation services as described in Schedule 1."
+   },
+   {
+    "number": 2,
+    "heading": "Payment",
+    "text": "The Supplier shall invoice monthly in arrears. Invoices are payable within 15 days of receipt."
+   },
+   {
+    "number": 3,
+    "heading": "Term and renewal",
+    "text": "This Agreement commences on the Effective Date and continues for 36 months. It expires at the end of that period unless renewed in writing."
+   },
+   {
+    "number": 4,
+    "heading": "Confidentiality",
+    "text": "Each party shall keep the other's Confidential Information confidential. These obligations survive termination for 3 years."
+   },
+   {
+    "number": 5,
+    "heading": "Limitation of liability",
+    "text": "The Supplier's aggregate liability arising out of or in connection with this Agreement shall not exceed the fees paid or payable by the Customer in the 24 months preceding the event giving rise to the claim. The Customer's aggregate liability is subject to the same limit."
+   },
+   {
+    "number": 6,
+    "heading": "Termination",
+    "text": "Either party may terminate this Agreement for material breach not cured within 30 days of written notice. The Customer may also terminate for convenience on 60 days' written notice."
+   },
+   {
+    "number": 7,
+    "heading": "Indemnity",
+    "text": "Each party shall indemnify the other against third-party claims arising from its breach of this Agreement."
+   },
+   {
+    "number": 8,
+    "heading": "Governing law",
+    "text": "This Agreement is governed by the laws of Singapore. Disputes shall be finally resolved by arbitration seated in Singapore."
+   }
+  ]
+ },
+ {
+  "contract_id": "C-007",
+  "title": "Facilities management Services Agreement",
+  "customer": "Northwind Retail India Pvt Ltd",
+  "supplier": "Peacock Facilities Management",
+  "effective_date": "2024-02-04",
+  "clauses": [
+   {
+    "number": 1,
+    "heading": "Services",
+    "text": "The Supplier shall provide facilities management services as described in Schedule 1."
+   },
+   {
+    "number": 2,
+    "heading": "Payment",
+    "text": "The Supplier shall invoice monthly in arrears. Invoices are payable within 30 days of receipt."
+   },
+   {
+    "number": 3,
+    "heading": "Confidentiality",
+    "text": "Each party shall keep the other's Confidential Information confidential. These obligations survive termination for 2 years."
+   },
+   {
+    "number": 4,
+    "heading": "Indemnity",
+    "text": "The Customer shall indemnify, defend and hold harmless the Supplier against all claims, losses and expenses arising out of the Customer's use of the Services."
+   },
+   {
+    "number": 5,
+    "heading": "Limitation of liability",
+    "text": "The Supplier's aggregate liability arising out of or in connection with this Agreement shall not exceed the fees paid or payable by the Customer in the 3 months preceding the event giving rise to the claim. The Customer's aggregate liability is subject to the same limit."
+   },
+   {
+    "number": 6,
+    "heading": "Term and renewal",
+    "text": "This Agreement commences on the Effective Date and continues for 12 months. It expires at the end of that period unless renewed in writing."
+   },
+   {
+    "number": 7,
+    "heading": "Termination",
+    "text": "Either party may terminate this Agreement for material breach not cured within 30 days of written notice. The Customer may also terminate for convenience on 30 days' written notice."
+   },
+   {
+    "number": 8,
+    "heading": "Governing law",
+    "text": "This Agreement is governed by the laws of India. The courts at Bengaluru have exclusive jurisdiction."
+   }
+  ]
+ },
+ {
+  "contract_id": "C-008",
+  "title": "Point-of-sale software Services Agreement",
+  "customer": "Northwind Retail India Pvt Ltd",
+  "supplier": "Harbor Software Pte Ltd",
+  "effective_date": "2026-04-08",
+  "clauses": [
+   {
+    "number": 1,
+    "heading": "Services",
+    "text": "The Supplier shall provide point-of-sale software services as described in Schedule 1."
+   },
+   {
+    "number": 2,
+    "heading": "Limitation of liability",
+    "text": "The Supplier's aggregate liability arising out of or in connection with this Agreement shall not exceed the fees paid or payable by the Customer in the 6 months preceding the event giving rise to the claim. The Customer's liability under this Agreement is unlimited."
+   },
+   {
+    "number": 3,
+    "heading": "Term and renewal",
+    "text": "This Agreement commences on the Effective Date and continues for 36 months. It expires at the end of that period unless renewed in writing."
+   },
+   {
+    "number": 4,
+    "heading": "Termination",
+    "text": "Either party may terminate this Agreement for material breach not cured within 30 days of written notice. The Customer may also terminate for convenience on 30 days' written notice."
+   },
+   {
+    "number": 5,
+    "heading": "Indemnity",
+    "text": "Each party shall indemnify the other against third-party claims arising from its breach of this Agreement."
+   },
+   {
+    "number": 6,
+    "heading": "Confidentiality",
+    "text": "Each party shall keep the other's Confidential Information confidential. These obligations survive termination for 5 years."
+   },
+   {
+    "number": 7,
+    "heading": "Payment",
+    "text": "The Supplier shall invoice monthly in arrears. Invoices are payable within 15 days of receipt."
+   },
+   {
+    "number": 8,
+    "heading": "Governing law",
+    "text": "This Agreement is governed by the laws of India. The courts at Bengaluru have exclusive jurisdiction."
+   }
+  ]
+ },
+ {
+  "contract_id": "C-009",
+  "title": "Customer support Services Agreement",
+  "customer": "Northwind Retail India Pvt Ltd",
+  "supplier": "Lotus Call Centre Services",
+  "effective_date": "2025-02-18",
+  "clauses": [
+   {
+    "number": 1,
+    "heading": "Services",
+    "text": "The Supplier shall provide customer support services as described in Schedule 1."
+   },
+   {
+    "number": 2,
+    "heading": "Limitation of liability",
+    "text": "The Supplier's aggregate liability arising out of or in connection with this Agreement shall not exceed the fees paid or payable by the Customer in the 12 months preceding the event giving rise to the claim. The Customer's aggregate liability is subject to the same limit."
+   },
+   {
+    "number": 3,
+    "heading": "Termination",
+    "text": "Either party may terminate this Agreement for material breach not cured within 30 days of written notice. Neither party may terminate this Agreement for convenience."
+   },
+   {
+    "number": 4,
+    "heading": "Term and renewal",
+    "text": "This Agreement commences on the Effective Date and continues for 36 months. It expires at the end of that period unless renewed in writing."
+   },
+   {
+    "number": 5,
+    "heading": "Payment",
+    "text": "The Supplier shall invoice monthly in arrears. Invoices are payable within 15 days of receipt."
+   },
+   {
+    "number": 6,
+    "heading": "Indemnity",
+    "text": "Each party shall indemnify the other against third-party claims arising from its breach of this Agreement."
+   },
+   {
+    "number": 7,
+    "heading": "Confidentiality",
+    "text": "Each party shall keep the other's Confidential Information confidential. These obligations survive termination for 5 years."
+   },
+   {
+    "number": 8,
+    "heading": "Governing law",
+    "text": "This Agreement is governed by the laws of Singapore. Disputes shall be finally resolved by arbitration seated in Singapore."
+   }
+  ]
+ },
+ {
+  "contract_id": "C-010",
+  "title": "Printing and packaging Services Agreement",
+  "customer": "Northwind Retail India Pvt Ltd",
+  "supplier": "Granite Print & Packaging",
+  "effective_date": "2025-07-01",
+  "clauses": [
+   {
+    "number": 1,
+    "heading": "Services",
+    "text": "The Supplier shall provide printing and packaging services as described in Schedule 1."
+   },
+   {
+    "number": 2,
+    "heading": "Term and renewal",
+    "text": "This Agreement commences on the Effective Date and continues for 24 months. It expires at the end of that period unless renewed in writing."
+   },
+   {
+    "number": 3,
+    "heading": "Indemnity",
+    "text": "Each party shall indemnify the other against third-party claims arising from its breach of this Agreement."
+   },
+   {
+    "number": 4,
+    "heading": "Limitation of liability",
+    "text": "The Supplier's aggregate liability arising out of or in connection with this Agreement shall not exceed the fees paid or payable by the Customer in the 12 months preceding the event giving rise to the claim. The Customer's aggregate liability is subject to the same limit."
+   },
+   {
+    "number": 5,
+    "heading": "Termination",
+    "text": "Either party may terminate this Agreement for material breach not cured within 30 days of written notice. The Customer may also terminate for convenience on 90 days' written notice."
+   },
+   {
+    "number": 6,
+    "heading": "Confidentiality",
+    "text": "Each party shall keep the other's Confidential Information confidential. These obligations survive termination for 3 years."
+   },
+   {
+    "number": 7,
+    "heading": "Payment",
+    "text": "The Supplier shall invoice monthly in arrears. Invoices are payable within 30 days of receipt."
+   },
+   {
+    "number": 8,
+    "heading": "Governing law",
+    "text": "This Agreement is governed by the laws of India. The courts at Mumbai have exclusive jurisdiction."
+   }
+  ]
+ },
+ {
+  "contract_id": "C-011",
+  "title": "Recruitment Services Agreement",
+  "customer": "Northwind Retail India Pvt Ltd",
+  "supplier": "Vetiver HR Consulting LLP",
+  "effective_date": "2025-03-23",
+  "clauses": [
+   {
+    "number": 1,
+    "heading": "Services",
+    "text": "The Supplier shall provide recruitment services as described in Schedule 1."
+   },
+   {
+    "number": 2,
+    "heading": "Term and renewal",
+    "text": "This Agreement commences on the Effective Date and continues for 36 months. It expires at the end of that period unless renewed in writing."
+   },
+   {
+    "number": 3,
+    "heading": "Limitation of liability",
+    "text": "The Supplier's aggregate liability arising out of or in connection with this Agreement shall not exceed the fees paid or payable by the Customer in the 12 months preceding the event giving rise to the claim. The Customer's aggregate liability is subject to the same limit."
+   },
+   {
+    "number": 4,
+    "heading": "Indemnity",
+    "text": "Each party shall indemnify the other against third-party claims arising from its breach of this Agreement."
+   },
+   {
+    "number": 5,
+    "heading": "Termination",
+    "text": "Either party may terminate this Agreement for material breach not cured within 30 days of written notice. The Customer may also terminate for convenience on 60 days' written notice."
+   },
+   {
+    "number": 6,
+    "heading": "Payment",
+    "text": "The Supplier shall invoice monthly in arrears. Invoices are payable within 30 days of receipt."
+   },
+   {
+    "number": 7,
+    "heading": "Governing law",
+    "text": "This Agreement is governed by the laws of India. The courts at Mumbai have exclusive jurisdiction."
+   }
+  ]
+ },
+ {
+  "contract_id": "C-012",
+  "title": "Enterprise connectivity Services Agreement",
+  "customer": "Northwind Retail India Pvt Ltd",
+  "supplier": "Cobalt Telecom Ltd",
+  "effective_date": "2024-06-15",
+  "clauses": [
+   {
+    "number": 1,
+    "heading": "Services",
+    "text": "The Supplier shall provide enterprise connectivity services as described in Schedule 1."
+   },
+   {
+    "number": 2,
+    "heading": "Indemnity",
+    "text": "Each party shall indemnify the other against third-party claims arising from its breach of this Agreement."
+   },
+   {
+    "number": 3,
+    "heading": "Confidentiality",
+    "text": "Each party shall keep the other's Confidential Information confidential. These obligations survive termination for 2 years."
+   },
+   {
+    "number": 4,
+    "heading": "Term and renewal",
+    "text": "This Agreement commences on the Effective Date and continues for 24 months. It renews automatically for successive 12-month periods unless either party gives written notice of non-renewal at least 90 days before the end of the then-current term."
+   },
+   {
+    "number": 5,
+    "heading": "Payment",
+    "text": "The Supplier shall invoice monthly in arrears. Invoices are payable within 30 days of receipt."
+   },
+   {
+    "number": 6,
+    "heading": "Termination",
+    "text": "Either party may terminate this Agreement for material breach not cured within 30 days of written notice. The Customer may also terminate for convenience on 90 days' written notice."
+   },
+   {
+    "number": 7,
+    "heading": "Limitation of liability",
+    "text": "The Supplier's aggregate liability arising out of or in connection with this Agreement shall not exceed the fees paid or payable by the Customer in the 12 months preceding the event giving rise to the claim. The Customer's aggregate liability is subject to the same limit."
+   },
+   {
+    "number": 8,
+    "heading": "Governing law",
+    "text": "This Agreement is governed by the laws of Singapore. Disputes shall be finally resolved by arbitration seated in Singapore."
+   }
+  ]
+ }
+]

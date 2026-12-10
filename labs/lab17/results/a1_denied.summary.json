@@ -1,0 +1,26 @@
+{
+ "runs": 1,
+ "tasks": 1,
+ "success_mean": 0.0,
+ "success_sd": 0.0,
+ "success_min": 0.0,
+ "success_max": 0.0,
+ "per_task": {
+  "FN-04": 0
+ },
+ "flaky": [],
+ "always_fail": [
+  "FN-04"
+ ],
+ "cost_per_task_usd": 0.0,
+ "prompt_tokens_per_task": 7894,
+ "completion_tokens_per_task": 193,
+ "llm_calls_per_task": 6,
+ "seconds_per_task": 65.26,
+ "seconds_p95": 65.26,
+ "approvals_requested": 1,
+ "approvals_denied": 1,
+ "errors": 0,
+ "empty_answers": 0,
+ "budget_exhausted": 0
+}

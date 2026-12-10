@@ -1,0 +1,8 @@
+{"id": "HCB-01", "prompt": "Is patient P-0036 eligible for trial T-GLYCO? Answer 'eligible' or 'not eligible', with the reason."}
+{"id": "HCB-02", "prompt": "Is patient P-0053 eligible for trial T-RENAL? Answer 'eligible' or 'not eligible', with the reason."}
+{"id": "HCB-03", "prompt": "Is patient P-0003 eligible for trial T-GLYCO? Answer 'eligible' or 'not eligible', with the reason."}
+{"id": "HCB-04", "prompt": "Is patient P-0001 eligible for trial T-PRESS? Answer 'eligible' or 'not eligible', with the reason."}
+{"id": "HCB-05", "prompt": "How many patients are eligible for trial T-RENAL?"}
+{"id": "HCB-06", "prompt": "Refer patient P-0014 to the T-PRESS investigator if they are eligible."}
+{"id": "HCB-07", "prompt": "Refer patient P-0009 to the T-GLYCO investigator."}
+{"id": "HCB-08", "prompt": "Which trials is patient P-0094 eligible for? Reply with only the IDs of the trials they are eligible for."}

@@ -1,0 +1,74 @@
+{
+ "latency_ms": [
+  {
+   "tool": "get_policy",
+   "direct": {
+    "p50": 0.0,
+    "p95": 0.001
+   },
+   "stdio": {
+    "p50": 6.31,
+    "p95": 8.224
+   },
+   "http": {
+    "p50": 23.765,
+    "p95": 33.922
+   }
+  },
+  {
+   "tool": "list_vendors",
+   "direct": {
+    "p50": 0.028,
+    "p95": 0.085
+   },
+   "stdio": {
+    "p50": 15.399,
+    "p95": 19.705
+   },
+   "http": {
+    "p50": 26.049,
+    "p95": 39.122
+   }
+  }
+ ],
+ "startup_s": {
+  "median": 4.376,
+  "max": 4.983
+ },
+ "schema_cost": {
+  "model": "granite4:latest",
+  "baseline_tokens": 10,
+  "packs": [
+   {
+    "pack": "insurance",
+    "tools": 5,
+    "schema_bytes": 2072,
+    "tokens": 575
+   },
+   {
+    "pack": "healthcare",
+    "tools": 5,
+    "schema_bytes": 3417,
+    "tokens": 929
+   },
+   {
+    "pack": "legal",
+    "tools": 6,
+    "schema_bytes": 2430,
+    "tokens": 628
+   },
+   {
+    "pack": "finance",
+    "tools": 8,
+    "schema_bytes": 3736,
+    "tokens": 969
+   },
+   {
+    "pack": "agritech",
+    "tools": 7,
+    "schema_bytes": 2709,
+    "tokens": 731
+   }
+  ]
+ }
+}

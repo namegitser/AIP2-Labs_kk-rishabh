@@ -1,0 +1,42 @@
+[
+ {
+  "trial_id": "T-GLYCO",
+  "name": "GLYCO-7: a new oral agent for type 2 diabetes",
+  "inclusion": [
+   "Type 2 diabetes",
+   "Age 30 to 70 years inclusive",
+   "HbA1c 7.5% to 10.5% inclusive",
+   "BMI 25 to 40 kg/m² inclusive"
+  ],
+  "exclusion": [
+   "Current insulin therapy",
+   "eGFR below 45 mL/min/1.73m²",
+   "Pregnancy"
+  ]
+ },
+ {
+  "trial_id": "T-RENAL",
+  "name": "RENAL-3: slowing progression of stage 3 chronic kidney disease",
+  "inclusion": [
+   "eGFR 30 to 59 mL/min/1.73m² inclusive (CKD stage 3)",
+   "Age 50 years or older"
+  ],
+  "exclusion": [
+   "HbA1c above 9.0%",
+   "Any cancer diagnosed within the last 5 years"
+  ]
+ },
+ {
+  "trial_id": "T-PRESS",
+  "name": "PRESS-2: resistant hypertension",
+  "inclusion": [
+   "Systolic blood pressure 140 mmHg or higher",
+   "Taking at least one antihypertensive",
+   "Age 40 to 80 years inclusive"
+  ],
+  "exclusion": [
+   "Pregnancy",
+   "eGFR below 30 mL/min/1.73m²"
+  ]
+ }
+]

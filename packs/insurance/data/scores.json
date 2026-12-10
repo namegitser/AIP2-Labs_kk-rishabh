@@ -1,0 +1,1802 @@
+{
+ "CLM-1043272": {
+  "p_reject": 0.898457,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043277": {
+  "p_reject": 0.136073,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043315": {
+  "p_reject": 0.896916,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043325": {
+  "p_reject": 0.039421,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043327": {
+  "p_reject": 0.019627,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043346": {
+  "p_reject": 0.024948,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043374": {
+  "p_reject": 0.031574,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043389": {
+  "p_reject": 0.881493,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043396": {
+  "p_reject": 0.113385,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043397": {
+  "p_reject": 0.013634,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043403": {
+  "p_reject": 0.017793,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043404": {
+  "p_reject": 0.018906,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043408": {
+  "p_reject": 0.018556,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043409": {
+  "p_reject": 0.030398,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043411": {
+  "p_reject": 0.530545,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043413": {
+  "p_reject": 0.383256,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043416": {
+  "p_reject": 0.018578,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043419": {
+  "p_reject": 0.057703,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043423": {
+  "p_reject": 0.018908,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043432": {
+  "p_reject": 0.177619,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043433": {
+  "p_reject": 0.023196,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043440": {
+  "p_reject": 0.546337,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043458": {
+  "p_reject": 0.888108,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043459": {
+  "p_reject": 0.035451,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043478": {
+  "p_reject": 0.169341,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043483": {
+  "p_reject": 0.342962,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043488": {
+  "p_reject": 0.03612,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043490": {
+  "p_reject": 0.019481,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043499": {
+  "p_reject": 0.338745,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043509": {
+  "p_reject": 0.871658,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043515": {
+  "p_reject": 0.261355,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043520": {
+  "p_reject": 0.015784,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043534": {
+  "p_reject": 0.016687,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043537": {
+  "p_reject": 0.139043,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043546": {
+  "p_reject": 0.020441,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043550": {
+  "p_reject": 0.885569,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043556": {
+  "p_reject": 0.038135,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043557": {
+  "p_reject": 0.024497,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043562": {
+  "p_reject": 0.020704,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043568": {
+  "p_reject": 0.034689,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043573": {
+  "p_reject": 0.024764,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043579": {
+  "p_reject": 0.038321,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043581": {
+  "p_reject": 0.015943,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043587": {
+  "p_reject": 0.01548,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043592": {
+  "p_reject": 0.059478,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043594": {
+  "p_reject": 0.025249,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043596": {
+  "p_reject": 0.0536,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043601": {
+  "p_reject": 0.02884,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043602": {
+  "p_reject": 0.880584,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043603": {
+  "p_reject": 0.028078,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043608": {
+  "p_reject": 0.014575,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043609": {
+  "p_reject": 0.014178,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043613": {
+  "p_reject": 0.044718,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043627": {
+  "p_reject": 0.051369,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043641": {
+  "p_reject": 0.031402,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043654": {
+  "p_reject": 0.020715,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043659": {
+  "p_reject": 0.018591,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043667": {
+  "p_reject": 0.023429,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043676": {
+  "p_reject": 0.027259,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043679": {
+  "p_reject": 0.027942,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043685": {
+  "p_reject": 0.023497,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043695": {
+  "p_reject": 0.026887,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043697": {
+  "p_reject": 0.095745,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043700": {
+  "p_reject": 0.032628,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043702": {
+  "p_reject": 0.036609,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043703": {
+  "p_reject": 0.697294,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043704": {
+  "p_reject": 0.034093,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043710": {
+  "p_reject": 0.021714,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043715": {
+  "p_reject": 0.023369,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043720": {
+  "p_reject": 0.022003,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043742": {
+  "p_reject": 0.02716,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043765": {
+  "p_reject": 0.882617,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043767": {
+  "p_reject": 0.016833,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043768": {
+  "p_reject": 0.039299,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043770": {
+  "p_reject": 0.192295,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043772": {
+  "p_reject": 0.095527,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043786": {
+  "p_reject": 0.022073,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043791": {
+  "p_reject": 0.019785,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043793": {
+  "p_reject": 0.022016,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043813": {
+  "p_reject": 0.031805,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043814": {
+  "p_reject": 0.020605,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043819": {
+  "p_reject": 0.870788,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043820": {
+  "p_reject": 0.017217,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043825": {
+  "p_reject": 0.022371,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043829": {
+  "p_reject": 0.025951,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043835": {
+  "p_reject": 0.020046,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043840": {
+  "p_reject": 0.021038,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043865": {
+  "p_reject": 0.037636,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043877": {
+  "p_reject": 0.757816,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043879": {
+  "p_reject": 0.050339,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043881": {
+  "p_reject": 0.02543,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043885": {
+  "p_reject": 0.031353,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043888": {
+  "p_reject": 0.026299,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043902": {
+  "p_reject": 0.019188,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043903": {
+  "p_reject": 0.01404,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043913": {
+  "p_reject": 0.029734,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043934": {
+  "p_reject": 0.219827,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043941": {
+  "p_reject": 0.055964,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043964": {
+  "p_reject": 0.832165,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043965": {
+  "p_reject": 0.06654,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043979": {
+  "p_reject": 0.013646,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043986": {
+  "p_reject": 0.088485,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043992": {
+  "p_reject": 0.086098,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043993": {
+  "p_reject": 0.018302,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1043999": {
+  "p_reject": 0.040063,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044003": {
+  "p_reject": 0.01786,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044007": {
+  "p_reject": 0.018456,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044015": {
+  "p_reject": 0.027523,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044025": {
+  "p_reject": 0.01491,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044029": {
+  "p_reject": 0.040004,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044030": {
+  "p_reject": 0.629372,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044031": {
+  "p_reject": 0.017425,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044034": {
+  "p_reject": 0.022524,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044038": {
+  "p_reject": 0.021428,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044046": {
+  "p_reject": 0.91562,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044051": {
+  "p_reject": 0.027861,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044052": {
+  "p_reject": 0.079461,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044056": {
+  "p_reject": 0.017653,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044067": {
+  "p_reject": 0.028513,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044073": {
+  "p_reject": 0.135326,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044076": {
+  "p_reject": 0.026603,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044078": {
+  "p_reject": 0.014916,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044082": {
+  "p_reject": 0.160912,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044089": {
+  "p_reject": 0.056957,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044098": {
+  "p_reject": 0.026263,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044113": {
+  "p_reject": 0.024781,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044132": {
+  "p_reject": 0.030306,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044134": {
+  "p_reject": 0.018672,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044138": {
+  "p_reject": 0.90071,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044139": {
+  "p_reject": 0.021722,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044147": {
+  "p_reject": 0.016116,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044148": {
+  "p_reject": 0.019334,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044153": {
+  "p_reject": 0.022012,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044161": {
+  "p_reject": 0.94437,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044163": {
+  "p_reject": 0.021737,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044175": {
+  "p_reject": 0.018322,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044181": {
+  "p_reject": 0.775682,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044184": {
+  "p_reject": 0.016397,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044192": {
+  "p_reject": 0.018606,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044193": {
+  "p_reject": 0.907969,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044200": {
+  "p_reject": 0.03102,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044203": {
+  "p_reject": 0.046929,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044207": {
+  "p_reject": 0.020773,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044212": {
+  "p_reject": 0.015521,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044218": {
+  "p_reject": 0.86944,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044229": {
+  "p_reject": 0.023547,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044238": {
+  "p_reject": 0.027035,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044247": {
+  "p_reject": 0.780375,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044254": {
+  "p_reject": 0.069032,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044272": {
+  "p_reject": 0.822871,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044274": {
+  "p_reject": 0.408596,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044304": {
+  "p_reject": 0.04981,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044308": {
+  "p_reject": 0.031285,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044325": {
+  "p_reject": 0.894754,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044326": {
+  "p_reject": 0.266793,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044328": {
+  "p_reject": 0.040069,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044329": {
+  "p_reject": 0.024251,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044332": {
+  "p_reject": 0.504934,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044339": {
+  "p_reject": 0.019479,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044346": {
+  "p_reject": 0.036501,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044348": {
+  "p_reject": 0.033402,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044363": {
+  "p_reject": 0.017331,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044367": {
+  "p_reject": 0.025203,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044375": {
+  "p_reject": 0.030553,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044379": {
+  "p_reject": 0.861258,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044384": {
+  "p_reject": 0.013511,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044385": {
+  "p_reject": 0.017236,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044392": {
+  "p_reject": 0.030208,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044397": {
+  "p_reject": 0.033994,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044398": {
+  "p_reject": 0.518325,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044399": {
+  "p_reject": 0.418562,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044413": {
+  "p_reject": 0.035235,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044414": {
+  "p_reject": 0.023687,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044427": {
+  "p_reject": 0.019685,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044433": {
+  "p_reject": 0.023904,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044460": {
+  "p_reject": 0.019947,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044502": {
+  "p_reject": 0.553236,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044503": {
+  "p_reject": 0.018224,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044522": {
+  "p_reject": 0.032319,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044535": {
+  "p_reject": 0.716218,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044550": {
+  "p_reject": 0.013928,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044554": {
+  "p_reject": 0.02434,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044555": {
+  "p_reject": 0.896819,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044561": {
+  "p_reject": 0.016685,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044565": {
+  "p_reject": 0.021579,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044569": {
+  "p_reject": 0.025652,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044580": {
+  "p_reject": 0.066904,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044593": {
+  "p_reject": 0.033036,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044594": {
+  "p_reject": 0.054706,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044599": {
+  "p_reject": 0.076776,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044602": {
+  "p_reject": 0.359849,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044605": {
+  "p_reject": 0.021487,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044610": {
+  "p_reject": 0.026655,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044611": {
+  "p_reject": 0.031448,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044640": {
+  "p_reject": 0.025782,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044646": {
+  "p_reject": 0.062542,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044656": {
+  "p_reject": 0.875375,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044658": {
+  "p_reject": 0.020246,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044663": {
+  "p_reject": 0.05509,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044668": {
+  "p_reject": 0.016628,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044669": {
+  "p_reject": 0.753227,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044673": {
+  "p_reject": 0.02093,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044675": {
+  "p_reject": 0.067711,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044677": {
+  "p_reject": 0.015036,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044678": {
+  "p_reject": 0.016223,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044684": {
+  "p_reject": 0.023499,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044698": {
+  "p_reject": 0.024252,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044699": {
+  "p_reject": 0.021642,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044714": {
+  "p_reject": 0.027087,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044717": {
+  "p_reject": 0.02434,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044720": {
+  "p_reject": 0.02441,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044726": {
+  "p_reject": 0.117202,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044735": {
+  "p_reject": 0.489044,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044748": {
+  "p_reject": 0.018624,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044767": {
+  "p_reject": 0.804606,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044768": {
+  "p_reject": 0.019797,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044774": {
+  "p_reject": 0.11054,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044776": {
+  "p_reject": 0.138696,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044794": {
+  "p_reject": 0.01834,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044795": {
+  "p_reject": 0.892534,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044797": {
+  "p_reject": 0.082113,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044800": {
+  "p_reject": 0.161378,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044807": {
+  "p_reject": 0.043539,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044810": {
+  "p_reject": 0.047321,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044817": {
+  "p_reject": 0.013357,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044827": {
+  "p_reject": 0.01514,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044836": {
+  "p_reject": 0.025516,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044846": {
+  "p_reject": 0.044127,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044853": {
+  "p_reject": 0.049712,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044857": {
+  "p_reject": 0.778963,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044858": {
+  "p_reject": 0.025426,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044863": {
+  "p_reject": 0.037184,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044879": {
+  "p_reject": 0.087352,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044886": {
+  "p_reject": 0.021979,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044891": {
+  "p_reject": 0.021715,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044903": {
+  "p_reject": 0.030319,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044908": {
+  "p_reject": 0.028937,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044927": {
+  "p_reject": 0.057721,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044931": {
+  "p_reject": 0.086644,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044934": {
+  "p_reject": 0.017783,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044946": {
+  "p_reject": 0.1944,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044954": {
+  "p_reject": 0.032089,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044957": {
+  "p_reject": 0.027443,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044964": {
+  "p_reject": 0.019093,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044969": {
+  "p_reject": 0.450971,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044975": {
+  "p_reject": 0.890523,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044980": {
+  "p_reject": 0.801451,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044990": {
+  "p_reject": 0.056868,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1044998": {
+  "p_reject": 0.526631,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045029": {
+  "p_reject": 0.887643,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045038": {
+  "p_reject": 0.018828,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045040": {
+  "p_reject": 0.016598,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045050": {
+  "p_reject": 0.028581,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045059": {
+  "p_reject": 0.074335,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045065": {
+  "p_reject": 0.020087,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045076": {
+  "p_reject": 0.016607,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045110": {
+  "p_reject": 0.016517,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045116": {
+  "p_reject": 0.908757,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045117": {
+  "p_reject": 0.031576,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045119": {
+  "p_reject": 0.126315,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045121": {
+  "p_reject": 0.016396,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045125": {
+  "p_reject": 0.0158,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045128": {
+  "p_reject": 0.037333,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045130": {
+  "p_reject": 0.042159,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045134": {
+  "p_reject": 0.01917,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045139": {
+  "p_reject": 0.0254,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045143": {
+  "p_reject": 0.85,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045153": {
+  "p_reject": 0.032257,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045156": {
+  "p_reject": 0.571001,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045157": {
+  "p_reject": 0.034805,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045161": {
+  "p_reject": 0.855325,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045178": {
+  "p_reject": 0.118221,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045191": {
+  "p_reject": 0.026224,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045192": {
+  "p_reject": 0.017559,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045203": {
+  "p_reject": 0.017822,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045214": {
+  "p_reject": 0.028467,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045216": {
+  "p_reject": 0.035263,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045225": {
+  "p_reject": 0.015527,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045227": {
+  "p_reject": 0.91401,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045229": {
+  "p_reject": 0.029505,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045235": {
+  "p_reject": 0.04112,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045237": {
+  "p_reject": 0.016793,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045238": {
+  "p_reject": 0.022124,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045241": {
+  "p_reject": 0.02668,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045249": {
+  "p_reject": 0.041039,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045252": {
+  "p_reject": 0.029284,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045260": {
+  "p_reject": 0.018596,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045266": {
+  "p_reject": 0.01972,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045275": {
+  "p_reject": 0.016683,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045276": {
+  "p_reject": 0.018617,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045278": {
+  "p_reject": 0.01588,
+  "decision": "auto_approve",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045284": {
+  "p_reject": 0.018944,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045285": {
+  "p_reject": 0.020341,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045312": {
+  "p_reject": 0.078873,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045332": {
+  "p_reject": 0.737544,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045333": {
+  "p_reject": 0.025175,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045338": {
+  "p_reject": 0.842511,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045344": {
+  "p_reject": 0.770574,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045357": {
+  "p_reject": 0.738791,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ },
+ "CLM-1045358": {
+  "p_reject": 0.555538,
+  "decision": "review",
+  "threshold": 0.017,
+  "model_version": "claims-triage-201ae08c8c0e"
+ }
+}

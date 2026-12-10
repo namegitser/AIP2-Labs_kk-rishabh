@@ -1,0 +1,16 @@
+﻿                                         local
+main                           ollama/granite4
+embed                  ollama/nomic-embed-text
+errors                                       0
+citation_validity                          1.0
+faithfulness                             0.689
+correctness                              0.613
+unjudged                                     0
+refusal_recall                             0.6
+refusal_precision                        0.429
+declines                                     7
+cited_hit                                  1.0
+repair_rate                              0.044
+p50_s                                     26.2
+p95_s                                     45.9
+index_build_s                             55.2

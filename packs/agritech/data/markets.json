@@ -1,0 +1,95 @@
+[
+ {
+  "market": "Indore",
+  "hindi": "इंदौर",
+  "district": "Indore",
+  "state": "Madhya Pradesh",
+  "crops": [
+   "wheat",
+   "soybean",
+   "chana",
+   "onion",
+   "potato"
+  ]
+ },
+ {
+  "market": "Bhopal",
+  "hindi": "भोपाल",
+  "district": "Bhopal",
+  "state": "Madhya Pradesh",
+  "crops": [
+   "wheat",
+   "soybean",
+   "chana",
+   "tomato"
+  ]
+ },
+ {
+  "market": "Kota",
+  "hindi": "कोटा",
+  "district": "Kota",
+  "state": "Rajasthan",
+  "crops": [
+   "wheat",
+   "mustard",
+   "soybean",
+   "chana"
+  ]
+ },
+ {
+  "market": "Karnal",
+  "hindi": "करनाल",
+  "district": "Karnal",
+  "state": "Haryana",
+  "crops": [
+   "wheat",
+   "paddy",
+   "mustard",
+   "potato"
+  ]
+ },
+ {
+  "market": "Khanna",
+  "hindi": "खन्ना",
+  "district": "Ludhiana",
+  "state": "Punjab",
+  "crops": [
+   "wheat",
+   "paddy",
+   "potato"
+  ]
+ },
+ {
+  "market": "Lasalgaon",
+  "hindi": "लासलगाँव",
+  "district": "Nashik",
+  "state": "Maharashtra",
+  "crops": [
+   "onion",
+   "tomato",
+   "soybean"
+  ]
+ },
+ {
+  "market": "Azadpur",
+  "hindi": "आज़ादपुर",
+  "district": "North Delhi",
+  "state": "Delhi",
+  "crops": [
+   "onion",
+   "tomato",
+   "potato"
+  ]
+ },
+ {
+  "market": "Agra",
+  "hindi": "आगरा",
+  "district": "Agra",
+  "state": "Uttar Pradesh",
+  "crops": [
+   "potato",
+   "mustard",
+   "wheat"
+  ]
+ }
+]
