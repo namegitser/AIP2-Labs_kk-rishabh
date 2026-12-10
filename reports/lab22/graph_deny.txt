@@ -1,0 +1,9 @@
+run 1 FN-04    fail     8.9s  7 calls  6 tools  | action: record_match{'payment_id': 'PAY-0001', 'invoice_ids': ['INV-0024']}: 0 matching of 0 actions
+
+finance · graph · gemini/gemini-3.5-flash-lite · approve=deny · 1 tasks × 1 runs
+success 0.000 (sd 0.000, runs ranged 0.00-0.00)
+per task passes /1: FN-04:0
+flaky []  always fail ['FN-04']
+per task: $0.00407, 10800 in + 332 out tokens, 7 LLM calls, 8.9 s (p95 8.9 s)
+approvals requested 1, denied 1; crashes 0; empty final answers 0; step budget exhausted 0
+-> labs/lab22/graph/results/finance_graph_gemini-3.5-flash-lite_deny.jsonl

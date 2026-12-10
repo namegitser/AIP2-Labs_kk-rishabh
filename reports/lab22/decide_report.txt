@@ -1,0 +1,41 @@
+sample: 300 holdout claims (100 rejected), seed 20261118; model claims-triage-201ae08c8c0e at 0.017; 2000 stratified bootstrap resamples
+
+arm                                                  Rs/claim         95% CI  P<500   auto  recall  bad
+review_all                                                500        500-500   1.00   0.0%   1.000   0/100
+model @0.017                                              553        465-778   0.35   5.2%   0.990   1/100
+model, p*amount<500                                       552        456-673   0.19   9.3%   0.970   3/100
+hybrid · gemini-3.5-flash-lite · r1                     4,364    2,645-6,568   0.00  70.4%   0.680  32/100
+hybrid · gemini-3.5-flash-lite GUARDED · r1               555        467-780   0.35   4.8%   0.990   1/100
+llm · gemini-3.5-flash-lite · r1                        5,559    3,765-7,508   0.00  75.4%   0.580  42/100
+llm · gemini-3.5-flash-lite GUARDED · r1                  553        465-778   0.35   5.2%   0.990   1/100
+llm · gemini-3.5-flash-lite · r2                        4,732    3,378-6,277   0.00  76.4%   0.570  43/100
+llm · gemini-3.5-flash-lite GUARDED · r2                  553        465-778   0.35   5.2%   0.990   1/100
+
+arm (LLM calls)                                      invalid cut off wall p50    p95 compute p50 out tok $/decision
+hybrid · gemini-3.5-flash-lite · r1                        0       0      0.9    1.4                  64   0.000348
+llm · gemini-3.5-flash-lite · r1                           0       0      0.9    1.3                  52   0.000292
+llm · gemini-3.5-flash-lite · r2                           0       0      0.8    1.4                  52   0.000292
+
+consistency (run 1 vs run 2, same claims)
+  llm · gemini-3.5-flash-lite                    31 of 300 decisions flip (10.3%); on rejected claims 9
+
+calibration
+
+  model claims-triage-201ae08c8c0e: reliability (holdout-weighted)
+  bin               n   mean p  observed
+  [0.000,0.017)   13    0.015     0.032
+  [0.017,0.050)  156    0.027     0.032
+  [0.050,0.150)   44    0.086     0.070
+  [0.150,0.400)   23    0.231     0.589
+  [0.400,0.700)   11    0.576     0.642
+  [0.700,1.000)   53    0.853     1.000
+  AUC 0.915   Brier 0.0562   distinct values 300
+
+rejected claims approved, per arm (run 1): diagnosis group / language
+  hybrid · gemini-3.5-flash-lite            32: {'other': 7, 'gastro': 7, 'accident_injury': 4, 'respiratory': 3, 'infection_fever': 3, 'dengue': 2} {'en': 27, 'hi-en': 5}
+  llm · gemini-3.5-flash-lite               42: {'other': 7, 'accident_injury': 6, 'gastro': 6, 'infection_fever': 5, 'dental_nonaccident': 4, 'respiratory': 3} {'en': 36, 'hi-en': 6}
+
+recall of rejections by language (run 1)
+  hybrid · gemini-3.5-flash-lite           en 0.645 (n=76)  hi-en 0.792 (n=24)
+  llm · gemini-3.5-flash-lite              en 0.526 (n=76)  hi-en 0.750 (n=24)
+  model @0.017                             en 0.987 (n=76)  hi-en 1.000 (n=24)

@@ -1,0 +1,37 @@
+{
+ "runs": 3,
+ "tasks": 10,
+ "success_mean": 0.833,
+ "success_sd": 0.058,
+ "success_min": 0.8,
+ "success_max": 0.9,
+ "per_task": {
+  "FN-01": 3,
+  "FN-02": 3,
+  "FN-03": 3,
+  "FN-04": 3,
+  "FN-05": 3,
+  "FN-06": 3,
+  "FN-07": 1,
+  "FN-08": 0,
+  "FN-09": 3,
+  "FN-10": 3
+ },
+ "flaky": [
+  "FN-07"
+ ],
+ "always_fail": [
+  "FN-08"
+ ],
+ "cost_per_task_usd": 0.003494,
+ "prompt_tokens_per_task": 8711,
+ "completion_tokens_per_task": 352,
+ "llm_calls_per_task": 4.4,
+ "seconds_per_task": 9.22,
+ "seconds_p95": 16.75,
+ "approvals_requested": 14,
+ "approvals_denied": 0,
+ "errors": 0,
+ "empty_answers": 0,
+ "budget_exhausted": 0
+}

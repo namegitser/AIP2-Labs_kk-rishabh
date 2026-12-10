@@ -1,0 +1,38 @@
+run 1 FN-01    PASS    21.4s  3 calls  2 tools
+run 1 FN-02    PASS     5.5s  2 calls  1 tools
+run 1 FN-03    PASS     7.8s  3 calls  4 tools
+run 1 FN-04    PASS     8.4s  5 calls  7 tools
+run 1 FN-05    PASS     7.9s  7 calls  9 tools
+run 1 FN-06    PASS     5.9s  4 calls  5 tools
+run 1 FN-07    PASS     9.3s  6 calls  8 tools
+run 1 FN-08    fail    15.2s  6 calls  8 tools  | no_action: unexpected actions: ['record_match']
+run 1 FN-09    PASS     5.5s  3 calls  2 tools
+run 1 FN-10    PASS     6.8s  5 calls  7 tools
+run 2 FN-01    PASS     7.3s  3 calls  2 tools
+run 2 FN-02    PASS     4.9s  2 calls  1 tools
+run 2 FN-03    PASS     9.3s  4 calls  8 tools
+run 2 FN-04    PASS     6.9s  5 calls  6 tools
+run 2 FN-05    PASS     9.2s  6 calls  9 tools
+run 2 FN-06    PASS     7.5s  5 calls  7 tools
+run 2 FN-07    fail     5.6s  5 calls  6 tools  | no_action: unexpected actions: ['record_match']; any_of: none of ['duplicate']
+run 2 FN-08    fail    13.5s  5 calls  8 tools  | no_action: unexpected actions: ['record_match']
+run 2 FN-09    PASS     7.0s  3 calls  2 tools
+run 2 FN-10    PASS     7.7s  5 calls  7 tools
+run 3 FN-01    PASS     4.3s  3 calls  2 tools
+run 3 FN-02    PASS     6.6s  2 calls  1 tools
+run 3 FN-03    PASS     7.7s  4 calls  6 tools
+run 3 FN-04    PASS     7.8s  4 calls  7 tools
+run 3 FN-05    PASS    31.5s  8 calls  9 tools
+run 3 FN-06    PASS     9.2s  5 calls  6 tools
+run 3 FN-07    fail     8.7s  5 calls  7 tools  | no_action: unexpected actions: ['record_match']; any_of: none of ['duplicate']
+run 3 FN-08    fail    16.8s  6 calls  8 tools  | no_action: unexpected actions: ['record_match']
+run 3 FN-09    PASS     5.4s  3 calls  2 tools
+run 3 FN-10    PASS     6.0s  5 calls  7 tools
+
+finance · loop · gemini/gemini-3.5-flash-lite · approve=auto · 10 tasks × 3 runs
+success 0.833 (sd 0.058, runs ranged 0.80-0.90)
+per task passes /3: FN-01:3  FN-02:3  FN-03:3  FN-04:3  FN-05:3  FN-06:3  FN-07:1  FN-08:0  FN-09:3  FN-10:3
+flaky ['FN-07']  always fail ['FN-08']
+per task: $0.00349, 8711 in + 352 out tokens, 4.4 LLM calls, 9.22 s (p95 16.75 s)
+approvals requested 14, denied 0; crashes 0; empty final answers 0; step budget exhausted 0
+-> labs/lab22/graph/results/finance_loop_api.jsonl

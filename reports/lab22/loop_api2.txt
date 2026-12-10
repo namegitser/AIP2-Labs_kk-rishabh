@@ -1,0 +1,38 @@
+run 1 FN-01    PASS    14.0s  3 calls  2 tools
+run 1 FN-02    PASS     4.7s  2 calls  1 tools
+run 1 FN-03    PASS     8.2s  4 calls  6 tools
+run 1 FN-04    PASS     7.8s  4 calls  7 tools
+run 1 FN-05    PASS     7.8s  7 calls  9 tools
+run 1 FN-06    PASS     6.3s  5 calls  4 tools
+run 1 FN-07    fail     8.3s  5 calls  7 tools  | no_action: unexpected actions: ['record_match']; any_of: none of ['duplicate']
+run 1 FN-08    PASS     8.8s  4 calls  6 tools
+run 1 FN-09    PASS     6.2s  3 calls  2 tools
+run 1 FN-10    PASS     6.5s  4 calls  6 tools
+run 2 FN-01    PASS     6.8s  3 calls  2 tools
+run 2 FN-02    PASS     5.0s  2 calls  1 tools
+run 2 FN-03    PASS     7.2s  6 calls  6 tools
+run 2 FN-04    PASS     5.8s  4 calls  7 tools
+run 2 FN-05    PASS    12.2s  6 calls  9 tools
+run 2 FN-06    PASS     4.8s  3 calls  4 tools
+run 2 FN-07    PASS     6.4s  4 calls  6 tools
+run 2 FN-08    PASS    15.0s  4 calls  6 tools
+run 2 FN-09    PASS     5.4s  3 calls  2 tools
+run 2 FN-10    PASS     6.1s  4 calls  6 tools
+run 3 FN-01    PASS     7.9s  3 calls  2 tools
+run 3 FN-02    PASS     5.5s  2 calls  1 tools
+run 3 FN-03    PASS     5.7s  3 calls  4 tools
+run 3 FN-04    PASS     6.1s  5 calls  7 tools
+run 3 FN-05    fail     5.2s  3 calls  5 tools  | action: record_match{'payment_id': 'PAY-0036', 'invoice_ids': ['INV-0046', 'INV-0108']}: 0 matching of 0 actio
+run 3 FN-06    PASS     6.0s  5 calls  4 tools
+run 3 FN-07    PASS     6.3s  5 calls  7 tools
+run 3 FN-08    fail     7.1s  6 calls  8 tools  | no_action: unexpected actions: ['record_match']
+run 3 FN-09    PASS     7.2s  3 calls  2 tools
+run 3 FN-10    PASS    10.2s  5 calls  7 tools
+
+finance · loop · gemini/gemini-3.5-flash-lite · approve=auto · 10 tasks × 3 runs
+success 0.900 (sd 0.100, runs ranged 0.80-1.00)
+per task passes /3: FN-01:3  FN-02:3  FN-03:3  FN-04:3  FN-05:2  FN-06:3  FN-07:2  FN-08:2  FN-09:3  FN-10:3
+flaky ['FN-05', 'FN-07', 'FN-08']  always fail []
+per task: $0.00301, 7185 in + 341 out tokens, 4 LLM calls, 7.35 s (p95 12.17 s)
+approvals requested 10, denied 0; crashes 0; empty final answers 0; step budget exhausted 0
+-> labs/lab22/graph/results/finance_loop_api2.jsonl

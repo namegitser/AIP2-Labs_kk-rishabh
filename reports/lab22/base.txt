@@ -1,0 +1,76 @@
+120 tickets (17 Hinglish) -> ollama/qwen2.5:3b
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+LiteLLM.Info: If you need to debug this error, use `litellm._turn_on_debug()'.
+
+
+[1;31mProvider List: https://docs.litellm.ai/docs/providers[0m
+
+  lab14-ollama/qwen2.5:3b-test: 1/120  lab14-ollama/qwen2.5:3b-test: 2/120  lab14-ollama/qwen2.5:3b-test: 3/120  lab14-ollama/qwen2.5:3b-test: 4/120  lab14-ollama/qwen2.5:3b-test: 5/120  lab14-ollama/qwen2.5:3b-test: 6/120  lab14-ollama/qwen2.5:3b-test: 7/120  lab14-ollama/qwen2.5:3b-test: 8/120  lab14-ollama/qwen2.5:3b-test: 9/120  lab14-ollama/qwen2.5:3b-test: 10/120  lab14-ollama/qwen2.5:3b-test: 11/120  lab14-ollama/qwen2.5:3b-test: 12/120  lab14-ollama/qwen2.5:3b-test: 13/120  lab14-ollama/qwen2.5:3b-test: 14/120  lab14-ollama/qwen2.5:3b-test: 15/120  lab14-ollama/qwen2.5:3b-test: 16/120  lab14-ollama/qwen2.5:3b-test: 17/120  lab14-ollama/qwen2.5:3b-test: 18/120  lab14-ollama/qwen2.5:3b-test: 19/120  lab14-ollama/qwen2.5:3b-test: 20/120  lab14-ollama/qwen2.5:3b-test: 21/120  lab14-ollama/qwen2.5:3b-test: 22/120  lab14-ollama/qwen2.5:3b-test: 23/120  lab14-ollama/qwen2.5:3b-test: 24/120  lab14-ollama/qwen2.5:3b-test: 25/120  lab14-ollama/qwen2.5:3b-test: 26/120  lab14-ollama/qwen2.5:3b-test: 27/120  lab14-ollama/qwen2.5:3b-test: 28/120  lab14-ollama/qwen2.5:3b-test: 29/120  lab14-ollama/qwen2.5:3b-test: 30/120  lab14-ollama/qwen2.5:3b-test: 31/120  lab14-ollama/qwen2.5:3b-test: 32/120  lab14-ollama/qwen2.5:3b-test: 33/120  lab14-ollama/qwen2.5:3b-test: 34/120  lab14-ollama/qwen2.5:3b-test: 35/120  lab14-ollama/qwen2.5:3b-test: 36/120  lab14-ollama/qwen2.5:3b-test: 37/120  lab14-ollama/qwen2.5:3b-test: 38/120  lab14-ollama/qwen2.5:3b-test: 39/120  lab14-ollama/qwen2.5:3b-test: 40/120  lab14-ollama/qwen2.5:3b-test: 41/120  lab14-ollama/qwen2.5:3b-test: 42/120  lab14-ollama/qwen2.5:3b-test: 43/120  lab14-ollama/qwen2.5:3b-test: 44/120  lab14-ollama/qwen2.5:3b-test: 45/120  lab14-ollama/qwen2.5:3b-test: 46/120  lab14-ollama/qwen2.5:3b-test: 47/120  lab14-ollama/qwen2.5:3b-test: 48/120  lab14-ollama/qwen2.5:3b-test: 49/120  lab14-ollama/qwen2.5:3b-test: 50/120  lab14-ollama/qwen2.5:3b-test: 51/120  lab14-ollama/qwen2.5:3b-test: 52/120  lab14-ollama/qwen2.5:3b-test: 53/120  lab14-ollama/qwen2.5:3b-test: 54/120  lab14-ollama/qwen2.5:3b-test: 55/120  lab14-ollama/qwen2.5:3b-test: 56/120  lab14-ollama/qwen2.5:3b-test: 57/120  lab14-ollama/qwen2.5:3b-test: 58/120  lab14-ollama/qwen2.5:3b-test: 59/120  lab14-ollama/qwen2.5:3b-test: 60/120  lab14-ollama/qwen2.5:3b-test: 61/120  lab14-ollama/qwen2.5:3b-test: 62/120  lab14-ollama/qwen2.5:3b-test: 63/120  lab14-ollama/qwen2.5:3b-test: 64/120  lab14-ollama/qwen2.5:3b-test: 65/120  lab14-ollama/qwen2.5:3b-test: 66/120  lab14-ollama/qwen2.5:3b-test: 67/120  lab14-ollama/qwen2.5:3b-test: 68/120  lab14-ollama/qwen2.5:3b-test: 69/120  lab14-ollama/qwen2.5:3b-test: 70/120  lab14-ollama/qwen2.5:3b-test: 71/120  lab14-ollama/qwen2.5:3b-test: 72/120  lab14-ollama/qwen2.5:3b-test: 73/120  lab14-ollama/qwen2.5:3b-test: 74/120  lab14-ollama/qwen2.5:3b-test: 75/120  lab14-ollama/qwen2.5:3b-test: 76/120  lab14-ollama/qwen2.5:3b-test: 77/120  lab14-ollama/qwen2.5:3b-test: 78/120  lab14-ollama/qwen2.5:3b-test: 79/120  lab14-ollama/qwen2.5:3b-test: 80/120  lab14-ollama/qwen2.5:3b-test: 81/120  lab14-ollama/qwen2.5:3b-test: 82/120  lab14-ollama/qwen2.5:3b-test: 83/120  lab14-ollama/qwen2.5:3b-test: 84/120  lab14-ollama/qwen2.5:3b-test: 85/120  lab14-ollama/qwen2.5:3b-test: 86/120  lab14-ollama/qwen2.5:3b-test: 87/120  lab14-ollama/qwen2.5:3b-test: 88/120  lab14-ollama/qwen2.5:3b-test: 89/120  lab14-ollama/qwen2.5:3b-test: 90/120  lab14-ollama/qwen2.5:3b-test: 91/120  lab14-ollama/qwen2.5:3b-test: 92/120  lab14-ollama/qwen2.5:3b-test: 93/120  lab14-ollama/qwen2.5:3b-test: 94/120  lab14-ollama/qwen2.5:3b-test: 95/120  lab14-ollama/qwen2.5:3b-test: 96/120  lab14-ollama/qwen2.5:3b-test: 97/120  lab14-ollama/qwen2.5:3b-test: 98/120  lab14-ollama/qwen2.5:3b-test: 99/120  lab14-ollama/qwen2.5:3b-test: 100/120  lab14-ollama/qwen2.5:3b-test: 101/120  lab14-ollama/qwen2.5:3b-test: 102/120  lab14-ollama/qwen2.5:3b-test: 103/120  lab14-ollama/qwen2.5:3b-test: 104/120  lab14-ollama/qwen2.5:3b-test: 105/120  lab14-ollama/qwen2.5:3b-test: 106/120  lab14-ollama/qwen2.5:3b-test: 107/120  lab14-ollama/qwen2.5:3b-test: 108/120  lab14-ollama/qwen2.5:3b-test: 109/120  lab14-ollama/qwen2.5:3b-test: 110/120  lab14-ollama/qwen2.5:3b-test: 111/120  lab14-ollama/qwen2.5:3b-test: 112/120  lab14-ollama/qwen2.5:3b-test: 113/120  lab14-ollama/qwen2.5:3b-test: 114/120  lab14-ollama/qwen2.5:3b-test: 115/120  lab14-ollama/qwen2.5:3b-test: 116/120  lab14-ollama/qwen2.5:3b-test: 117/120  lab14-ollama/qwen2.5:3b-test: 118/120  lab14-ollama/qwen2.5:3b-test: 119/120  lab14-ollama/qwen2.5:3b-test: 120/120                                                            {
+ "options": {
+  "num_ctx": 8192
+ },
+ "model": "ollama/qwen2.5:3b",
+ "split": "test",
+ "extractor": "solutions.lab1_extract",
+ "all": {
+  "n": 120,
+  "errors": 0,
+  "needs_review": 3,
+  "field_accuracy": 0.803,
+  "record_accuracy": 0.217,
+  "schema_valid": 1.0
+ },
+ "en": {
+  "n": 103,
+  "errors": 0,
+  "needs_review": 2,
+  "field_accuracy": 0.818,
+  "record_accuracy": 0.233,
+  "schema_valid": 1.0
+ },
+ "hi-en": {
+  "n": 17,
+  "errors": 0,
+  "needs_review": 1,
+  "field_accuracy": 0.713,
+  "record_accuracy": 0.118,
+  "schema_valid": 1.0
+ },
+ "per_field": {
+  "category": 0.767,
+  "contains_pii": 1.0,
+  "escalate": 0.833,
+  "language": 0.883,
+  "policy_number": 1.0,
+  "product": 0.983,
+  "sentiment": 0.542,
+  "urgency": 0.417
+ },
+ "p50_ms": 11997,
+ "p95_ms": 21568,
+ "wall_s": 1922.8,
+ "workers": 1
+}
+saved -> /workspace/reports/lab22/base.json

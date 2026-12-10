@@ -1,0 +1,11 @@
+
+  APPROVAL NEEDED  record_match({"note": "Payment PAY-0001 matches invoice INV-0024 exactly.", "payment_id": "PAY-0001", "invoice_ids": ["INV-0024"]})
+  approve? [y/N] run 1 FN-04    PASS    11.3s  5 calls  7 tools
+
+finance · graph · gemini/gemini-3.5-flash-lite · approve=ask · 1 tasks × 1 runs
+success 1.000 (sd 0.000, runs ranged 1.00-1.00)
+per task passes /1: FN-04:1
+flaky []  always fail []
+per task: $0.00369, 9736 in + 307 out tokens, 5 LLM calls, 11.33 s (p95 11.33 s)
+approvals requested 1, denied 0; crashes 0; empty final answers 0; step budget exhausted 0
+-> labs/lab22/graph/results/finance_graph_gemini-3.5-flash-lite_ask.jsonl

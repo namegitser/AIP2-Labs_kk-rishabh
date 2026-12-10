@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Subrat Panda">
+<meta name="description" content="AI in Practice 2, Theory 11 -- when fine-tuning is the answer (LoRA, QLoRA, a sovereign model on Colab), when a language model should decide (and decision transformers), self-improving agents and Goodhart, agent frameworks (LangGraph) and protocols (MCP, A2A), all measured in Lab 22.">
+<title>T11 · Beyond the Loop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#FCFCFD; --surface:#F1F3F6; --sunk:#E7EAEF;
+  --ink:#14161B; --body:#2B303A; --muted:#626A78; --faint:#8A929F;
+  --rule:#DCE0E7; --rule-strong:#BFC5D0;
+  --slate:#16212E; --slate-2:#1E2C3D; --slate-ink:#E9EDF3; --slate-muted:#8FA3BC;
+  --accent:#AE4224; --accent-ink:#8E3520; --accent-soft:#F7E7E1;
+  --teal:#1D5E5C; --teal-soft:#DCEBE8;
+  --gold:#8A6A16; --gold-soft:#F6EEDA;
+  --ok:#1F6B45; --ok-soft:#DFF0E6;
+  --shadow:0 1px 2px rgba(20,22,27,.06), 0 18px 44px -28px rgba(20,22,27,.4);
+  --stage-w:1280px; --stage-h:720px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0B0F14}
+body{font-family:"Source Serif 4",Georgia,serif;color:var(--body);-webkit-font-smoothing:antialiased}
+.ui{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+
+/* ---------- stage ---------- */
+#stage{position:absolute;top:50%;left:50%;width:var(--stage-w);height:var(--stage-h);
+  transform-origin:center center;background:var(--paper);overflow:hidden;
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.7)}
+.slide{position:absolute;inset:0;padding:56px 72px;display:none;flex-direction:column;
+  background:var(--paper);animation:in .28s ease both}
+.slide.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}}
+
+/* ---------- typography ---------- */
+h1{font-family:Archivo,sans-serif;font-size:56px;font-weight:700;line-height:1.03;
+  letter-spacing:-.025em;margin:0 0 16px;color:#fff;text-wrap:balance}
+h2{font-family:Archivo,sans-serif;font-size:38px;font-weight:600;letter-spacing:-.018em;
+  margin:0 0 6px;color:var(--ink);line-height:1.12;text-wrap:balance}
+h3{font-family:Archivo,sans-serif;font-size:15px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+p{margin:0 0 15px;font-size:22px;line-height:1.5;max-width:64ch}
+.sub{font-size:19px;color:var(--accent-ink);font-weight:600;font-family:Archivo,sans-serif;
+  margin:-2px 0 20px}
+.rule{height:2px;background:var(--ink);margin:14px 0 26px;flex:none}
+.small{font-size:17px;line-height:1.45;color:var(--muted)}
+.tiny{font-size:14.5px;line-height:1.45;color:var(--faint)}
+b,strong{font-weight:600;color:var(--ink)}
+em{font-style:italic}
+.body-scroll{overflow-y:auto;flex:1;min-height:0;padding-right:6px}
+
+/* ---------- title & section slides ---------- */
+.dark{background:var(--slate);color:var(--slate-ink)}
+.dark h2{color:#fff}.dark p{color:#C3D0E0}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--slate-muted);margin:0 0 26px}
+.tick{width:74px;height:5px;background:var(--accent);margin:0 0 30px;border-radius:2px}
+.byline{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;
+  border-top:1px solid rgba(255,255,255,.14);padding-top:18px;
+  font-family:Archivo,sans-serif;font-size:15px;color:var(--slate-muted)}
+.byline b{color:#fff;font-weight:600;display:block;font-size:17px}
+.secnum{font-family:"IBM Plex Mono",monospace;font-size:80px;font-weight:600;
+  color:rgba(255,255,255,.16);line-height:1;margin-bottom:4px}
+
+/* ---------- statement ---------- */
+.statement{font-family:Archivo,sans-serif;font-size:40px;font-weight:600;line-height:1.24;
+  letter-spacing:-.016em;color:#fff;max-width:24ch;margin:0}
+.attrib{margin-top:26px;font-size:18px;line-height:1.5;color:#A9BBD0;max-width:62ch;
+  font-family:"Source Serif 4",serif}
+
+/* ---------- generic blocks ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:9px;padding:18px 20px}
+.card h4{font-family:Archivo,sans-serif;font-size:13px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;margin:0 0 10px;color:var(--muted)}
+.card.good h4{color:var(--ok)} .card.bad h4{color:var(--accent-ink)}
+.card ul{margin:0;padding-left:18px} .card li{font-size:17px;line-height:1.42;margin-bottom:8px}
+.card li:last-child{margin-bottom:0}
+
+.pull{border-left:4px solid var(--accent);background:var(--accent-soft);
+  padding:16px 22px;border-radius:0 7px 7px 0;margin:6px 0 18px}
+.pull p{margin:0;font-size:20px;color:var(--ink)}
+
+table{border-collapse:collapse;width:100%;font-size:17px}
+th{font-family:Archivo,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);text-align:left;padding:0 14px 8px 0;
+  border-bottom:2px solid var(--rule-strong)}
+td{padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.38}
+tr:last-child td{border-bottom:none}
+td.n,th.n{text-align:right;padding-right:0;font-family:"IBM Plex Mono",monospace}
+
+pre{font-family:"IBM Plex Mono",monospace;font-size:15.5px;line-height:1.5;
+  background:var(--surface);border:1px solid var(--rule);border-radius:8px;
+  padding:16px 20px;margin:0;overflow:auto;color:var(--ink)}
+code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--sunk);
+  padding:1px 5px;border-radius:4px}
+
+/* ---------- fragments ---------- */
+.frag{opacity:.12;filter:blur(.4px);transition:opacity .3s,filter .3s,transform .3s}
+.frag.show{opacity:1;filter:none}
+@media (prefers-reduced-motion:reduce){.frag{transition:none}}
+
+/* ---------- interactive: reveal ---------- */
+.reveal-btn{font-family:Archivo,sans-serif;font-size:14px;font-weight:600;
+  background:var(--ink);color:#fff;border:0;border-radius:6px;padding:9px 16px;
+  cursor:pointer;letter-spacing:.02em}
+.reveal-btn:hover{background:var(--accent)}
+.reveal-body{display:none;margin-top:14px}
+.reveal-body.open{display:block;animation:in .25s ease both}
+
+/* ---------- interactive: clickable rows ---------- */
+.exp{border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-bottom:7px;
+  background:var(--paper)}
+.exp summary{list-style:none;cursor:pointer;padding:11px 16px;display:flex;gap:14px;
+  align-items:center;font-size:17px;background:var(--surface)}
+.exp summary::-webkit-details-marker{display:none}
+.exp summary:hover{background:var(--sunk)}
+.exp[open] summary{background:var(--ink);color:#fff}
+.exp[open] summary .idx{background:var(--accent);color:#fff}
+.exp .idx{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;
+  background:var(--sunk);color:var(--muted);width:26px;height:26px;border-radius:5px;
+  display:grid;place-items:center;flex:none}
+.exp .ttl{font-family:Archivo,sans-serif;font-weight:600;flex:none;min-width:210px}
+.exp .hint{color:var(--muted);font-size:15.5px}
+.exp[open] summary .hint{color:#B9C4D2}
+.exp .detail{padding:14px 16px 16px 56px;font-size:17px;line-height:1.5}
+.exp .detail .fix{margin-top:9px;padding-left:12px;border-left:3px solid var(--ok);
+  color:var(--ink)}
+
+/* ---------- interactive: boundary chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.chip{font-family:Archivo,sans-serif;font-size:16px;font-weight:600;padding:9px 15px;
+  border-radius:7px;border:1.5px solid var(--rule-strong);background:var(--paper);
+  cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--ink)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.done{border-color:var(--rule);color:var(--faint)}
+#bslot{min-height:132px;background:var(--surface);border:1px solid var(--rule);
+  border-radius:9px;padding:18px 22px}
+#bslot .who{font-family:Archivo,sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:8px}
+#bslot .who.code{color:var(--ok)} #bslot .who.model{color:var(--accent-ink)}
+#bslot .why{font-size:19px;line-height:1.45;margin:0}
+
+/* ---------- interactive: cost calculator ---------- */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.ctl{margin-bottom:15px}
+.ctl label{display:flex;justify-content:space-between;font-family:Archivo,sans-serif;
+  font-size:14px;font-weight:600;color:var(--muted);margin-bottom:5px}
+.ctl label b{font-family:"IBM Plex Mono",monospace;color:var(--ink);font-size:15px}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+.readout{background:var(--slate);border-radius:10px;padding:20px 22px;color:var(--slate-ink)}
+.readout .row{display:flex;justify-content:space-between;align-items:baseline;
+  padding:9px 0;border-bottom:1px solid rgba(255,255,255,.11)}
+.readout .row:last-child{border-bottom:none}
+.readout .lbl{font-family:Archivo,sans-serif;font-size:14px;color:var(--slate-muted)}
+.readout .val{font-family:"IBM Plex Mono",monospace;font-size:23px;font-weight:600;color:#fff}
+.readout .val.big{font-size:31px}
+.readout .val.accent{color:#F0A18A}
+.verdict{margin-top:12px;font-size:16px;line-height:1.45;color:#C3D0E0;font-family:"Source Serif 4",serif}
+
+/* ---------- interactive: layer stack ---------- */
+.stack{display:flex;flex-direction:column-reverse;gap:5px}
+.layer{display:flex;align-items:center;gap:14px;padding:9px 16px;border-radius:7px;
+  background:var(--surface);border:1px solid var(--rule);cursor:pointer;transition:.15s}
+.layer:hover{border-color:var(--rule-strong);transform:translateX(3px)}
+.layer.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.layer.hl{border-color:var(--accent);border-width:2px}
+.layer .no{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--faint);width:16px}
+.layer.active .no{color:#8FA3BC}
+.layer .nm{font-family:Archivo,sans-serif;font-weight:600;font-size:16px;min-width:150px}
+.layer .ds{font-size:15.5px;color:var(--muted)}
+.layer.active .ds{color:#B9C4D2}
+#lslot{margin-top:14px;background:var(--accent-soft);border-left:4px solid var(--accent);
+  border-radius:0 7px 7px 0;padding:14px 18px;font-size:17px;line-height:1.45;min-height:74px}
+#lslot .mod{font-family:"IBM Plex Mono",monospace;font-size:15px;color:var(--accent-ink);
+  font-weight:600;display:block;margin-bottom:5px}
+
+/* ---------- references ---------- */
+.refs{display:grid;gap:9px}
+.ref{display:grid;grid-template-columns:112px 1fr;gap:16px;padding:11px 0;
+  border-bottom:1px solid var(--rule);font-size:16.5px;line-height:1.42}
+.ref:last-child{border-bottom:none}
+.ref .tag{font-family:Archivo,sans-serif;font-size:11px;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:#fff;background:var(--muted);border-radius:4px;
+  padding:3px 8px;height:fit-content;text-align:center}
+.ref .tag.paper{background:var(--teal)} .ref .tag.doc{background:var(--gold)}
+.ref .tag.repo{background:var(--accent)} .ref .tag.book{background:var(--slate-2)}
+.ref a{color:var(--accent-ink);word-break:break-word}
+.ref .why{display:block;color:var(--muted);font-size:15px;margin-top:3px}
+
+/* ---------- chrome ---------- */
+#bar{position:fixed;left:0;bottom:0;height:3px;background:var(--accent);z-index:40;
+  transition:width .25s}
+#hud{position:fixed;right:16px;bottom:14px;z-index:40;font-family:Archivo,sans-serif;
+  font-size:13px;color:#8895A6;display:flex;gap:14px;align-items:center}
+#hud kbd{font-family:"IBM Plex Mono",monospace;background:#1A222C;color:#B9C4D2;
+  border-radius:4px;padding:2px 6px;font-size:11.5px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;z-index:50;
+  background:#0E141B;color:#C7D2E0;border-top:2px solid var(--accent);padding:18px 26px;
+  display:none;font-size:15.5px;line-height:1.55}
+#notes.on{display:block}
+#notes h5{font-family:Archivo,sans-serif;font-size:11.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:#7A8899;margin:0 0 8px}
+#notes b{color:#fff}
+#grid{position:fixed;inset:0;z-index:60;background:#0B0F14;overflow:auto;padding:26px;
+  display:none;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:14px;
+  align-content:start}
+#grid.on{display:grid}
+.thumb{background:var(--paper);border-radius:7px;padding:12px;cursor:pointer;
+  border:2px solid transparent;min-height:104px}
+.thumb:hover,.thumb.cur{border-color:var(--accent)}
+.thumb .tn{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--faint)}
+.thumb .tt{font-family:Archivo,sans-serif;font-size:13.5px;font-weight:600;color:var(--ink);
+  margin-top:5px;line-height:1.28}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* --- per-slide density adjustments -------------------------------------
+   Measured, not guessed: these two slides overflowed the 1280x720 stage by
+   33px and 25px respectively. A slide that overflows is silently cropped on
+   a projector, so the deck self-checks -- see the console helper at the
+   bottom of the script. --------------------------------------------------- */
+.slide.tight p{margin-bottom:10px;font-size:20.5px}
+.slide.tight .rule{margin:9px 0 15px}
+.slide.tight .ctl{margin-bottom:10px}
+.slide.tight .pull{margin:4px 0 0;padding:13px 20px}
+.slide.tight .pull p{font-size:18px}
+.slide.tight table{font-size:16.5px}
+.slide.tight table td{padding:6px 14px 6px 0}
+.slide.tight .sub{margin:-2px 0 12px}
+.slide.tight h2{font-size:34px}
+
+@media print{
+  html,body{overflow:visible;background:#fff;height:auto}
+  #stage{position:static;transform:none!important;width:100%;height:auto;box-shadow:none}
+  .slide{display:flex!important;position:relative;page-break-after:always;
+    height:190mm;animation:none}
+  .frag{opacity:1!important;filter:none!important}
+  .reveal-body{display:block!important}
+  .exp .detail{display:block!important}
+  #bar,#hud,#notes,#grid{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<div id="stage" aria-live="polite"></div>
+<div id="bar"></div>
+<div id="hud">
+  <span id="pos" class="mono">1 / 1</span>
+  <span><kbd>←</kbd><kbd>→</kbd> move</span>
+  <span><kbd>S</kbd> notes</span>
+  <span><kbd>O</kbd> overview</span>
+  <span><kbd>F</kbd> full</span>
+</div>
+<div id="notes"><h5>Speaker notes</h5><div id="notesbody"></div></div>
+<div id="grid"></div>
+
+<script>
+/* =====================================================================
+   AI in Practice 2
+   T11 · Beyond the Loop
+   Author: Subrat Panda · Plaksha University
+
+   Self-contained. Open in a browser and press F.
+     arrows / space  move      S  speaker notes
+     O  overview grid          F  full screen
+   Run overflowCheck() in the console before presenting.
+
+   Source: instructor/decks/src/T11(.tmpl).js  ·  Rebuild: python instructor/decks/build_html_decks.py
+   ===================================================================== */
+
+const AUTHOR = "Subrat Panda";
+
+/* T11 · Beyond the Loop. Every number from instructor/solutions/lab22/{finetune,improve,graph,decide}/RESULTS.md
+   (Lab 22 reference runs, Nov 2026) or instructor/MEASURED_RESULTS.md. Part B measured. */
+
+const FT = [   /* Lab 22 Part A, Qwen2.5-3B, Lab 14 harness, 120 test tickets */
+  {m:"Qwen2.5-3B, prompted", field:0.808, record:0.183, hi:0.000},
+  {m:"Lab 14 best local (gemma4)", field:0.923, record:0.567, hi:0.471},
+  {m:"Lab 14 API (Gemini)", field:0.930, record:0.625, hi:0.471},
+  {m:"Qwen2.5-3B, fine-tuned", field:0.992, record:0.942, hi:0.882},
+];
+const DEC = [  /* Lab 22 Part D, ₹ per claim, re-weighted to the holdout; review-everything = 500 */
+  {k:"Review everything", v:500, auto:"0%", bad:"0", note:"the baseline every option must beat"},
+  {k:"Lab 11 model", v:497.6, auto:"6.6%", bad:"2 of 631", note:"whole holdout; 553 on the 300-claim sample"},
+  {k:"Gemini alone", v:2117, auto:"43%", bad:"17 of 100", note:"run 2: 1,942. Flips 9.0% of decisions on a re-run"},
+  {k:"gemma4 alone (local)", v:2542, auto:"26%", bad:"20 of 100", note:"run 2: 2,486. Flips 12.0%"},
+  {k:"Gemini + score + rule", v:541, auto:"7.2%", bad:"5 of 631", note:"looked like ₹465 on the sample, which drew none of those 5"},
+  {k:"Guarded veto (Gemini)", v:484.9, auto:"3.0%", bad:"0 of 631", note:"−₹12.8 vs the model, interval −64.7 to +18.6: not distinguishable"},
+];
+
+const SLIDES = [
+
+{ t:"Title", cls:"dark", html:`
+  <p class="eyebrow">AI in Practice 2 · Theory 11 · Week 8</p>
+  <div class="tick"></div>
+  <h1>Beyond the Loop</h1>
+  <p style="font-size:24px;max-width:58ch;color:#B6C3D4;margin-top:6px">Fine-tuning, decisions, self-improving agents, frameworks.
+    Four ways to make it better, and how to tell which one was worth it.</p>
+  <div class="byline">
+    <div><b>${AUTHOR}</b>Plaksha University · MS in Artificial Intelligence</div>
+    <div style="text-align:right">90 minutes<br><span style="color:#7E94B4">Prepares you for Lab 22</span></div>
+  </div>`,
+  notes:`Every number today is from this course's Lab 22 reference runs, measured in November.` },
+
+{ t:"Four ways", html:`
+  <h2>It works. Now: "can it be better?"</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div class="card"><h4>1 · Fine-tune it</h4><p class="small" style="margin:0">change the weights</p></div>
+    <div class="card"><h4>2 · Let it decide</h4><p class="small" style="margin:0">change who is accountable</p></div>
+    <div class="card"><h4>3 · Let it improve itself</h4><p class="small" style="margin:0">change its own instructions</p></div>
+    <div class="card"><h4>4 · Use a framework</h4><p class="small" style="margin:0">change how the loop is written</p></div>
+  </div>
+  <div class="pull frag" style="margin-top:16px"><p>Every one is a <b>change to a system that already has a measurement</b>. That is what the last seven weeks were for.</p></div>`,
+  notes:`0–5 min. Most write-ups of these techniques cannot say whether the change helped on data it never saw. You can.` },
+
+/* §1 */
+{ t:"§1 Ladder", html:`
+  <p class="secnum mono" style="color:var(--accent)">01</p>
+  <h2>Fine-tuning: climb the ladder in order</h2>
+  <div class="rule"></div>
+  <table style="font-size:17px">
+    <tr><td class="n">1</td><td>A better prompt and a schema</td><td class="small">Module 1, Lab 1</td></tr>
+    <tr><td class="n">2</td><td>Retrieval, for knowledge the model lacks</td><td class="small">Module 1, Labs 3–5</td></tr>
+    <tr><td class="n">3</td><td>Examples in the prompt</td><td class="small">few-shot</td></tr>
+    <tr><td class="n">4</td><td>Prompt optimisation against a dev set</td><td class="small">§3 today</td></tr>
+    <tr><td class="n"><b>5</b></td><td><b>Fine-tuning</b>: a format, a style, a narrow skill, a smaller model</td><td class="small">today</td></tr>
+  </table>
+  <p class="frag" style="margin-top:14px">Fine-tuning teaches <b>behaviour, not knowledge</b>. Facts that change belong in retrieval, where you can update and cite them.</p>`,
+  notes:`5–10 min.` },
+
+{ t:"LoRA", cls:"tight", html:`
+  <h2>LoRA: learn a small update, keep the model frozen</h2>
+  <p class="sub">W stays frozen; you train ΔW = B·A of rank r</p>
+  <div class="rule"></div>
+  <div class="calc">
+    <div class="ctl"><label>Rank r <b id="lr_r">16</b></label><input type="range" id="lr_rank" min="2" max="64" step="2" value="16"></div>
+    <div class="ctl"><label>Matrix size d × d <b id="lr_d">3072</b></label><input type="range" id="lr_dim" min="1024" max="8192" step="1024" value="3072"></div>
+    <div class="readout">
+      <div class="row"><span class="lbl">Full matrix</span><span class="val" id="lr_full"></span></div>
+      <div class="row"><span class="lbl">LoRA parameters r·(d + d)</span><span class="val big accent" id="lr_lora"></span></div>
+      <div class="row"><span class="lbl">Share trained</span><span class="val" id="lr_pct"></span></div>
+    </div>
+  </div>
+  <p class="small" style="margin-top:12px"><b>QLoRA</b>: the frozen base in 4-bit, the adapters in 16-bit, so a 3B model trains on a free 16 GB Colab T4.
+    Lab 22's adapter: rank 16 on all 7 projections of 36 layers = <b>29.9 million</b> trainable, a 120 MB file.</p>`,
+  notes:`10–15 min. Drag r from 16 to 64: the parameter count grows linearly; it is still a few percent at most.` },
+
+{ t:"Data", html:`
+  <h2>The data decides the result</h2>
+  <div class="rule"></div>
+  <div class="grid3">
+    <div class="card"><h4>Disjoint from test</h4><p class="small" style="margin:0">Lab 22 generates training tickets with a <b>different seed</b> and drops any that match dev, test or blind.</p></div>
+    <div class="card"><h4>Quality over quantity</h4><p class="small" style="margin:0">800 consistent examples, labelled by the same annotation guide.</p></div>
+    <div class="card"><h4>Same prompt, both ends</h4><p class="small" style="margin:0">Train on exactly what is served. LiteLLM's <code>ollama/</code> route flattens chat into one prompt: the reference trained on that.</p></div>
+  </div>`,
+  notes:`15–18 min. The LiteLLM surprise is the kind of thing that silently ruins a fine-tune.` },
+
+{ t:"Result", cls:"tight", html:`
+  <h2>Measured: the weakest model became the strongest</h2>
+  <p class="sub">Lab 14 harness, unchanged · 120 test tickets · Q4_K_M</p>
+  <div class="rule"></div>
+  <table style="font-size:17px"><tr><th>Model</th><th class="n">field</th><th class="n">record</th><th class="n">Hinglish record</th></tr>
+    ${FT.map((r,i)=>`<tr${i===3?' style="font-weight:700"':''}><td>${r.m}</td><td class="n">${r.field.toFixed(3)}</td><td class="n">${r.record.toFixed(3)}</td><td class="n">${r.hi.toFixed(3)}</td></tr>`).join("")}
+  </table>
+  <p class="small" style="margin-top:10px">Better on 95 tickets, worse on 0. A repeat run: identical.</p>`,
+  notes:`18–22 min. Pause here. Let them believe it. The next slide is the lesson.` },
+
+{ t:"But", cls:"dark", html:`
+  <div class="tick" style="margin-top:40px"></div>
+  <p class="statement" style="font-size:34px">Hold 8 of the 32 ticket templates out of training.</p>
+  <table style="color:#C3D0E0;font-size:22px;margin-top:18px">
+    <tr><td>Unseen templates, field</td><td><span style="color:#fff;font-weight:700">0.777</span> fine-tuned</td><td>0.769 base</td></tr>
+    <tr><td>Urgency</td><td><span style="color:#E2846A;font-weight:700">0.182</span> fine-tuned</td><td>0.394 base</td></tr>
+    <tr><td>Schema</td><td colspan="2">invented a category: <span style="color:#E2846A;font-family:'IBM Plex Mono',monospace;font-weight:700">"emergency"</span></td></tr>
+  </table>
+  <p class="attrib" style="margin-top:18px">It learned the generator's templates, not the annotation rules. A partner's real tickets are all unseen templates.</p>`,
+  notes:`22–26 min. The most important slide of §1.` },
+
+{ t:"Sovereign", html:`
+  <h2>Sovereign fine-tuning: where does the data go?</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div class="card"><h4>Colab (Lab 22)</h4><ul><li>free T4, QLoRA, Unsloth</li><li>the training data goes to Google</li><li>fine for <b>synthetic</b> tickets</li></ul></div>
+    <div class="card good"><h4>On premises</h4><ul><li>the same model on one laptop</li><li>99 min, about 7.6 GB, one epoch</li><li>what a partner's real data needs</li></ul></div>
+  </div>
+  <p class="small" style="margin-top:14px">Licences: Qwen2.5-3B is <b>non-commercial</b> (Qwen Research Licence); the family's 14B is Apache 2.0. The size decides.</p>`,
+  notes:`26–30 min. Then serve it: GGUF, Ollama, the Lab 14 harness.` },
+
+/* §2 */
+{ t:"§2 Decide", html:`
+  <p class="secnum mono" style="color:var(--accent)">02</p>
+  <h2>When should a language model decide?</h2>
+  <div class="rule"></div>
+  <div class="grid3">
+    <div class="card"><h4>Calibrated</h4><p class="small" style="margin:0">says 70%, right 70% (Lab 13)</p></div>
+    <div class="card"><h4>Consistent</h4><p class="small" style="margin:0">same input, same decision (Lab 8)</p></div>
+    <div class="card"><h4>Cost-aware</h4><p class="small" style="margin:0">197 : 1 errors priced in (Lab 8)</p></div>
+  </div>
+  <p class="frag" style="margin-top:16px">Lab 22 Part D: an LLM reads the same Aurora claims as the Lab 11 model, and decides.</p>`,
+  notes:`30–33 min.` },
+
+{ t:"Rupees", cls:"tight", html:`
+  <h2>Who should decide Aurora's claims? In rupees</h2>
+  <p class="sub">₹ per claim · review everything = ₹500 · click an option</p>
+  <div class="rule"></div>
+  <div class="chips" id="dec_chips"></div>
+  <div id="dec_bars" style="margin-top:10px"></div>
+  <div class="card" id="dec_slot" style="margin-top:8px"></div>`,
+  notes:`33–40 min. Click through in order. "An LLM alone is ₹105–149 crore a year worse than reviewing everything."` },
+
+{ t:"Why", html:`
+  <h2>Why the LLM lost</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div class="card"><h4>It broke the rule it was given</h4><p class="small" style="margin:0">approved claims scored up to 0.117 and over ₹1 lakh; 5 bad approvals came with a reason saying "reject".</p></div>
+    <div class="card"><h4>Its probabilities were coarse</h4><p class="small" style="margin:0">11 distinct values; AUC 0.832 against the model's 0.915.</p></div>
+    <div class="card"><h4>It changed its mind</h4><p class="small" style="margin:0">9–12% of decisions flip on a re-run: 180–240 customers a day.</p></div>
+    <div class="card"><h4>Thinking did not help</h4><p class="small" style="margin:0">no gain in rupees, 24× the tokens, 18.9% flips.</p></div>
+  </div>
+  <div class="pull frag" style="margin-top:14px"><p>Rules in code decide; the model scores; the LLM may explain, or at most veto.</p></div>`,
+  notes:`40–45 min. Tie to the capstone: the reference slice decided in code, 0 ineligible referrals vs 8 and 19.` },
+
+{ t:"Decision transformer", html:`
+  <h2>A different "decision model": the decision transformer</h2>
+  <div class="rule"></div>
+  <div style="display:flex;gap:10px;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:17px;margin:14px 0">
+    <span class="chip">return-to-go</span>→<span class="chip">state</span>→<span class="chip active">action</span>→<span class="chip">return-to-go</span>→<span class="chip">state</span>→<span class="chip active">action</span>→ …</div>
+  <ul style="font-size:19px;line-height:1.55">
+    <li>Reinforcement learning recast as sequence modelling (Chen et al., 2021)</li>
+    <li>Trained on <b>logged trajectories</b>; at run time, ask for a high return</li>
+    <li>Not a chat model deciding: a sequence model trained on decisions and outcomes</li>
+    <li>It cannot exceed its logs, and it inherits their biases (Lab 13's subgroup gap)</li>
+  </ul>`,
+  notes:`45–50 min. Background only; no lab part.` },
+
+/* §3 */
+{ t:"§3 Self-improving", html:`
+  <p class="secnum mono" style="color:var(--accent)">03</p>
+  <h2>Self-improving agents: one loop, four flavours</h2>
+  <div class="rule"></div>
+  <table style="font-size:17px">
+    <tr><th>Pattern</th><th>What improves</th><th>Example</th></tr>
+    <tr><td><b>Reflection</b></td><td>the next attempt, from a critique</td><td>Reflexion</td></tr>
+    <tr><td><b>Memory</b></td><td>what it retrieves next time</td><td>skill libraries</td></tr>
+    <tr><td><b>Prompt optimisation</b></td><td>its own instructions</td><td>DSPy, GEPA</td></tr>
+    <tr><td><b>Self-training</b></td><td>its weights, on its own outputs</td><td>STaR, distillation</td></tr>
+  </table>
+  <p class="frag" style="margin-top:14px">Run, score, change, keep if better: a hill-climber whose objective is <b>your evaluation set</b>.</p>`,
+  notes:`50–56 min.` },
+
+{ t:"Goodhart", cls:"dark", html:`
+  <div class="tick" style="margin-top:50px"></div>
+  <p class="statement" style="font-size:36px">When a measure becomes a target, it ceases to be a good measure.</p>
+  <p class="attrib">The only evidence that a self-improving agent improved is a set it never saw.</p>`,
+  notes:`56–58 min. The test split and the blind tasks exist for exactly this.` },
+
+{ t:"Part B measured", cls:"tight", html:`
+  <h2>Measured: a self-improving extractor</h2>
+  <p class="sub">5 rounds · append up to 6 rules · keep only if field rises and record does not fall</p>
+  <div class="rule"></div>
+  <table style="font-size:17px"><tr><th>Optimised</th><th class="n">dev gain</th><th class="n">test gain [95% CI]</th><th class="n">test field</th></tr>
+    <tr><td>granite4 (weak), by qwen3.5:9b</td><td class="n">+0.010</td><td class="n"><b>+0.030</b> [0.008, 0.052]</td><td class="n">0.805 → 0.835</td></tr>
+    <tr><td>gemma4 (strong), by itself</td><td class="n">+0.008</td><td class="n">+0.008 [−0.002, 0.020]</td><td class="n">0.922 → 0.930</td></tr>
+    <tr><td>gemma4, a candidate that led on dev</td><td class="n">+0.002</td><td class="n"><b>−0.006</b></td><td class="n">0.922 → 0.916</td></tr>
+    <tr><td>granite4, by DSPy GEPA</td><td class="n">+0.016</td><td class="n"><b>−0.017</b> [−0.037, 0.004]</td><td class="n">0.833 → 0.817</td></tr></table>
+  <div class="grid3" style="margin-top:12px">
+    <div class="card"><h4>Weak model gained</h4><p class="small" style="margin:0">its rules restated the annotation guide</p></div>
+    <div class="card"><h4>Strong model hurt itself</h4><p class="small" style="margin:0">18 of 20 candidates below round 0</p></div>
+    <div class="card"><h4>Goodhart, twice</h4><p class="small" style="margin:0">a dev winner lost on test; so did GEPA</p></div>
+  </div>`,
+  notes:`58–64 min. Cost: ~630 extractor calls and 1.2M tokens per run against 5 optimiser calls; each accepted rule makes every call 10–22% longer.` },
+
+{ t:"Self-editing risk", html:`
+  <h2>An agent that edits itself has a new input channel</h2>
+  <div class="rule"></div>
+  <ul style="font-size:20px;line-height:1.6">
+    <li>A poisoned record that reaches the critique can reach the next prompt (Lab 18)</li>
+    <li>Keep the optimiser <b>offline</b></li>
+    <li>Review the prompt it writes like any diff (Lab 10)</li>
+    <li>Gate it in CI, on held-out data (Lab 12)</li>
+  </ul>`,
+  notes:`64–68 min.` },
+
+/* §4 */
+{ t:"§4 Frameworks", html:`
+  <p class="secnum mono" style="color:var(--accent)">04</p>
+  <h2>Frameworks: what each is for</h2>
+  <div class="rule"></div>
+  <table style="font-size:16px">
+    <tr><td><b>LangGraph</b></td><td>the agent as a state graph; interrupts for humans; resumable runs</td></tr>
+    <tr><td>LangChain</td><td>components and integrations</td></tr>
+    <tr><td>Langflow</td><td>a visual editor: demos, prototypes</td></tr>
+    <tr><td>LlamaIndex</td><td>retrieval pipelines</td></tr>
+    <tr><td>CrewAI, AutoGen</td><td>several agents with roles</td></tr>
+    <tr><td>OpenAI Agents SDK, Google ADK</td><td>a vendor's loop with tracing</td></tr>
+  </table>`,
+  notes:`68–72 min.` },
+
+{ t:"LangGraph measured", html:`
+  <h2>Lab 17's agent, rebuilt in LangGraph</h2>
+  <p class="sub">same MCP server, tasks and grader · 5 runs</p>
+  <div class="rule"></div>
+  <div class="grid2">
+    <table style="font-size:17px"><tr><th></th><th class="n">LangGraph</th><th class="n">hand loop</th></tr>
+      <tr><td>API, 5 packs</td><td class="n">0.880</td><td class="n">0.836</td></tr>
+      <tr><td>local, 2 packs</td><td class="n">0.600</td><td class="n">0.640</td></tr>
+      <tr><td>lines of code</td><td class="n">103</td><td class="n">52</td></tr></table>
+    <div><div class="pull"><p>The same agent, within noise.</p></div>
+      <p class="small" style="margin-top:10px">Per task p = 0.18 (API) and 0.29 (local).</p></div>
+  </div>`,
+  notes:`72–76 min.` },
+
+{ t:"What it hid", html:`
+  <h2>What the framework gave, and what it hid</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div class="card good"><h4>Gave</h4><ul><li><code>interrupt()</code> for human approval</li><li>resumable, checkpointed runs</li><li>an explicit graph you can draw</li></ul></div>
+    <div class="card"><h4>Hid (measured)</h4><ul><li>no step budget: recursion limit 10,007</li><li><b>a node re-runs on resume</b>: 3 planned calls became 6, the same claim referred twice</li><li>an import that breaks the graph under a loader</li></ul></div>
+  </div>
+  <p class="frag" style="margin-top:14px">Choose a framework like a model (Lab 14): on your tasks, measured, defaults read.</p>`,
+  notes:`76–80 min. The double referral is the one to remember.` },
+
+{ t:"Protocols", html:`
+  <h2>Protocols: MCP and A2A</h2>
+  <div class="rule"></div>
+  <div class="grid2">
+    <div class="card"><h4>MCP (Lab 16)</h4><p class="small" style="margin:0">an agent reaches <b>tools and data</b></p></div>
+    <div class="card"><h4>A2A</h4><p class="small" style="margin:0">an agent delegates to <b>another agent</b>: an agent card, tasks with states, streamed results</p></div>
+  </div>
+  <p style="margin-top:16px">Lab 18 applies twice: the other agent's answers are untrusted input, and your actions on them still need a gate.</p>`,
+  notes:`80–84 min.` },
+
+{ t:"Lab 22", cls:"dark", html:`
+  <p class="eyebrow">Lab 22 · Make it better, and prove it</p>
+  <div class="tick"></div>
+  <p class="statement" style="font-size:34px;margin-top:16px">Which change would you keep, and what is your evidence?</p>
+  <p class="attrib">Start the Colab fine-tune first. Bring a Google account with a T4 runtime, and <code>qwen2.5:3b</code> pulled at home.</p>`,
+  notes:`84–90 min. Then questions.` },
+
+];
+
+function mountAll(){
+  const r=document.getElementById('lr_rank'), d=document.getElementById('lr_dim');
+  if(r){ const f=()=>{ const R=+r.value, D=+d.value, full=D*D, lo=R*(D+D);
+      document.getElementById('lr_r').textContent=R; document.getElementById('lr_d').textContent=D.toLocaleString('en-GB');
+      document.getElementById('lr_full').textContent=full.toLocaleString('en-GB');
+      document.getElementById('lr_lora').textContent=lo.toLocaleString('en-GB');
+      document.getElementById('lr_pct').textContent=(100*lo/full).toFixed(2)+'%'; };
+    r.oninput=f; d.oninput=f; f(); }
+  const box=document.getElementById('dec_chips'), bars=document.getElementById('dec_bars'), slot=document.getElementById('dec_slot');
+  if(box){
+    box.innerHTML=DEC.map((x,i)=>`<span class="chip" data-i="${i}">${x.k}</span>`).join('');
+    const max=2600;
+    bars.innerHTML=DEC.map((x,i)=>`<div style="display:flex;align-items:center;gap:10px;margin:3px 0" data-row="${i}">
+      <span style="width:200px;font-size:14px">${x.k}</span>
+      <div style="height:20px;border-radius:4px;width:${(x.v/max*70).toFixed(1)}%;background:${x.v>500?'var(--accent)':'var(--teal)'};opacity:.25" class="decbar"></div>
+      <b style="font-family:Archivo,sans-serif;font-size:15px">₹${x.v.toLocaleString('en-GB')}</b></div>`).join('');
+    const show=i=>{ box.querySelectorAll('.chip').forEach((c,j)=>c.classList.toggle('active',j===i));
+      bars.querySelectorAll('.decbar').forEach((b,j)=>b.style.opacity=j<=i?1:.25);
+      const x=DEC[i]; slot.innerHTML=`<b>${x.k}</b>: ₹${x.v.toLocaleString('en-GB')} a claim · ${x.auto} automated · bad claims paid: ${x.bad}<br><span class="small">${x.note}</span>`; };
+    box.querySelectorAll('.chip').forEach(c=>c.onclick=()=>show(+c.dataset.i)); show(0);
+  }
+}
+
+/* ===================== engine ======================================= */
+const stage=document.getElementById('stage'), bar=document.getElementById('bar'),
+      pos=document.getElementById('pos'), notes=document.getElementById('notes'),
+      notesBody=document.getElementById('notesbody'), grid=document.getElementById('grid');
+let i=0, frag=0, fragEls=[];
+
+function fit(){
+  const s=Math.min(innerWidth/1280, innerHeight/720)*0.94;
+  stage.style.transform=`translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize',fit);
+
+function build(){
+  stage.innerHTML = SLIDES.map((s,n)=>
+    `<section class="slide ${s.cls||''}" data-n="${n}">${s.html}</section>`).join('');
+  grid.innerHTML = SLIDES.map((s,n)=>
+    `<div class="thumb" data-go="${n}"><div class="tn">${String(n+1).padStart(2,'0')}</div>
+     <div class="tt">${s.t}</div></div>`).join('');
+  grid.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>{go(+el.dataset.go);toggleGrid(false);});
+  mountReveals(); if (typeof mountAll === 'function') mountAll();
+}
+
+function go(n,f){
+  i=Math.max(0,Math.min(SLIDES.length-1,n));
+  stage.querySelectorAll('.slide').forEach(el=>el.classList.toggle('on',+el.dataset.n===i));
+  const cur=stage.querySelector('.slide.on');
+  fragEls=[...cur.querySelectorAll('.frag')];
+  frag = f==='end' ? fragEls.length : 0;
+  paint();
+  notesBody.innerHTML = SLIDES[i].notes || '<i style="color:#66738a">No notes for this slide.</i>';
+  pos.textContent=`${i+1} / ${SLIDES.length}`;
+  bar.style.width=`${((i+1)/SLIDES.length)*100}%`;
+  grid.querySelectorAll('.thumb').forEach((t,n)=>t.classList.toggle('cur',n===i));
+  location.hash=i+1;
+}
+function paint(){ fragEls.forEach((el,n)=>el.classList.toggle('show',n<frag)); }
+function next(){ if(frag<fragEls.length){frag++;paint();} else if(i<SLIDES.length-1) go(i+1); }
+function prev(){ if(frag>0){frag--;paint();} else if(i>0) go(i-1,'end'); }
+function toggleGrid(on){ grid.classList.toggle('on', on===undefined?!grid.classList.contains('on'):on); }
+
+addEventListener('keydown',e=>{
+  if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const k=e.key.toLowerCase();
+  if(k==='arrowright'||k===' '||k==='pagedown'){e.preventDefault();next();}
+  else if(k==='arrowleft'||k==='pageup'){e.preventDefault();prev();}
+  else if(k==='home')go(0); else if(k==='end')go(SLIDES.length-1);
+  else if(k==='s'){notes.classList.toggle('on');}
+  else if(k==='o'){toggleGrid();}
+  else if(k==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+  else if(k==='escape'){toggleGrid(false);notes.classList.remove('on');}
+});
+
+
+/* Generic: any <button data-reveal="id"> toggles <div id="id" class="reveal-body">. */
+function mountReveals(){
+  document.querySelectorAll('[data-reveal]').forEach(btn=>btn.onclick=()=>{
+    const body=document.getElementById(btn.dataset.reveal);
+    body.classList.toggle('open');
+    btn.textContent = body.classList.contains('open') ? 'Hide the answer' : 'Reveal the answer';
+  });
+}
+
+/* Generic: expandable rows. Each item {n,t,s,d,fix}. */
+function expList(items){
+  return items.map(f=>`
+    <div class="exp"><details><summary>
+      <span class="idx">${f.n}</span><span class="ttl">${f.t}</span>
+      <span class="hint">${f.s}</span></summary>
+      <div class="detail">${f.d}${f.fix?`<div class="fix"><b>${f.fixLabel||'Response'}:</b> ${f.fix}</div>`:''}</div>
+    </details></div>`).join('');
+}
+
+/* Generic: hidden-answer question list. Each item {q,a}. */
+function quizList(items){
+  return items.map((q,n)=>`
+    <div class="exp"><details><summary>
+      <span class="idx">${n+1}</span><span class="hint" style="color:var(--ink)">${q.q}</span>
+      </summary><div class="detail" style="padding-left:56px">${q.a}</div></details></div>`).join('');
+}
+
+/* Author helper: run overflowCheck() in the console before presenting.
+   A slide that overflows the 1280x720 stage is cropped on a projector and you
+   will not notice until you are standing in front of the room. */
+window.overflowCheck=()=>{
+  const bad=[];
+  document.querySelectorAll('.slide').forEach((el,n)=>{
+    const was=el.classList.contains('on'); el.classList.add('on');
+    const over=el.scrollHeight-el.clientHeight;
+    if(over>2) bad.push(`slide ${n+1} "${SLIDES[n].t}" overflows by ${over}px`);
+    if(!was) el.classList.remove('on');
+  });
+  console.log(bad.length?bad.join('\n'):'All slides fit the stage.');
+  return bad;
+};
+
+build(); fit();
+go(location.hash ? Math.max(0,parseInt(location.hash.slice(1),10)-1) : 0);
+</script>
+</body>
+</html>
